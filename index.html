@@ -81,8 +81,8 @@ body{max-width:none;padding:20px 28px 40px}
 }
 @media (min-width:1400px){#s-home:not(.hide){column-count:3}}
 
-#ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px}#ov img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:10px}#ov .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:16px}
-.att{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.att .a{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--fld);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;padding:4px}.att .a img{width:100%;height:100%;object-fit:cover}.att .d{position:absolute;top:2px;right:2px;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;border:0}.attbtn{display:block;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--fld);font-weight:600;cursor:pointer;margin:6px 0}
+#ov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:56px 16px 40px}#ov img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:10px;-webkit-user-drag:none;user-select:none}#ov iframe{width:min(94vw,1100px);height:calc(100vh - 120px);border:0;border-radius:10px;background:#fff}#ov .ovtop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:14px}#ov .ovtop button{width:auto}#ov .ovn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:72px;padding:0;border-radius:14px;background:rgba(255,255,255,.18)!important;color:#fff!important;font-size:38px;line-height:1;border:0;box-shadow:none!important;text-shadow:none!important}#ov .ovn.l{left:6px}#ov .ovn.r{right:6px}#ov .ovdots{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:0;right:0;display:flex;justify-content:center;gap:7px}#ov .ovdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}#ov .ovdots i.on{background:#fff}#ov .ovpdf{background:var(--card);color:var(--tx);border-radius:16px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;min-width:240px}#ov .ovpdf button{width:auto}
+.att{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.att .a{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--fld);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;padding:4px}.att .a img{width:100%;height:100%;object-fit:cover}.att .d{position:absolute;top:2px;right:2px;width:auto;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;border:0}.attbtn{display:block;text-align:center;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--fld);font-weight:600;cursor:pointer;margin:6px 0}
 .sfh{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;cursor:pointer;gap:10px;padding:2px 0}
 .sfh>span:first-child{flex:1;min-width:0}.sfh>span:first-child>.nav{margin:0!important}.sfc{font-size:18px;opacity:.7;flex:none}.sfb{margin-top:8px}
 
@@ -117,6 +117,7 @@ html.hi .tiles button{color:#fff}
 body.docked #main{padding-bottom:32vh}
 html.hi #dock{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @media (min-width:900px){#dock{left:auto;right:16px;top:16px;bottom:16px;width:270px;max-height:none}body.docked #main{padding-right:290px;padding-bottom:0}}
+@media (max-width:899px){html.shell{height:100%;overflow:hidden;overscroll-behavior:none}html.shell body{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}}
 </style></head><body>
 
 <div id="start">
@@ -210,8 +211,30 @@ html.hi #dock{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop
 
 <script>
 if(!window.claude)window.claude={use:async()=>null};
-const VER="1.60";
+/* iPhone/iPad: Inhalt scrollt in eigener Fläche, die Seite selbst nie – so bleibt die untere Leiste fest (iOS-Fehler bei position:fixed) */
+const SHELL=(()=>{try{return matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<900}catch(_){return false}})();
+const shellOn=()=>{try{return SHELL&&matchMedia("(max-width:899px)").matches}catch(_){return false}};
+function toTop(){try{window.scrollTo(0,0)}catch(_){}if(shellOn()&&document.body)document.body.scrollTop=0}
+if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerHeight;
+ const kbOpen=()=>{const a=document.activeElement;return!!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox"&&a.type!=="radio"&&a.type!=="file"};
+ const fix=()=>{if(shellOn()&&!kbOpen()&&(window.scrollY||window.pageYOffset||document.documentElement.scrollTop))window.scrollTo(0,0)};
+ window.addEventListener("scroll",fix,{passive:true});
+ window.addEventListener("resize",()=>{if(!kbOpen())maxH=Math.max(maxH,window.innerHeight)});
+ window.addEventListener("orientationchange",()=>{maxH=0;setTimeout(()=>{maxH=window.innerHeight},500)});
+ document.addEventListener("focusout",()=>setTimeout(()=>{if(kbOpen()||!shellOn())return;fix();
+  if(maxH&&window.innerHeight<maxH-4){const b=document.body,st=b.scrollTop;b.style.display="none";void b.offsetHeight;b.style.display="";b.scrollTop=st;fix()}},350));
+ if(window.visualViewport)visualViewport.addEventListener("resize",()=>setTimeout(fix,80));
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
+</script>
+<script>
+const VER="1.66";
 const HIST=[
+ ["1.66","30.11.2026",["Konten → 📊 Auswertung je Verkauf: neue Zeile „Verlust durch Fertigung“ – Gewichtsverlust aus den Arbeitsschritten (v. a. Polieren) der verkauften Waren in g, davon Polieren, als Feingold mit ungefährem Wert, bei wie vielen Stück und in % vom Gold"]],
+ ["1.65","30.11.2026",["Fertigung: Verlust bei Polieren/Montage wird automatisch vom Gesamtgewicht abgezogen – sobald Ausgang und Eingang eingetragen sind, ist das Gesamtgewicht das Gewicht nach dem letzten Arbeitsschritt (z. B. 2,665 → 2,645 g); egal in welchem Feld das kleinere Gewicht steht; Etikett, Listen und Karte zeigen das Endgewicht, das verbrauchte Gold (inkl. Verlust) bleibt in den Kosten"]],
+ ["1.64","28.11.2026",["iPhone: die untere Leiste bleibt jetzt fest unten und wandert beim Scrollen nicht mehr mit (Übersicht, Fertigung, Lager usw.) – der Inhalt scrollt in einer eigenen Fläche; nach dem Tippen (Tastatur zu) rückt die Ansicht automatisch wieder an die richtige Stelle"]],
+ ["1.63","27.11.2026",["Konten → Wareneingang: „📦 Ins Lager aufnehmen“ – Lagersteine (Einzelstein mit Zertifikat oder Steine nach Karat) und fertige Ware des Lieferanten gleich mit einlagern; fertige Ware bekommt automatisch die nächste Nummer, Gold/Karat, Gewicht, Hauptstein, D2, Zertifikat, Einkaufs- und Etikettenpreis; Betrag wird aus den Einkaufspreisen zusammengerechnet; „🏷️ Etiketten“ direkt im Verlauf; Löschen der Buchung nimmt unbenutzte Teile wieder aus dem Lager"]],
+ ["1.62","26.11.2026",["Bestellungen: 🔎 automatische Erkennung – beim Anhängen von Fotos, Screenshots oder PDFs liest die App den Text und trägt die Positionen selbst ein (Artikel, Anzahl, Gold/Karat, Goldfarbe, Steingröße, Form, Echt/CVD/HPHT, Ringgröße/Gravur, Frist); in claude.ai mit KI, in der Handy-/Laptop-App per Texterkennung (Internet nötig) oder über eingefügten Text","Anhänge bei Bestellungen und Notizen: groß geöffnet zwischen allen Fotos und PDFs wischen (oder ‹ › bzw. Pfeiltasten), mit Zähler; PDFs am Laptop direkt im Fenster"]],
+ ["1.61","26.11.2026",["Zebra-Etikett 1:1 wie die ZebraDesigner-Vorlage: D2-Zeile ist wieder da (fehlte seit 1.58), D / D2 / Gramm in gleicher Schrift, Farbe+Reinheit breiter, Preis rechtsbündig mit ca. 3 mm Abstand zum Strich, LG oben breit, Barcode höher und so schmal wie bei ZebraDesigner, 14K mittig daneben, Seriennummer unten; die Vorschau zeigt jetzt genau das gedruckte Layout"]],
  ["1.60","24.11.2026",["Zebra: Etiketten werden langsamer gedruckt (2 Zoll/s) – gleichmäßigere Schriftdicke und Position, auch wenn viele Etiketten hintereinander gedruckt werden"]],
  ["1.59","24.11.2026",["Zebra-Etikett links: Schrift wird nur noch schmaler, wenn sie wirklich nicht passt (genauere Breitenberechnung je Zeichen) – „D :1.52ct“ und „E VS1“ wieder in normaler Breite, nur lange Angaben wie „D-E VVS“ werden enger"]],
  ["1.58","24.11.2026",["Zebra-Etikett: Farbe/Reinheit (z. B. D-E VVS) wird automatisch schmaler, wenn sie sonst über den linken Teil hinausgeht; ohne Zertifikat sitzen Barcode und Nummer jetzt mittig (Barcode etwas höher); 14K hält jetzt mehr Abstand zum Rand"]],
@@ -528,7 +551,7 @@ rcShow(true);
 /* ---------- Navigation und Ereignisse ---------- */
 const act={};
 function go(s){ui.s=s;["home","kasse","konten","lager","prod","verkauf","orders","set","more","notes","trips","pkg","stat","cert","imp","help"].forEach(x=>$("s-"+x).classList.toggle("hide",x!==s));
- const nv=["kasse","orders","set","more","notes","trips","pkg","stat","cert","imp","help"].includes(s)?"more":s;document.querySelectorAll(".nb button").forEach(b=>b.classList.toggle("on",b.classList.contains("nbs")?b.dataset.v===s:(b.dataset.v===nv&&!(nv==="more"&&s!=="more"&&matchMedia("(min-width:900px)").matches))));render();window.scrollTo(0,0)}
+ const nv=["kasse","orders","set","more","notes","trips","pkg","stat","cert","imp","help"].includes(s)?"more":s;document.querySelectorAll(".nb button").forEach(b=>b.classList.toggle("on",b.classList.contains("nbs")?b.dataset.v===s:(b.dataset.v===nv&&!(nv==="more"&&s!=="more"&&matchMedia("(min-width:900px)").matches))));render();toTop()}
 const NVM=["kasse","orders","set","more","notes","trips","pkg","stat","cert","imp","help"];
 function navReset(v){const R={konten:()=>{ui.pid=null;ui.kf=null;ui.pe=false;ui.pf=null;ui.wx=null;ui.sd={};ui.mx={};ui.cov={}},
  lager:()=>{ui.se=null;ui.sb=null;ui.lq=""},prod:()=>{ui.pd=null;ui.lp=null;ui.cp=null;ui.pq="";ui.ps="";ui.pg="";ui.pqm=false;ui.sq={}},
@@ -885,6 +908,104 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Konten → 📊 Auswertung je Verkauf: neue Zeile „Verlust durch Fertigung“ – Gewichtsverlust aus den Arbeitsschritten (v. a. Polieren) der verkauften Waren in g, davon Polieren, als Feingold mit ungefährem Wert, bei wie vielen Stück und in % vom Gold ~ Accounts → 📊 Evaluation per sale: new line “Loss from production” – weight loss from the work steps (mainly polishing) of the sold items in g, of which polishing, as fine gold with approximate value, on how many pieces and in % of the gold ~ Hesaplar → 📊 Satış değerlendirmesi: yeni satır „Üretim firesi“ – satılan ürünlerin iş adımlarından (özellikle cila) gelen ağırlık kaybı g olarak, bunun cila kısmı, yaklaşık değeriyle saf altın olarak, kaç parçada ve altının %'si olarak
+Verlust durch Fertigung ~ Loss from production ~ Üretim firesi
+davon Polieren # g ~ of which polishing # g ~ bunun # g'ı cila
+nur Polieren ~ polishing only ~ sadece cila
+Feingold # g ~ Fine gold # g ~ Saf altın # g
+Feingold # g ≈ # € ~ Fine gold # g ≈ # € ~ Saf altın # g ≈ # €
+Feingold # g ≈ # USD ~ Fine gold # g ≈ # USD ~ Saf altın # g ≈ # USD
+bei # von # Stück ~ on # of # pieces ~ # / # parçada
+# % vom Gold ~ # % of the gold ~ altının %#'i
+Fertigung: Verlust bei Polieren/Montage wird automatisch vom Gesamtgewicht abgezogen – sobald Ausgang und Eingang eingetragen sind, ist das Gesamtgewicht das Gewicht nach dem letzten Arbeitsschritt (z. B. 2,665 → 2,645 g); egal in welchem Feld das kleinere Gewicht steht; Etikett, Listen und Karte zeigen das Endgewicht, das verbrauchte Gold (inkl. Verlust) bleibt in den Kosten ~ Production: loss from polishing/setting is automatically subtracted from the total weight – as soon as out and in are entered, the total weight is the weight after the last work step (e.g. 2.665 → 2.645 g); no matter which field holds the smaller weight; label, lists and card show the final weight, the gold used (incl. loss) stays in the costs ~ Üretim: cila/mıhlama firesi toplam ağırlıktan otomatik düşülür – çıkış ve giriş girildiği anda toplam ağırlık son iş adımından sonraki ağırlıktır (örn. 2,665 → 2,645 g); küçük ağırlık hangi alanda olursa olsun; etiket, listeler ve kart son ağırlığı gösterir, kullanılan altın (fire dahil) maliyette kalır
+Gewicht nach Polieren ~ Weight after polishing ~ Cila sonrası ağırlık
+Gewicht nach Montage ~ Weight after setting ~ Mıhlama sonrası ağırlık
+Gewicht nach Montage D2 ~ Weight after D2 setting ~ D2 mıhlama sonrası ağırlık
+Gewicht nach Arbeitsschritt ~ Weight after work step ~ İş adımı sonrası ağırlık
+Verlust # g abgezogen ~ loss of # g subtracted ~ # g fire düşüldü
+aus Ausgang/Eingang der Arbeitsschritte ~ from out/in of the work steps ~ iş adımlarının çıkış/girişinden
+Endgewicht # g ~ Final weight # g ~ Son ağırlık # g
++# g (Steine) ~ +# g (stones) ~ +# g (taşlar)
+Kein Verlust ~ No loss ~ Fire yok
+Verlust # g ~ Loss # g ~ Fire # g
+iPhone: die untere Leiste bleibt jetzt fest unten und wandert beim Scrollen nicht mehr mit (Übersicht, Fertigung, Lager usw.) – der Inhalt scrollt in einer eigenen Fläche; nach dem Tippen (Tastatur zu) rückt die Ansicht automatisch wieder an die richtige Stelle ~ iPhone: the bottom bar now stays fixed at the bottom and no longer moves while scrolling (overview, production, stock etc.) – the content scrolls in its own area; after typing (keyboard closed) the view snaps back into place automatically ~ iPhone: alt çubuk artık altta sabit kalıyor, kaydırırken kaymıyor (genel bakış, üretim, depo vb.) – içerik kendi alanında kayıyor; yazdıktan sonra (klavye kapanınca) görünüm otomatik olarak yerine oturuyor
+Konten → Wareneingang: „📦 Ins Lager aufnehmen“ – Lagersteine (Einzelstein mit Zertifikat oder Steine nach Karat) und fertige Ware des Lieferanten gleich mit einlagern; fertige Ware bekommt automatisch die nächste Nummer, Gold/Karat, Gewicht, Hauptstein, D2, Zertifikat, Einkaufs- und Etikettenpreis; Betrag wird aus den Einkaufspreisen zusammengerechnet; „🏷️ Etiketten“ direkt im Verlauf; Löschen der Buchung nimmt unbenutzte Teile wieder aus dem Lager ~ Accounts → Goods in: “📦 Add to stock” – store stock stones (single stone with certificate or stones by carat) and finished goods from the supplier right away; finished goods automatically get the next number, gold/karat, weight, main stone, D2, certificate, purchase and label price; the amount is added up from the purchase prices; “🏷️ Labels” directly in the history; deleting the posting removes unused items from stock again ~ Hesaplar → Mal girişi: „📦 Depoya al“ – tedarikçiden gelen depo taşları (sertifikalı tek taş veya karata göre taşlar) ve hazır mallar hemen depoya alınır; hazır mal otomatik olarak sonraki numarayı alır, altın/ayar, ağırlık, ana taş, D2, sertifika, alış ve etiket fiyatı; tutar alış fiyatlarından toplanır; geçmişte doğrudan „🏷️ Etiketler“; kayıt silinince kullanılmamış parçalar depodan tekrar çıkar
+📦 Ins Lager aufnehmen (optional) ~ 📦 Add to stock (optional) ~ 📦 Depoya al (isteğe bağlı)
+Lagersteine oder fertige Ware dieses Lieferanten gleich mit einlagern – der Betrag wird aus den Einkaufspreisen zusammengerechnet. ~ Store stock stones or finished goods from this supplier right away – the amount is added up from the purchase prices. ~ Bu tedarikçinin depo taşlarını veya hazır mallarını hemen depoya al – tutar alış fiyatlarından toplanır.
+💎 + Lagerstein ~ 💎 + Stock stone ~ 💎 + Depo taşı
+💍 + Fertige Ware ~ 💍 + Finished item ~ 💍 + Hazır mal
+💎 Lagerstein ~ 💎 Stock stone ~ 💎 Depo taşı
+💍 Fertige Ware ~ 💍 Finished item ~ 💍 Hazır mal
+Einzelstein mit Nummer/Zertifikat ~ Single stone with number/certificate ~ Numaralı/sertifikalı tek taş
+z. B. D2 Steine 1,3 mm ~ e.g. D2 stones 1.3 mm ~ örn. D2 taşlar 1,3 mm
+Menge ct gesamt ~ Total quantity ct ~ Toplam miktar ct
+Stück (optional) ~ Pieces (optional) ~ Adet (isteğe bağlı)
+Einkaufspreis ~ Purchase price ~ Alış fiyatı
+optional ~ optional ~ isteğe bağlı
+Code des Lieferanten ~ Supplier code ~ Tedarikçi kodu
+Gold (Karat) ~ Gold (karat) ~ Altın (ayar)
+Goldgewicht g ~ Gold weight g ~ Altın ağırlığı g
+Hauptstein ct ~ Main stone ct ~ Ana taş ct
+Zertifikat Hauptstein (optional) ~ Main stone certificate (optional) ~ Ana taş sertifikası (isteğe bağlı)
+D2 Seitensteine ct ~ D2 side stones ct ~ D2 yan taşlar ct
+D2 Stück ~ D2 pieces ~ D2 adet
+z. B. Solitärring ~ e.g. solitaire ring ~ örn. tektaş yüzük
+✓ Übernehmen ~ ✓ Apply ~ ✓ Uygula
+Nummer ~ Number ~ Numara
+Bitte eine Bezeichnung eintragen ~ Please enter a description ~ Lütfen bir tanım gir
+Stein # ist schon im Lager ~ Stone # is already in stock ~ Taş # zaten depoda
+Stein # ist schon verbaut ~ Stone # is already set in a piece ~ Taş # zaten bir ürüne takılı
+Stein # ist schon in dieser Liste ~ Stone # is already in this list ~ Taş # zaten bu listede
+Bitte Karat des Hauptsteins eintragen ~ Please enter the main stone carat ~ Lütfen ana taşın karatını gir
+Bitte die offene Lager-Angabe erst übernehmen oder abbrechen ~ Please apply or cancel the open stock entry first ~ Lütfen önce açık depo girişini uygula veya iptal et
+# eingelagerte Teile bleiben (schon verwendet/verkauft) ~ # stocked items remain (already used/sold) ~ # depolanan parça kalıyor (zaten kullanıldı/satıldı)
+Gebucht – # Teile eingelagert ~ Posted – # items stocked ~ Kaydedildi – # parça depoya alındı
+🏷️ Etiketten (#) ~ 🏷️ Labels (#) ~ 🏷️ Etiketler (#)
+Keine Ware mehr im Lager ~ No goods left in stock ~ Depoda mal kalmadı
+EK # € ~ cost # € ~ alış # €
+EK # USD ~ cost # USD ~ alış # USD
+Einkauf ~ Purchase ~ Alış
+Wareneingang von ~ Goods in from ~ Mal girişi:
+# Position ~ # item ~ # kalem
+# Positionen ~ # items ~ # kalem
+# Stück ~ # pcs ~ # adet
+erkannt ~ recognised ~ tanındı
+erkannt mit KI ~ recognised with AI ~ yapay zekâ ile tanındı
+dann speichern ~ then save ~ sonra kaydet
+Bestellungen: 🔎 automatische Erkennung – beim Anhängen von Fotos, Screenshots oder PDFs liest die App den Text und trägt die Positionen selbst ein (Artikel, Anzahl, Gold/Karat, Goldfarbe, Steingröße, Form, Echt/CVD/HPHT, Ringgröße/Gravur, Frist); in claude.ai mit KI, in der Handy-/Laptop-App per Texterkennung (Internet nötig) oder über eingefügten Text ~ Orders: 🔎 automatic recognition – when you attach photos, screenshots or PDFs the app reads the text and fills in the items itself (article, quantity, gold/karat, gold colour, stone size, shape, natural/CVD/HPHT, ring size/engraving, deadline); in claude.ai with AI, in the phone/laptop app via text recognition (internet needed) or from pasted text ~ Siparişler: 🔎 otomatik tanıma – fotoğraf, ekran görüntüsü veya PDF eklendiğinde uygulama metni okur ve kalemleri kendisi doldurur (ürün, adet, altın/ayar, altın rengi, taş büyüklüğü, kesim, doğal/CVD/HPHT, yüzük ölçüsü/gravür, termin); claude.ai'de yapay zekâ ile, telefon/laptop uygulamasında metin tanıma ile (internet gerekir) veya yapıştırılan metinden
+Anhänge bei Bestellungen und Notizen: groß geöffnet zwischen allen Fotos und PDFs wischen (oder ‹ › bzw. Pfeiltasten), mit Zähler; PDFs am Laptop direkt im Fenster ~ Attachments in orders and notes: when opened large, swipe between all photos and PDFs (or ‹ › / arrow keys), with counter; PDFs shown directly in the window on the laptop ~ Sipariş ve notlardaki ekler: büyük açıldığında tüm fotoğraf ve PDF'ler arasında kaydırma (veya ‹ › / ok tuşları), sayaçlı; laptopta PDF'ler doğrudan pencerede
+🔎 Bestellung automatisch erkennen ~ 🔎 Recognise order automatically ~ 🔎 Siparişi otomatik tanı
+Liest Fotos, Screenshots und PDFs der Anhänge (oder eingefügten Text) und trägt die Positionen ein – danach bitte prüfen. ~ Reads photos, screenshots and PDFs in the attachments (or pasted text) and fills in the items – please check afterwards. ~ Eklerdeki fotoğraf, ekran görüntüsü ve PDF'leri (veya yapıştırılan metni) okur ve kalemleri doldurur – sonra lütfen kontrol et.
+🔎 Anhänge lesen & eintragen ~ 🔎 Read attachments & fill in ~ 🔎 Ekleri oku ve doldur
+… oder Text hier einfügen (WhatsApp, E-Mail; iPhone: im Foto lange auf den Text drücken → Kopieren) ~ … or paste text here (WhatsApp, e-mail; iPhone: long-press the text in the photo → Copy) ~ … veya metni buraya yapıştır (WhatsApp, e-posta; iPhone: fotoğraftaki metne uzun bas → Kopyala)
+📝 Text auswerten ~ 📝 Analyse text ~ 📝 Metni değerlendir
+🔎 Lese … ~ 🔎 Reading … ~ 🔎 Okunuyor …
+🤖 KI liest # Foto … ~ 🤖 AI reading # photo … ~ 🤖 Yapay zekâ # fotoğrafı okuyor …
+🤖 KI liest # Fotos … ~ 🤖 AI reading # photos … ~ 🤖 Yapay zekâ # fotoğrafı okuyor …
+🤖 KI liest # Foto + Text … ~ 🤖 AI reading # photo + text … ~ 🤖 Yapay zekâ # fotoğraf + metni okuyor …
+🤖 KI liest # Fotos + Text … ~ 🤖 AI reading # photos + text … ~ 🤖 Yapay zekâ # fotoğraf + metni okuyor …
+🤖 KI liest Text … ~ 🤖 AI reading text … ~ 🤖 Yapay zekâ metni okuyor …
+🔎 Texterkennung Foto # von # … (beim ersten Mal ca. # MB laden) ~ 🔎 Text recognition photo # of # … (first time loads approx. # MB) ~ 🔎 Metin tanıma fotoğraf # / # … (ilk seferde yaklaşık # MB yüklenir)
+Texterkennung für Fotos braucht Internet – oder Text im Foto markieren, kopieren und unten einfügen. ~ Text recognition for photos needs internet – or select the text in the photo, copy it and paste it below. ~ Fotoğraflarda metin tanıma için internet gerekir – veya fotoğraftaki metni seç, kopyala ve aşağıya yapıştır.
+Texterkennung für Fotos ist hier nicht möglich – Text im Foto markieren (iPhone: lange drücken), kopieren und unten einfügen. ~ Text recognition for photos is not possible here – select the text in the photo (iPhone: long-press), copy it and paste it below. ~ Fotoğraflarda metin tanıma burada mümkün değil – fotoğraftaki metni seç (iPhone: uzun bas), kopyala ve aşağıya yapıştır.
+Keine Bestellung im Anhang erkannt – bitte von Hand eintragen oder Text unten einfügen. ~ No order recognised in the attachment – please enter it by hand or paste text below. ~ Ekte sipariş tanınmadı – lütfen elle gir veya metni aşağıya yapıştır.
+Keine Bestellung im Text erkannt – bitte von Hand eintragen oder Text unten einfügen. ~ No order recognised in the text – please enter it by hand or paste text below. ~ Metinde sipariş tanınmadı – lütfen elle gir veya metni aşağıya yapıştır.
+Nichts erkannt ~ Nothing recognised ~ Hiçbir şey tanınmadı
+✓ # Position (# Stück) erkannt ~ ✓ # item (# pcs) recognised ~ ✓ # kalem (# adet) tanındı
+✓ # Positionen (# Stück) erkannt ~ ✓ # items (# pcs) recognised ~ ✓ # kalem (# adet) tanındı
+✓ # Position (# Stück) erkannt mit KI ~ ✓ # item (# pcs) recognised with AI ~ ✓ # kalem (# adet) yapay zekâ ile tanındı
+✓ # Positionen (# Stück) erkannt mit KI ~ ✓ # items (# pcs) recognised with AI ~ ✓ # kalem (# adet) yapay zekâ ile tanındı
+Frist # ~ Deadline # ~ Termin #
+bitte prüfen, dann speichern ~ please check, then save ~ lütfen kontrol et, sonra kaydet
+📋 # Position eingetragen ~ 📋 # item filled in ~ 📋 # kalem girildi
+📋 # Positionen eingetragen ~ 📋 # items filled in ~ 📋 # kalem girildi
+bitte prüfen ~ please check ~ lütfen kontrol et
+Erkennung fehlgeschlagen – bitte Text unten einfügen. ~ Recognition failed – please paste text below. ~ Tanıma başarısız – lütfen metni aşağıya yapıştır.
+Bitte zuerst Text einfügen ~ Please paste text first ~ Lütfen önce metni yapıştır
+Erst Foto oder PDF anhängen ~ Attach a photo or PDF first ~ Önce fotoğraf veya PDF ekle
+PDF öffnen ~ Open PDF ~ PDF'yi aç
+Öffnen ~ Open ~ Aç
+Zebra-Etikett 1:1 wie die ZebraDesigner-Vorlage: D2-Zeile ist wieder da (fehlte seit 1.58), D / D2 / Gramm in gleicher Schrift, Farbe+Reinheit breiter, Preis rechtsbündig mit ca. 3 mm Abstand zum Strich, LG oben breit, Barcode höher und so schmal wie bei ZebraDesigner, 14K mittig daneben, Seriennummer unten; die Vorschau zeigt jetzt genau das gedruckte Layout ~ Zebra label 1:1 like the ZebraDesigner template: D2 line is back (missing since 1.58), D / D2 / grams in the same font, colour+clarity wider, price right-aligned about 3 mm before the line, LG on top and wide, barcode taller and as narrow as in ZebraDesigner, 14K centred next to it, serial number at the bottom; the preview now shows exactly the printed layout ~ Zebra etiketi ZebraDesigner şablonunun birebir aynısı: D2 satırı geri geldi (1.58'den beri eksikti), D / D2 / gram aynı yazıda, renk+berraklık daha geniş, fiyat çizgiden yaklaşık 3 mm önce sağa hizalı, LG üstte ve geniş, barkod daha yüksek ve ZebraDesigner'daki kadar dar, 14K yanında ortada, seri numarası altta; önizleme artık tam olarak basılan düzeni gösterir
 Zebra: Etiketten werden langsamer gedruckt (2 Zoll/s) – gleichmäßigere Schriftdicke und Position, auch wenn viele Etiketten hintereinander gedruckt werden ~ Zebra: labels are printed more slowly (2 in/s) – more even text thickness and position, even when many labels are printed in a row ~ Zebra: etiketler daha yavaş basılır (2 inç/sn) – arka arkaya çok etiket basılsa bile daha eşit yazı kalınlığı ve konum
 Zebra-Etikett links: Schrift wird nur noch schmaler, wenn sie wirklich nicht passt (genauere Breitenberechnung je Zeichen) – „D :1.52ct“ und „E VS1“ wieder in normaler Breite, nur lange Angaben wie „D-E VVS“ werden enger ~ Zebra label left: text only gets narrower when it really doesn't fit (more precise width per character) – “D :1.52ct” and “E VS1” back to normal width, only long values like “D-E VVS” get narrower ~ Zebra etiketi sol: yazı yalnızca gerçekten sığmadığında daralır (karakter başına daha hassas genişlik) – “D :1.52ct” ve “E VS1” yine normal genişlikte, yalnızca “D-E VVS” gibi uzun değerler daralır
 Zebra-Etikett: Farbe/Reinheit (z. B. D-E VVS) wird automatisch schmaler, wenn sie sonst über den linken Teil hinausgeht; ohne Zertifikat sitzen Barcode und Nummer jetzt mittig (Barcode etwas höher); 14K hält jetzt mehr Abstand zum Rand ~ Zebra label: colour/clarity (e.g. D-E VVS) gets narrower automatically if it would run past the left part; without certificate barcode and number now sit centred (barcode a bit taller); 14K now keeps more distance from the edge ~ Zebra etiketi: renk/berraklık (ör. D-E VVS) sol kısmı aşacaksa otomatik daralır; sertifikasızda barkod ve numara artık ortada (barkod biraz daha yüksek); 14K kenardan daha fazla mesafe bırakır
@@ -2437,7 +2558,7 @@ function ordForm(){const f=ui.of=(ui.of&&ui.of.cur)?ui.of:newOf(),c=f.cur,n=f.it
  <button class="sec" data-a="oadd">+ Position hinzufügen</button>
  <div style="height:10px"></div>
  ${F("Notiz",I("ui.of.note",f.note,"z. B. Größe 54, bis Freitag"))}${F("Datum",`<input type="date" data-f="ui.of.date" value="${f.date}" data-r="1">`)}${dueForm("ui.of")}
- <div class="lbl"><b>Anhänge</b> <small class="mu">(Fotos, Skizzen, Scans, PDF)</small></div>${attHTML(f.att||[],"")}
+ <div class="lbl"><b>Anhänge</b> <small class="mu">(Fotos, Skizzen, Scans, PDF)</small></div>${attHTML(f.att||[],"")}${ocrBox(f)}
  <div class="row" style="margin:0"><button data-a="osave">${f.eid?"Änderungen speichern":"Bestellung speichern"}</button>${f.eid?'<button class="sec" data-a="ocancel">Abbrechen</button>':""}</div>
  <p class="mu" style="margin:6px 0 0">Mehrere Positionen: jede mit „+ Position hinzufügen“ übernehmen. Eine ausgefüllte, noch nicht übernommene Position wird beim Speichern mitgenommen.</p>`}
 act.oadd=()=>{const f=ui.of,x=posFrom(f.cur);if(!x)return;f.items.push(x);
@@ -2454,7 +2575,7 @@ act.oedit=d=>{const o=data.orders.find(x=>x.id===Number(d.id));if(!o)return;
  ui.of={no:o.no,ov:true,note:o.note||"",date:o.date,dk:o.due?"x":"",due:o.due||"",items:JSON.parse(JSON.stringify(oItems(o))),cur:newPos(),dirty:false,att:(o.att||[]).slice(),eid:o.id};
  ui.pid=o.pid;ui.kdir="ord";ui.kf=null;go("konten");toast("Bestellung "+o.no+" wird bearbeitet")};
 act.osave=()=>{const f=ui.of;if(!ui.pid){toast("Keine Person gewählt");return}
- let items=f.items.slice();
+ let items=f.items.map(x=>{const y=Object.assign({},x);delete y._ocr;return y});
  if(!items.length||f.dirty){const x=posFrom(f.cur);if(!x)return;items.push(x)}
  const no=String(f.no).trim();if(!no){toast("Nummer fehlt");return}
  if(data.orders.some(o=>o.no===no&&o.id!==f.eid)){toast("Diese Nummer gibt es schon");return}
@@ -2836,7 +2957,7 @@ function rNotes(){const e=$("s-notes");
  <div class="card" id="nrows">${noteRows()}</div>`}
 const nowIso=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+"T"+z(d.getHours())+":"+z(d.getMinutes())};
 act.nnew=()=>{ui.ne={id:0,title:"",text:"",pin:false};rNotes()};
-act.nedit=d=>{const x=data.notes.find(n=>n.id===Number(d.id));if(x){ui.ne={...x,att:[...(x.att||[])]};rNotes();window.scrollTo(0,0)}};
+act.nedit=d=>{const x=data.notes.find(n=>n.id===Number(d.id));if(x){ui.ne={...x,att:[...(x.att||[])]};rNotes();toTop()}};
 act.nback=()=>{ui.ne=null;rNotes()};
 act.nsave=()=>{const n=ui.ne;if(!n)return;if(!String(n.title).trim()&&!String(n.text).trim()&&!(n.att||[]).length){toast("Notiz ist leer");return}
  const o={id:n.id||uid(),title:String(n.title||"").trim(),text:String(n.text||""),pin:!!n.pin,upd:nowIso()};if((n.att||[]).length)o.att=n.att;
@@ -2854,7 +2975,7 @@ function attAdd(oid,a){if(oid==="n"){if(ui.ne)(ui.ne.att=ui.ne.att||[]).push(a);
 function imgShrink(src,cb){const im=new Image();im.onload=()=>{try{const sc=Math.min(1,1400/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*sc)),hh=Math.max(1,Math.round(im.height*sc)),c=document.createElement("canvas");c.width=w;c.height=hh;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,hh);x.drawImage(im,0,0,w,hh);cb(c.toDataURL("image/jpeg",.78))}catch(_){cb(null)}};im.onerror=()=>cb(null);im.src=src}
 document.addEventListener("change",e=>{const el=e.target;if(!el||!el.classList||!el.classList.contains("attin")||!el.files||!el.files.length)return;
  const oid=el.dataset.oid||"",files=[...el.files];let left=files.length;
- const done=()=>{if(--left<=0){render();toast("Anhang hinzugefügt"+(oid==="n"?" – mit „Speichern“ übernehmen":oid?"":" – mit „Bestellung speichern“ übernehmen"))}};
+ const done=()=>{if(--left<=0){render();toast("Anhang hinzugefügt"+(oid==="n"?" – mit „Speichern“ übernehmen":oid?"":" – mit „Bestellung speichern“ übernehmen"));if(oid===""&&ui.of)setTimeout(()=>ordRecog("auto"),60)}};
  files.forEach(f=>{const fr=new FileReader();fr.onload=()=>{
   if(String(f.type).startsWith("image/"))imgShrink(fr.result,u=>{if(u)attAdd(oid,{id:uid(),name:f.name||"Foto",type:"image/jpeg",data:u,added:today()});else toast("Bild konnte nicht gelesen werden");done()});
   else if(f.type==="application/pdf"){if(f.size>5*1024*1024){toast("PDF zu groß (max. 5 MB)");done();return}attAdd(oid,{id:uid(),name:f.name||"Dokument.pdf",type:"application/pdf",data:fr.result,added:today()});done()}
@@ -2862,12 +2983,110 @@ document.addEventListener("change",e=>{const el=e.target;if(!el||!el.classList||
  el.value=""});
 act.adel=d=>{const k="ad"+d.aid;if(!armed(k)){ui.arm={k,t:Date.now()};render();setTimeout(()=>{if(!armed(k))render()},5200);return}
  ui.arm=null;const l=attList(d.oid);if(l){const i=l.findIndex(a=>a.id===Number(d.aid));if(i>=0)l.splice(i,1)}render()};
-act.aopen=d=>{const l=attList(d.oid),a=l&&l.find(x=>x.id===Number(d.aid));if(!a)return;
- if(a.type.startsWith("image/")){let ov=$("ov");if(!ov){ov=document.createElement("div");ov.id="ov";document.body.appendChild(ov)}
-  ov.innerHTML=`<img src="${a.data}" alt=""><button class="sec sm x" data-a="aclose">Schließen</button>`;ov.style.display="flex";return}
- try{const b=atob(a.data.split(",")[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
-  const url=URL.createObjectURL(new Blob([u],{type:a.type})),x=document.createElement("a");x.href=url;x.target="_blank";x.rel="noopener";x.download=a.name||"Dokument.pdf";document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(_){toast("Konnte nicht geöffnet werden")}};
-act.aclose=()=>{const ov=$("ov");if(ov){ov.style.display="none";ov.innerHTML=""}};
+/* ---------- Bestellung aus Foto / PDF / Text erkennen ---------- */
+const OCT_V=["0,5","0,6","0,7","0,8","0,9","1","1,5","2"];
+function ordPos(k){const x={art:"Ring",model:"",own:"",met:"Gold",col:"",cy:"",fein:"",ct:"",ctc:"",nat:"",form:"",pnote:"",qty:1};Object.entries(k||{}).forEach(([a,b])=>{if(b!==undefined&&b!==null)x[a]=b});
+ x.qty=Math.max(1,Math.round(Number(String(x.qty).replace(",","."))||1));if(!OART.includes(x.art)){x.own=x.own||String(x.art||"");x.art=x.own?"Anderes (selbst eingeben)":"Ring"}
+ if(!OMET.includes(x.met))x.met="Gold";if(x.met!=="Gold")x.col="";else if(!["y","w","h","c"].includes(x.col))x.col="y";
+ if(!OFEIN.some(f=>f[0]===x.fein))x.fein="";if(!SNAT.includes(x.nat))x.nat="";if(!L_FORM.includes(x.form))x.form="";
+ const c=Number(String(x.ct||x.ctc||"").replace(",","."));if(c>0&&c<100){const s=String(Math.round(c*100)/100).replace(".",",");if(OCT_V.includes(s)){x.ct=s;x.ctc=""}else{x.ct="x";x.ctc=s}}else{x.ct="";x.ctc=""}
+ if(x.model&&!data.models.some(m=>m.toLowerCase()===String(x.model).toLowerCase()))x.pnote=[x.model,x.pnote].filter(Boolean).join(" · "),x.model="";else if(x.model)x.model=data.models.find(m=>m.toLowerCase()===String(x.model).toLowerCase())||"";
+ return{art:x.art,model:x.model,own:String(x.own||"").trim(),met:x.met,col:x.col,cy:String(x.cy||""),fein:x.fein,ct:x.ct,ctc:x.ctc,nat:x.nat,form:x.form,pnote:String(x.pnote||"").trim(),qty:x.qty,pids:[],del:[]}}
+const ORX={
+ art:[[/ohr(ring|stecker|hänger)|earring|k[üu]pe/i,"Ohrringe"],[/(diamant|brillant|tennis|p[ıi]rlanta)[\s-]*(arm|brace|bilek)|tennis\s*(arm|brace)/i,"Diamantarmband"],[/armband|armreif|bracelet|bileklik|bilezik/i,"Armband"],
+  [/anh[äa]nger|pendant|kolye\s*ucu|charm/i,"Anhänger"],[/kette|collier|necklace|kolye|chain/i,"Kette"],
+  [/(ring|y[üu]z[üu]k).*(seitenst|side\s*stone|pav[ée]|halo|yan\s*ta[şs])|(seitenst|side\s*stone|pav[ée]|halo|yan\s*ta[şs]).*(ring|y[üu]z[üu]k)/i,"Ring mit Seitensteinen"],
+  [/diamantring|memoire|eternity|tamtur|diamond\s*ring|p[ıi]rlanta\s*y[üu]z[üu]k/i,"Diamantring"],[/\bringe?\b|y[üu]z[üu]k|solit[äa]r|tekta[şs]|verlobungsring|ehering|\bband\b/i,"Ring"]],
+ form:[[/\b(rund|round|brillant(schliff)?|yuvarlak)\b/i,"Rund (Brillant)"],[/radiant/i,"Radiant"],[/prin[cz]ess?/i,"Prinzess"],[/\boval\b/i,"Oval"],[/marquise|navette|mekik/i,"Marquise"],[/\b(birne|pear|tropfen|damla)\b/i,"Birne"],[/\b(herz|heart|kalp)\b/i,"Herz"],[/smaragd|emerald|zümrüt/i,"Smaragd"],[/kissen|cushion|yast[ıi]k/i,"Kissen (Cushion)"],[/baguette/i,"Baguette"],[/asscher|ascher/i,"Ascher"]],
+ fein:{8:"333",9:"333",10:"333",14:"585",18:"750",21:"875",22:"916",24:"999",333:"333",375:"333",585:"585",750:"750",875:"875",916:"916",999:"999"}};
+function ordParse(txt){const T=String(txt||"").replace(/\r/g,"").replace(/[|]/g," ");const L=T.split("\n").map(l=>l.replace(/\s+/g," ").trim()).filter(Boolean);
+ const attr=(l,o)=>{let m;
+  if(/ros[ée]\s*gold|rotgold|rose\s*gold|rose\b|pembe\s*alt[ıi]n/i.test(l))o.met="Roségold";else if(/silber|silver|g[üu]m[üu][şs]|\b925\b/i.test(l))o.met="Silber";else if(/platin/i.test(l))o.met="Platin";else if(/gold|alt[ıi]n|\b(8|9|10|14|18|21|22|24)\s?(k|kt|ct\s*gold|karat\s*gold|ayar)\b|\b(333|375|585|750|875|916|999)\b/i.test(l))o.met=o.met||"Gold";
+  const w=/wei(ß|ss)\s*gold|white\s*gold|beyaz|\bwg\b|wei(ß|ss)\b/i.test(l),y=/gelb\s*gold|yellow\s*gold|sar[ıi]\b|\byg\b|gelb\b/i.test(l);if(w&&y)o.col="h";else if(w)o.col="w";else if(y)o.col="y";
+  if((m=l.match(/\b(8|9|10|14|18|21|22|24)\s?(k\b|kt\b|kar\b|karat(?!\s*(diamant|stein|brill))|ayar)/i)))o.fein=ORX.fein[m[1]];else if((m=l.match(/\b(333|375|585|750|875|916|999)\b(?!\s*(€|eur|\$|usd|tl))/i)))o.fein=o.fein||ORX.fein[m[1]];
+  if((m=l.match(/(\d{1,2}[.,]\d{1,3}|\d{1,2})\s?(ct|cts|crt|carat|karat\s*(diamant|stein|brill)|kr\b|krt\b)/i))&&!(Number(m[1].replace(",","."))>=8&&/k|karat/i.test(m[2])&&!/ct|carat/i.test(m[2])))o.ct=m[1];
+  for(const[r,v]of ORX.form)if(r.test(l)){o.form=v;break}
+  if(/\bcvd\b|lab\s*-?\s*(grown|diamant|diamond)?|labor|lgd\b/i.test(l))o.nat=/hpht/i.test(l)?"HPHT":"CVD";else if(/hpht/i.test(l))o.nat="HPHT";else if(/nat[üu]r(lich|al)?|echt|natural|do[ğg]al/i.test(l))o.nat="Echt";
+  if((m=l.match(/(?:ring\s*)?(gr(ö|o)(ß|ss)e|gr\.|size|[öo]l[çc][üu]|ringma(ß|ss)|r\.?gr\.?)\s*:?\s*(\d{1,2}(?:[.,]\d)?)/i)))o.pn=(o.pn?o.pn+" · ":"")+"Größe "+m[5];
+  if((m=l.match(/(gravur|engraving|grav[üu]r|yaz[ıi])\s*:?\s*(.+)$/i)))o.pn=(o.pn?o.pn+" · ":"")+"Gravur: "+m[2].replace(/^["„“']|["“”']$/g,"");
+  const mdl=data.models.find(md=>md&&new RegExp("\\b"+md.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","i").test(l));if(mdl)o.model=mdl;
+  if((m=l.match(/(?:^|\s)(\d{1,3})\s?(x|×|stk\.?|st\.|st[üu]ck|pcs|pieces|adet|teile?)(?=\s|$|[.,:;])/i))||(m=l.match(/(?:menge|anzahl|qty|quantity|adet|stückzahl)\s*:?\s*(\d{1,3})/i)))o.qty=Number(m[1]);
+  return o};
+ const out={items:[],due:"",note:"",cust:""};let glob={},cur=null;
+ L.forEach(l=>{let m;
+  if((m=l.match(/(bis|until|deadline|frist|termin|liefer(termin|datum)?|teslim(at)?|tarih)\s*:?\s*(zum\s*)?(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?/i))){const y=m[7]?(m[7].length===2?"20"+m[7]:m[7]):String(new Date().getFullYear()),d=y+"-"+String(m[6]).padStart(2,"0")+"-"+String(m[5]).padStart(2,"0");if(!isNaN(new Date(d+"T12:00:00")))out.due=d}
+  if((m=l.match(/^(kunde|kundin|customer|client|m[üu][şs]teri|name|f[üu]r)\s*:\s*(.+)$/i))){out.cust=m[2].trim();return}
+  if((m=l.match(/^(notiz|bemerkung|hinweis|note|not|a[çc][ıi]klama)\s*:\s*(.+)$/i))){out.note=(out.note?out.note+" · ":"")+m[2].trim();return}
+  let art="";for(const[r,v]of ORX.art)if(r.test(l)){art=v;break}
+  if(art){cur={art};out.items.push(cur);attr(l,cur)}else if(cur)attr(l,cur);else attr(l,glob)});
+ if(!out.items.length&&(glob.ct||glob.form||glob.qty||glob.model))out.items.push({art:"Ring"});
+ out.items=out.items.map(o=>{const k=Object.assign({},glob,o);if(!k.met&&k.fein)k.met="Gold";return ordPos({art:k.art,model:k.model,met:k.met||"Gold",col:k.col||"",fein:k.fein||"",ct:k.ct||"",nat:k.nat||"",form:k.form||"",qty:k.qty||1,pnote:k.pn||""})});
+ return out}
+
+const du2u8=u=>{const b=atob(String(u).split(",")[1]||""),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
+const tmo=(p,ms,e)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(e||"timeout")),ms))]);
+async function tesLoad(){if(window.Tesseract)return window.Tesseract;if(navigator.onLine===false)throw new Error("offline");
+ await tmo(new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=res;s.onerror=()=>rej(new Error("load"));document.head.appendChild(s)}),30000,"load");
+ if(!window.Tesseract)throw new Error("load");return window.Tesseract}
+async function ocrImgs(urls,prog){const T=await tesLoad();const w=await tmo(T.createWorker(["deu","eng","tur"]),120000,"load");const out=[];
+ try{for(let i=0;i<urls.length;i++){prog&&prog(i+1,urls.length);const r=await tmo(w.recognize(urls[i]),90000);out.push((r&&r.data&&r.data.text)||"")}}finally{try{await w.terminate()}catch(_){}}return out.join("\n")}
+const ocrOk=()=>{try{return localStorage.getItem("pusula-ocr")==="1"}catch(_){return false}};
+async function ordAI(s,txt,imgs){let lim={};try{lim=s.limits?await s.limits():{}}catch(_){}
+ const blobs=lim&&lim.images?imgs.slice(0,6).map(u=>new Blob([du2u8(u)],{type:"image/jpeg"})):[];if(!txt.trim()&&!blobs.length)return null;
+ const prompt="Du liest eine Kundenbestellung für eine Goldschmiede/Juwelier (Fotos, Screenshots von WhatsApp/E-Mail, Skizzen oder PDF-Text, Deutsch/Türkisch/Englisch) und machst daraus Positionen.\nAntworte NUR mit JSON: {\"items\":[{\"art\":\"…\",\"own\":\"\",\"model\":\"\",\"met\":\"…\",\"col\":\"\",\"fein\":\"\",\"ct\":\"\",\"form\":\"\",\"nat\":\"\",\"qty\":1,\"pnote\":\"\"}],\"due\":\"\",\"note\":\"\",\"customer\":\"\"}\n"+
+  "Regeln: art genau eins von "+JSON.stringify(OART)+" (sonst \"Anderes (selbst eingeben)\" und Bezeichnung in own). met eins von "+JSON.stringify(OMET)+". col nur bei Gold: y=Gelbgold, w=Weißgold, h=gemischt, sonst leer. fein: 333 (8K), 585 (14K), 750 (18K), 875 (21K), 916 (22K), 999 (24K) oder leer. ct = Steingröße in Karat als Zahl (z. B. 1.5), leer wenn kein Stein. form eins von "+JSON.stringify(L_FORM)+" oder leer. nat: \"Echt\" (natürlich), \"CVD\" (Labor/lab grown), \"HPHT\" oder leer. qty = Stückzahl. pnote = Ringgröße, Gravur, Besonderheiten kurz auf Deutsch. model nur wenn genau einer dieser Modellnamen passt: "+JSON.stringify(data.models)+". due = Frist/Liefertermin als YYYY-MM-DD (heute ist "+today()+") oder leer. note = sonstige wichtige Hinweise kurz auf Deutsch. customer = Name des Kunden falls erkennbar. Nichts erfinden – Unbekanntes leer lassen. Wenn keine Bestellung erkennbar ist: {\"items\":[]}."+
+  (txt.trim()?"\n\nText aus Dokumenten:\n"+txt.slice(0,12000):"");
+ const r=await s.json(prompt,Object.assign({modelTier:"default",cache:false},blobs.length?{images:blobs}:{}));
+ if(!r||typeof r!=="object")return null;
+ return{items:(Array.isArray(r.items)?r.items:[]).map(x=>ordPos(Object.assign({},x,{ct:x.ct==null?"":String(x.ct)}))),due:/^\d{4}-\d{2}-\d{2}$/.test(String(r.due||""))?r.due:"",note:String(r.note||"").trim(),cust:String(r.customer||"").trim()}}
+async function ordRecog(mode){const f=ui.of;if(!f||ui.ocrBusy)return;const att=(f.att||[]),auto=mode==="auto",onlyTxt=mode==="text";
+ const imgs=onlyTxt?[]:att.filter(a=>/^image\//.test(a.type)).map(a=>a.data),pdfs=onlyTxt?[]:att.filter(a=>a.type==="application/pdf");
+ const pasted=String(f.ocr||"").trim();
+ if(onlyTxt&&!pasted){toast("Bitte zuerst Text einfügen");return}
+ if(!onlyTxt&&!att.length){toast("Erst Foto oder PDF anhängen");return}
+ ui.ocrBusy=true;f.ocrMsg="🔎 Lese …";render();let txt="",src=[];
+ try{for(const a of pdfs){try{const rows=await readPdf(du2u8(a.data).buffer),t=rows.map(r=>r.join("  ")).join("\n");if(t.trim()){txt+=t+"\n";src.push("PDF")}}catch(_){}}
+  if(onlyTxt||(!auto&&pasted))txt+=pasted+"\n";
+  let res=null,how="";const s=await (async()=>{try{return await claude.use("sample")}catch(_){return null}})();
+  if(s){try{f.ocrMsg="🤖 KI liest "+(imgs.length?imgs.length+" Foto"+(imgs.length>1?"s":""):"")+(imgs.length&&txt.trim()?" + ":"")+(txt.trim()?"Text":"")+" …";render();res=await ordAI(s,txt,imgs);how="KI"}catch(e){res=null;if(e&&e.code==="not_granted")how="nogrant"}}
+  if(!res){if(imgs.length&&(!auto||ocrOk())){try{const t=await ocrImgs(imgs,(i,n)=>{f.ocrMsg="🔎 Texterkennung Foto "+i+" von "+n+" … (beim ersten Mal ca. 10 MB laden)";render()});if(t.trim()){txt+=t+"\n";src.push("Foto");try{localStorage.setItem("pusula-ocr","1")}catch(_){}}}
+    catch(e){if(!auto){f.ocrMsg=e&&e.message==="offline"?"Texterkennung für Fotos braucht Internet – oder Text im Foto markieren, kopieren und unten einfügen.":"Texterkennung für Fotos ist hier nicht möglich – Text im Foto markieren (iPhone: lange drücken), kopieren und unten einfügen.";ui.ocrBusy=false;render();return}}}
+   res=ordParse(txt);how="Text"}
+  if(!f.ocr&&txt.trim()&&!onlyTxt)f.ocr=txt.trim().slice(0,4000);
+  ui.ocrBusy=false;
+  if(!res||!res.items.length){f.ocrMsg=auto?"":"Keine Bestellung im "+(onlyTxt?"Text":"Anhang")+" erkannt – bitte von Hand eintragen oder Text unten einfügen.";render();if(!auto)toast("Nichts erkannt");return}
+  f.items=f.items.filter(x=>!x._ocr).concat(res.items.map(x=>Object.assign(x,{_ocr:1})));f.dirty=false;
+  if(res.due&&!f.due){f.dk="x";f.due=res.due}
+  const nt=[res.cust&&!String(pnm(ui.pid)||"").toLowerCase().includes(res.cust.toLowerCase())?"Kunde laut Dokument: "+res.cust:"",res.note].filter(Boolean).filter(t=>!String(f.note||"").includes(t)).join(" · ");if(nt)f.note=[f.note,nt].filter(Boolean).join(" · ");
+  const n=res.items.reduce((a,x)=>a+x.qty,0);f.ocrMsg="✓ "+res.items.length+" Position"+(res.items.length>1?"en":"")+" ("+n+" Stück) erkannt"+(how==="KI"?" mit KI":"")+(res.due?" · Frist "+dt(res.due):"")+" – bitte prüfen, dann speichern";
+  render();toast("📋 "+res.items.length+" Position"+(res.items.length>1?"en":"")+" eingetragen – bitte prüfen")}
+ catch(e){ui.ocrBusy=false;f.ocrMsg=auto?"":"Erkennung fehlgeschlagen – bitte Text unten einfügen.";render()}}
+act.oocr=()=>ordRecog("att");
+act.oocrt=()=>ordRecog("text");
+function ocrBox(f){const has=(f.att||[]).length;
+ return `<div class="rowc" style="margin:8px 0 10px"><b>🔎 Bestellung automatisch erkennen</b><p class="mu" style="margin:2px 0 8px">Liest Fotos, Screenshots und PDFs der Anhänge (oder eingefügten Text) und trägt die Positionen ein – danach bitte prüfen.</p>
+ ${has?`<button class="sec" data-a="oocr"${ui.ocrBusy?" disabled":""}>🔎 Anhänge lesen &amp; eintragen</button>`:""}
+ <textarea data-f="ui.of.ocr" rows="3" style="width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--fld);font-size:15px" placeholder="… oder Text hier einfügen (WhatsApp, E-Mail; iPhone: im Foto lange auf den Text drücken → Kopieren)">${esc(f.ocr||"")}</textarea>
+ <button class="sec" data-a="oocrt" style="margin-top:6px"${ui.ocrBusy?" disabled":""}>📝 Text auswerten</button>
+ ${f.ocrMsg?`<p class="mu" style="margin:8px 0 0">${esc(f.ocrMsg)}</p>`:""}</div>`}
+/* ---------- Anhänge: Galerie zum Wischen ---------- */
+function attOpenFile(a){try{const u=du2u8(a.data),url=URL.createObjectURL(new Blob([u],{type:a.type})),x=document.createElement("a");x.href=url;x.target="_blank";x.rel="noopener";x.download=a.name||"Dokument.pdf";document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(_){toast("Konnte nicht geöffnet werden")}}
+function ovEl(){let ov=$("ov");if(ov)return ov;ov=document.createElement("div");ov.id="ov";ov.style.display="none";document.body.appendChild(ov);let sx=0,sy=0;
+ ov.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+ ov.addEventListener("touchend",e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)ovGo(dx<0?1:-1)},{passive:true});
+ document.addEventListener("keydown",e=>{const o=$("ov");if(!o||o.style.display!=="flex")return;if(e.key==="ArrowRight")ovGo(1);else if(e.key==="ArrowLeft")ovGo(-1);else if(e.key==="Escape")act.aclose()});return ov}
+function ovShow(){const v=ui.ov,l=v&&attList(v.oid);if(!l||!l.length){act.aclose();return}const n=l.length;v.i=((v.i%n)+n)%n;const a=l[v.i],ov=ovEl();
+ if(ui.ovUrl){try{URL.revokeObjectURL(ui.ovUrl)}catch(_){}ui.ovUrl=""}
+ let body;if(/^image\//.test(a.type))body=`<img src="${a.data}" alt="">`;
+ else{const wide=window.matchMedia&&matchMedia("(min-width:900px)").matches;if(wide){try{ui.ovUrl=URL.createObjectURL(new Blob([du2u8(a.data)],{type:a.type}))}catch(_){}}
+  body=ui.ovUrl?`<iframe src="${ui.ovUrl}" title="PDF"></iframe>`:`<div class="ovpdf"><div style="font-size:54px">📄</div><b>${esc(a.name||"PDF")}</b><button data-a="aofile">PDF öffnen</button></div>`}
+ ov.innerHTML=`${body}<div class="ovtop"><span>${n>1?(v.i+1)+" / "+n:""}${a.name&&!/^image\//.test(a.type)?" · "+esc(a.name):""}</span><span style="display:flex;gap:6px">${/^image\//.test(a.type)?"":`<button class="sec sm" data-a="aofile">Öffnen</button>`}<button class="sec sm" data-a="aclose">Schließen</button></span></div>${n>1?`<button class="ovn l" data-a="aprev" aria-label="zurück">‹</button><button class="ovn r" data-a="anext" aria-label="weiter">›</button><div class="ovdots">${l.map((_,k)=>`<i class="${k===v.i?"on":""}"></i>`).join("")}</div>`:""}`;
+ ov.style.display="flex"}
+function ovGo(d){if(!ui.ov)return;ui.ov.i+=d;ovShow()}
+act.aopen=d=>{const l=attList(d.oid),i=l?l.findIndex(x=>x.id===Number(d.aid)):-1;if(i<0)return;if(l.length===1&&!/^image\//.test(l[0].type)&&!(window.matchMedia&&matchMedia("(min-width:900px)").matches)){attOpenFile(l[0]);return}ui.ov={oid:d.oid,i};ovShow()};
+act.anext=()=>ovGo(1);act.aprev=()=>ovGo(-1);
+act.aofile=()=>{const v=ui.ov,l=v&&attList(v.oid);if(l&&l[v.i])attOpenFile(l[v.i])};
+act.aclose=()=>{ui.ov=null;if(ui.ovUrl){try{URL.revokeObjectURL(ui.ovUrl)}catch(_){}ui.ovUrl=""}const ov=$("ov");if(ov){ov.style.display="none";ov.innerHTML=""}};
 
 
 /* ---------- Fahrtenbuch ---------- */
@@ -2942,7 +3161,7 @@ function rTrips(){const e=$("s-trips");
  <div class="card">${L.map(t=>{const c=carOf(t.car);return `<div class="it click" data-a="tedit" data-id="${t.id}"><div style="flex:1;min-width:0"><b>${esc(t.fromT)} → ${esc(t.toT)}</b><small>${[dt(t.date),esc(carLbl(c)),esc(t.kind)].filter(Boolean).join(" · ")}${t.purpose?" · "+esc(t.purpose):""}</small></div><div class="r"><b>${f2(t.kmT).replace(/,00$/,"")} km</b><br><small>${f2(t.liters)} ${fuelU(c&&c.fuel)} · ${f2(t.cost)} ${SYM(t.cur||BC())}</small></div></div>`}).join("")||'<p class="mu">Noch keine Fahrten.</p>'}</div>`}
 act.tv=d=>{ui.tv=d.v;rTrips()};
 act.cnew=()=>{ui.ce={id:0,name:"",plate:"",fuel:"Diesel",cons:"",price:""};ui.te=null;rTrips()};
-act.cedit=d=>{const c=carOf(d.id);if(c){ui.ce={...c};ui.ck={art:"Tanken",amt:"",date:today(),cur:BC(),note:""};rTrips();window.scrollTo(0,0)}};
+act.cedit=d=>{const c=carOf(d.id);if(c){ui.ce={...c};ui.ck={art:"Tanken",amt:"",date:today(),cur:BC(),note:""};rTrips();toTop()}};
 act.cback=()=>{ui.ce=null;rTrips()};
 act.csave=()=>{const c=ui.ce;if(!String(c.plate).trim()&&!String(c.name).trim()){toast("Bitte Kennzeichen oder Bezeichnung eingeben");return}
  const o={id:c.id||uid(),name:String(c.name||"").trim(),plate:String(c.plate||"").trim().toUpperCase(),fuel:c.fuel,cons:c.cons,price:c.price,tuev:c.tuev||"",insp:c.insp||"",oil:c.oil||"",oilkm:c.oilkm||"",tax:c.tax||"",taxd:c.taxd||"",ins:c.ins||"",insd:c.insd||"",book:0};
@@ -2952,7 +3171,7 @@ act.csave=()=>{const c=ui.ce;if(!String(c.plate).trim()&&!String(c.name).trim())
 act.cdel=()=>{const id=ui.ce.id;if(data.trips.some(t=>t.car===id)){toast("Fahrzeug hat Fahrten – kann nicht gelöscht werden");return}
  if(!confirmTap("cdel"))return;data.cars=data.cars.filter(c=>c.id!==id);ui.ce=null;rTrips()};
 act.tnew=()=>{ui.tv="trips";if(!data.cars.length){act.cnew();ui.tpend=true;toast("Erst ein Fahrzeug anlegen");return}ui.te=newTrip();rTrips()};
-act.tedit=d=>{const t=data.trips.find(x=>x.id===Number(d.id));if(t){ui.te={...t};rTrips();window.scrollTo(0,0)}};
+act.tedit=d=>{const t=data.trips.find(x=>x.id===Number(d.id));if(t){ui.te={...t};rTrips();toTop()}};
 act.tback=()=>{ui.te=null;rTrips()};
 act.tloc=d=>{const s=d.s;if(!navigator.geolocation){toast("Standort nicht verfügbar");return}toast("Standort wird ermittelt …");
  navigator.geolocation.getCurrentPosition(p=>{if(!ui.te)return;ui.te[s+"lat"]=p.coords.latitude;ui.te[s+"lon"]=p.coords.longitude;rTrips();toast("Standort übernommen")},
@@ -3036,8 +3255,8 @@ function rPkg(){const e=$("s-pkg");
   ${CB("ui.oanon",!!ui.oanon,"Nur Chiffre statt Kundendaten senden",'data-r="1"')}<div class="row" style="margin:6px 0 0"><button class="sec" data-a="pkedit" data-id="${g.id}">✏️ Bearbeiten</button><a class="sec navb" href="https://wa.me/${(p=>p&&p.phone?String(p.phone).replace(/[^\d]/g,"").replace(/^00/,""):"")(data.people.find(x=>x.id===g.pid))}?text=${encodeURIComponent(pkShareTxt(g))}" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>`:""}</div>`}).join("")||'<p class="mu">Keine Pakete.</p>'}</div>`}
 act.pkf=d=>{ui.pkf=d.v;rPkg()};
 act.pkx=d=>{const id=Number(d.id);ui.pkx=ui.pkx===id?0:id;rPkg()};
-act.pknew=()=>{ui.pk=newPk();rPkg();window.scrollTo(0,0)};
-act.pkedit=d=>{const g=data.pkgs.find(x=>x.id===Number(d.id));if(!g)return;ui.pk={...JSON.parse(JSON.stringify(g)),ov:true,dk:g.due?"x":"",add:{k:"stone",ref:0,qty:"",pcs:"",txt:""}};rPkg();window.scrollTo(0,0)};
+act.pknew=()=>{ui.pk=newPk();rPkg();toTop()};
+act.pkedit=d=>{const g=data.pkgs.find(x=>x.id===Number(d.id));if(!g)return;ui.pk={...JSON.parse(JSON.stringify(g)),ov:true,dk:g.due?"x":"",add:{k:"stone",ref:0,qty:"",pcs:"",txt:""}};rPkg();toTop()};
 act.pkback=()=>{ui.pk=null;rPkg()};
 act.pkadd=()=>{const g=ui.pk,a=g.add;let x;
  if(a.k==="free"){if(!String(a.txt).trim()){toast("Bitte Bezeichnung eingeben");return}x={k:"free",txt:String(a.txt).trim(),qty:String(Math.max(1,Math.round(parse(a.qty))||1))}}
@@ -3142,6 +3361,7 @@ function kExtra(f){
    (os.length?F("Für Bestellung (optional)",S("ui.kf.ord",f.ord||"",[["","– keiner Bestellung zuordnen –"],...os])):"")}
  if(f.k==="VO"){const st=data.stock.filter(s=>s.active!==false);
   return F("Lagerware ohne Barcode (optional)",S("ui.kf.sid",f.sid,[[0,"– keine –"],...st.map(s=>[s.id,s.name+" ("+f3(qtyOf(s.id))+" "+(UL[s.unit]||"")+")"])],'data-n="1" data-r="1"'))+(f.sid?F("Menge aus dem Lager",N("ui.kf.qty",f.qty)):"")}
+ if(f.k==="MG")return wiBox(f);
  return""}
 const kPopts=f=>[[0,"– wählen –"],...kProds(f.q).map(p=>[p.id,pLbl(p)])].map(([a,b])=>`<option value="${a}"${String(a)===String(f.prod)?" selected":""}>${esc(b)}</option>`).join("");
 function uKp(){const e=$("kpsel");if(e&&ui.kf){const l=kProds(ui.kf.q);if(l.length===1&&ui.kf.q&&ui.kf.q.length>=3){ui.kf.prod=l[0].id;kProd();render();return}e.innerHTML=kPopts(ui.kf)}}
@@ -3171,7 +3391,7 @@ function rKo(){
  $("s-konten").innerHTML=h;uOf()}
 function histHTML(pid){
  return data.moves.filter(m=>m.pid===pid).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(m=>
-  `<div class="it"><div>${m.sno?`<b>${esc(m.sno)}</b> · `:""}${opName(m)}${mCnt(m)?` <span class="pill" style="white-space:nowrap;display:inline-block">${mCnt(m)} Stück</span>`:""}<small>${dt(m.date)}${m.note?" · "+mNote(m):""}</small>${m.sno?`<button class="sec sm" data-a="sdet" data-id="${m.id}" style="margin-top:6px">${(ui.sd||{})[m.id]?"Auswertung zu":"📊 Auswertung"}</button>`:""}${m.due?`<small>${dueTag(m.due,m.paid)} <button class="sec sm" data-a="mpaid" data-id="${m.id}">${m.paid?"Wieder offen":"Erledigt"}</button></small>`:""}</div><div class="r"><b>${m.dir==="out"?"→ gab":"← nahm"} ${fu(m.amount,m.unit)}</b>${NODEBT[m.type]?'<br><span class="pill">keine Schuld</span>':""}${m.saleId?'<br><span class="pill">Verkauf</span>':`<br><button class="sec sm" data-a="kdel" data-id="${m.id}">Löschen</button>`}</div></div>${m.sno&&(ui.sd||{})[m.id]?saleHTML(m):""}`).join("")||'<p class="mu">Noch kein Verlauf.</p>'}
+  `<div class="it"><div>${m.sno?`<b>${esc(m.sno)}</b> · `:""}${opName(m)}${mCnt(m)?` <span class="pill" style="white-space:nowrap;display:inline-block">${mCnt(m)} Stück</span>`:""}<small>${dt(m.date)}${m.note?" · "+mNote(m):""}</small>${m.sno?`<button class="sec sm" data-a="sdet" data-id="${m.id}" style="margin-top:6px">${(ui.sd||{})[m.id]?"Auswertung zu":"📊 Auswertung"}</button>`:""}${m.wi&&(m.wi.pr||[]).length?`<button class="sec sm" data-a="wilbl" data-id="${m.id}" style="margin-top:6px">🏷️ Etiketten (${m.wi.pr.length})</button>`:""}${m.due?`<small>${dueTag(m.due,m.paid)} <button class="sec sm" data-a="mpaid" data-id="${m.id}">${m.paid?"Wieder offen":"Erledigt"}</button></small>`:""}</div><div class="r"><b>${m.dir==="out"?"→ gab":"← nahm"} ${fu(m.amount,m.unit)}</b>${NODEBT[m.type]?'<br><span class="pill">keine Schuld</span>':""}${m.saleId?'<br><span class="pill">Verkauf</span>':`<br><button class="sec sm" data-a="kdel" data-id="${m.id}">Löschen</button>`}</div></div>${m.sno&&(ui.sd||{})[m.id]?saleHTML(m):""}`).join("")||'<p class="mu">Noch kein Verlauf.</p>'}
 act.addP=()=>{const p=addPerson("pNew");if(p){ui.pid=p.id;ui.pf={...p};ui.pe=true;render()}};
 act.kdir=d=>{ui.kdir=d.v;ui.kf=null;render()};
 act.kop=d=>{ui.kf={k:d.k,unit:OP[d.k][2]==="EUR"?BC():OP[d.k][2],amount:"",note:"",date:today(),prod:0,prods:[],sid:0,qty:"",q:""};render()};
@@ -3195,7 +3415,7 @@ function ktInfo(){const f=ui.kf;if(!f||f.unit!=="HAS")return"";const kt=Number(f
  const calc=kt<999&&a>0?f3(a)+" g × "+(kt/1000).toFixed(3).replace(".",",")+" = "+f3(a*kt/1000)+" g → gerundet "+r2s(a*kt/1000)+" g":"";
  return (calc?calc:kt>=999?"24K: Gewicht = Feingold":"Gewicht × "+(kt/1000).toFixed(3).replace(".",","))+(f.fm&&fi>0?" · gebucht: "+f2(fi)+" g (geändert)":"")}
 function uKt(){const f=ui.kf;if(f&&f.unit==="HAS"&&!f.fm){f.fine=ktFine();setV("ui.kf.fine",f.fine)}const e=$("kkt");if(e)e.textContent=tx(ktInfo());const l=$("kar");if(l)l.textContent=tx(labInfo())}
-act.kbook=()=>{const f=ui.kf;let a=parse(f.amount);const kt=f.unit==="HAS"?Number(f.kt||data.lastKt||999):999,raw=a;if(f.unit==="HAS"&&a>0){data.lastKt=String(kt);const fi=parse(f.fine);a=fi>0?r2(fi):kt<999?r2(a*kt/1000):r2(a)}if(!(a>0)||!ui.pid){toast("Bitte Betrag eingeben");return}
+act.kbook=()=>{const f=ui.kf;let a=parse(f.amount);const kt=f.unit==="HAS"?Number(f.kt||data.lastKt||999):999,raw=a;if(f.unit==="HAS"&&a>0){data.lastKt=String(kt);const fi=parse(f.fine);a=fi>0?r2(fi):kt<999?r2(a*kt/1000):r2(a)}if(f.wf){toast("Bitte die offene Lager-Angabe erst übernehmen oder abbrechen");return}const wiN=f.k==="MG"?(f.wi||[]).length:0;if((!(a>0)&&!wiN)||!ui.pid){toast("Bitte Betrag eingeben");return}if(!(a>0))a=0;
  if(f.k==="VB"&&!(f.prods||[]).length){toast("Bitte eine Ware wählen");return}
  const mv={id:uid(),pid:ui.pid,type:f.k,dir:OP[f.k][1],unit:f.unit,amount:a,note:f.note.trim(),date:f.date||today(),due:dueOf(f.date,f.dk,f.due)},date=mv.date;
  let lab=null;if(f.unit==="HAS"){const pc=parse(f.pcs);if(pc>0)mv.pcs=pc;if(kt<999||Math.abs(a-raw)>1e-9){mv.kt=kt;mv.gw=raw;mv.note=f3(raw)+" g "+(KTN[kt]||"")+" = "+f2(a)+" g Feingold"+(pc>0?" · "+fs(pc)+" Stück":"")+(mv.note?" · "+mv.note:"")}else if(pc>0)mv.note=fs(pc)+" Stück"+(mv.note?" · "+mv.note:"");
@@ -3203,11 +3423,89 @@ act.kbook=()=>{const f=ui.kf;let a=parse(f.amount);const kt=f.unit==="HAS"?Numbe
  if(NODEBT[f.k])mv.cat=f.cat||"Produktionskosten";
  if(f.k==="VB"){mv.prods=[];(f.prods||[]).forEach(id=>{const p=data.prods.find(x=>x.id===id);if(!p)return;p.status="sold";p.soldTo=ui.pid;p.soldDate=date;mv.prods.push(p.id);if(f.ord){const[oi,ii]=String(f.ord).split(":");oAssign(oi,Number(ii),p.id)}});if(mv.prods.length===1){mv.prod=mv.prods[0];delete mv.prods}}
  if(f.k==="VO"&&f.sid){const q=parse(f.qty);if(q>0){const s=data.stock.find(x=>x.id===f.sid);data.smoves.push({id:uid(),sid:f.sid,qty:-q,date,note:"Verkauf an "+pnm(ui.pid),ref:"m"+mv.id});mv.ref="m"+mv.id;if(s&&!mv.note)mv.note=s.name}}
- data.moves.push(mv);if(lab)data.moves.push({id:uid(),pid:ui.pid,type:f.k,dir:mv.dir,unit:lab.unit,amount:lab.amount,note:"🔨 Arbeit: "+lab.txt+" (zu "+f3(raw)+" g "+(KTN[kt]||"Gold")+")",date,wx:mv.wx,lab:1});autoBook(mv);ui.kf=null;render();toast(MONEY[mv.type]&&data.ab&&data.ab.on?"Gebucht – auch im Kontobuch":"Gebucht")};
+ let wiC=0;if(wiN)wiC=wiBook(f,mv);
+ data.moves.push(mv);if(lab)data.moves.push({id:uid(),pid:ui.pid,type:f.k,dir:mv.dir,unit:lab.unit,amount:lab.amount,note:"🔨 Arbeit: "+lab.txt+" (zu "+f3(raw)+" g "+(KTN[kt]||"Gold")+")",date,wx:mv.wx,lab:1});autoBook(mv);ui.kf=null;render();toast(wiC?"Gebucht – "+wiC+" Teile eingelagert":MONEY[mv.type]&&data.ab&&data.ab.on?"Gebucht – auch im Kontobuch":"Gebucht")};
 act.kdel=d=>{const id=Number(d.id),m=data.moves.find(x=>x.id===id);data.entries=data.entries.filter(e=>e.mref!==id);if(m&&m.wx){data.moves=data.moves.filter(x=>x.wx!==m.wx);render();return}
  if(m)[...(m.prods||[]),m.prod].filter(Boolean).forEach(pid=>{const p=data.prods.find(x=>x.id===pid);if(p&&p.status==="sold"&&!p.saleId){p.status="done";delete p.soldTo;delete p.soldDate}});
  if(m&&m.ref)data.smoves=data.smoves.filter(x=>x.ref!==m.ref);
+ if(m&&m.wi)wiUndo(m);
  data.moves=data.moves.filter(x=>x.id!==id);render()};
+/* ---------- Wareneingang: Lagersteine / fertige Ware vom Lieferanten gleich einlagern ---------- */
+const wiNum=s=>String(s||"").trim().toUpperCase().replace(/\s+/g,"");
+function wiCode(g,ii){const pend=((ui.kf&&ui.kf.wi)||[]).filter((x,k)=>x.t==="pr"&&k!==ii).map(x=>x.code);let c=nextCode(g);const m=c.match(/^(.*?)(\d+)$/);if(!m)return c;let n=parseInt(m[2],10);while(pend.includes(c)){n++;c=m[1]+String(n).padStart(m[2].length,"0")}return c}
+function wiTxt(x){if(x.t==="st")return[x.nm||"?",x.nat,x.type,x.color,x.clar,x.cut,parse(x.ct)>0?x.ct+" ct":"",!x.single&&x.pcs?x.pcs+" Stk":""].filter(Boolean).join(" · ");
+ return[x.code,x.name||x.grp,KTN[x.kt]||"",parse(x.gw)>0?x.gw+" g":"",parse(x.ct)>0?"D "+x.ct+" ct":"",[x.color,x.clar].filter(Boolean).join(" "),parse(x.d2)>0?"D2 "+x.d2+" ct":"",x.certN||""].filter(Boolean).join(" · ")}
+function wiSum(){const f=ui.kf;if(!f)return;const t=(f.wi||[]).reduce((a,x)=>a+parse(x.ek),0),v=t>0?String(Math.round(t*100)/100).replace(".",","):"";if(!f.amount||f.amount===f.amAuto){f.amount=v;f.amAuto=v}}
+function wiForm(w){const P=stPres(),pre=(p,v,o)=>S(p,v,[...P.map(x=>[x,x]),["",o]]);
+ if(w.t==="st")return`<div class="rowc" style="border-color:var(--ac);margin:8px 0 0"><b>💎 Lagerstein</b>
+ ${CB("ui.kf.wf.single",w.single,"Einzelstein mit Nummer/Zertifikat",'data-r="1"')}
+ ${w.single?`<div class="f"><span>Zertifikat-/Steinnummer</span><div style="display:grid;grid-template-columns:88px 1fr;gap:8px">${pre("ui.kf.wf.pre",w.pre,"ohne")}${I("ui.kf.wf.nm",w.nm,"Nummer",'autocorrect="off" autocomplete="off" spellcheck="false" autocapitalize="characters"')}</div></div>`:F("Bezeichnung",I("ui.kf.wf.nm",w.nm,"z. B. D2 Steine 1,3 mm"))}
+ <div class="g2">${F("Steinart / Herkunft",S("ui.kf.wf.nat",w.nat,SNAT))}${F(w.single?"Karat ct":"Menge ct gesamt",I("ui.kf.wf.ct",w.ct,"z. B. 1,07",'inputmode="decimal" autocomplete="off"'))}</div>
+ <div class="g2">${F("Art / Form",SX("ui.kf.wf.type",w.type,L_FORM))}${w.single?F("Schliff",SX("ui.kf.wf.cut",w.cut,L_CUT)):F("Stück (optional)",I("ui.kf.wf.pcs",w.pcs,"",'inputmode="numeric"'))}</div>
+ <div class="g2">${F("Farbe",SX("ui.kf.wf.color",w.color,L_COL))}${F("Reinheit",SX("ui.kf.wf.clar",w.clar,L_CLAR))}</div>
+ ${F("Einkaufspreis",I("ui.kf.wf.ek",w.ek,"optional",'inputmode="decimal" autocomplete="off"'))}
+ <div class="row" style="margin:0"><button data-a="wiok">✓ Übernehmen</button><button class="sec" data-a="wix">Abbrechen</button></div></div>`;
+ if(!w.ov)w.code=wiCode(w.grp,w._i);
+ return`<div class="rowc" style="border-color:var(--ac);margin:8px 0 0"><b>💍 Fertige Ware</b>
+ <div class="g2">${F("Gruppe",S("ui.kf.wf.grp",w.grp,Object.keys(PG),'data-r="1"'))}${F("Bezeichnung",I("ui.kf.wf.name",w.name,"z. B. Solitärring"))}</div>
+ <div class="g2">${F("Nummer (Barcode)",I("ui.kf.wf.code",w.code,"",w.ov?"":"readonly"))}${F("Code des Lieferanten",I("ui.kf.wf.orig",w.orig,"optional"))}</div>
+ ${CB("ui.kf.wf.ov",!!w.ov,"Nummer überschreiben",'data-r="1"')}
+ <div class="g2">${F("Gold (Karat)",S("ui.kf.wf.kt",w.kt,KTO.filter(x=>x[0]!=="999").concat([["999","24K (999)"]])))}${F("Goldgewicht g",I("ui.kf.wf.gw",w.gw,"z. B. 2,97",'inputmode="decimal" autocomplete="off"'))}</div>
+ <div class="g2">${F("Hauptstein ct",I("ui.kf.wf.ct",w.ct,"z. B. 1,07",'inputmode="decimal" autocomplete="off"'))}${F("Steinart / Herkunft",S("ui.kf.wf.nat",w.nat,SNAT))}</div>
+ <div class="g2">${F("Art / Form",SX("ui.kf.wf.type",w.type,L_FORM))}${F("Farbe",SX("ui.kf.wf.color",w.color,L_COL))}</div>
+ <div class="g2">${F("Reinheit",SX("ui.kf.wf.clar",w.clar,L_CLAR))}<div class="f"><span>Zertifikat Hauptstein (optional)</span><div style="display:grid;grid-template-columns:72px 1fr;gap:6px">${pre("ui.kf.wf.pre",w.pre,"–")}${I("ui.kf.wf.cert",w.cert,"Nummer",'inputmode="numeric" autocomplete="off"')}</div></div></div>
+ <div class="g2">${F("D2 Seitensteine ct",I("ui.kf.wf.d2",w.d2,"optional",'inputmode="decimal" autocomplete="off"'))}${F("D2 Stück",I("ui.kf.wf.d2p",w.d2p,"optional",'inputmode="numeric"'))}</div>
+ <div class="g2">${F("Einkaufspreis",I("ui.kf.wf.ek",w.ek,"optional",'inputmode="decimal" autocomplete="off"'))}${F("Etikettenpreis",I("ui.kf.wf.vk",w.vk,"optional",'inputmode="decimal" autocomplete="off"'))}</div>
+ <div class="row" style="margin:0"><button data-a="wiok">✓ Übernehmen</button><button class="sec" data-a="wix">Abbrechen</button></div></div>`}
+function wiBox(f){const it=f.wi||[];
+ return`<div class="rowc" style="margin:0 0 10px"><b>📦 Ins Lager aufnehmen (optional)</b><p class="mu" style="margin:2px 0 6px">Lagersteine oder fertige Ware dieses Lieferanten gleich mit einlagern – der Betrag wird aus den Einkaufspreisen zusammengerechnet.</p>
+ ${it.map((x,i)=>`<div class="it"><div>${x.t==="st"?"💎":"💍"} ${esc(wiTxt(x))}${parse(x.ek)>0?`<small>EK ${esc(x.ek)} ${esc(UN[f.unit]||f.unit)}</small>`:""}</div><div class="r" style="white-space:nowrap"><button class="sec sm" data-a="wied" data-i="${i}">✏️</button> <button class="sec sm" data-a="widel" data-i="${i}">✕</button></div></div>`).join("")}
+ ${f.wf?wiForm(f.wf):`<div class="row" style="margin:6px 0 0"><button class="sec" data-a="wiadd" data-t="st">💎 + Lagerstein</button><button class="sec" data-a="wiadd" data-t="pr">💍 + Fertige Ware</button></div>`}</div>`}
+act.wiadd=d=>{const f=ui.kf;if(!f)return;const P=stPres(),l=data.stPreLast,pre=l!==undefined&&(l===""||P.includes(l))?l:(P[0]||"");
+ f.wf=d.t==="st"?{t:"st",single:true,pre,nm:"",nat:"CVD",ct:"",type:"",cut:"",color:"",clar:"",pcs:"",ek:""}
+  :{t:"pr",grp:"Ring",name:"",code:"",ov:false,orig:"",kt:data.lastKt&&data.lastKt!=="999"?data.lastKt:"585",gw:"",ct:"",nat:"CVD",type:"",color:"",clar:"",pre,cert:"",d2:"",d2p:"",ek:"",vk:""};render()};
+act.wix=()=>{if(ui.kf){ui.kf.wf=null;render()}};
+act.wied=d=>{const f=ui.kf,i=Number(d.i);if(!f||!f.wi||!f.wi[i])return;f.wf=Object.assign({},f.wi[i],{_i:i});render()};
+act.widel=d=>{const f=ui.kf;if(!f||!f.wi)return;f.wi.splice(Number(d.i),1);if(f.wf&&f.wf._i!=null)f.wf=null;wiSum();render()};
+act.wiok=()=>{const f=ui.kf,w=f&&f.wf;if(!w)return;const others=(f.wi||[]).filter((_,k)=>k!==w._i),inStock=n=>data.stock.find(x=>x.group==="Stein"&&(wiNum(x.name)===n||wiNum(x.code)===n));
+ if(w.t==="st"){let nm=w.single?wiNum(w.nm):String(w.nm||"").trim();if(w.single&&/^\d+$/.test(nm))nm=(w.pre||"")+nm;
+  if(!nm){toast(w.single?"Bitte die Steinnummer eintragen":"Bitte eine Bezeichnung eintragen");return}
+  if(!(parse(w.ct)>0)){toast("Bitte Karat eintragen");return}
+  if(w.single&&(inStock(nm)||others.some(x=>(x.t==="st"&&x.single&&x.nm===nm)||(x.t==="pr"&&x.certN===nm)))){toast("Stein "+nm+" ist schon im Lager");return}
+  w.nm=nm;if(w.single)data.stPreLast=w.pre||""}
+ else{w.code=String(w.code||"").trim();if(!w.code){toast("Nummer fehlt");return}
+  if(data.prods.some(x=>x.code===w.code)||others.some(x=>x.t==="pr"&&x.code===w.code)){toast("Diese Nummer gibt es schon");return}
+  let cn=wiNum(w.cert);if(cn&&/^\d+$/.test(cn))cn=(w.pre||"")+cn;w.certN=cn;
+  if(cn){const st=inStock(cn);if(st&&(stoneIn(st.id)||qtyOf(st.id)<=1e-9)){toast("Stein "+cn+" ist schon verbaut");return}
+   if(others.some(x=>(x.t==="st"&&x.nm===cn)||(x.t==="pr"&&x.certN===cn))){toast("Stein "+cn+" ist schon in dieser Liste");return}
+   if(!st&&!(parse(w.ct)>0)){toast("Bitte Karat des Hauptsteins eintragen");return}data.stPreLast=w.pre||""}
+  if(w.kt)data.lastKt=w.kt}
+ const i=w._i;delete w._i;f.wi=f.wi||[];if(i!=null&&f.wi[i])f.wi[i]=w;else f.wi.push(w);f.wf=null;wiSum();render()};
+function wiBook(f,mv){const sup=pnm(mv.pid),cur=["EUR","USD"].includes(f.unit)?f.unit:BC(),out={st:[],pr:[]},nt="Wareneingang von "+sup,cm=v=>String(v||"").replace(".",",");
+ (f.wi||[]).forEach(x=>{
+  if(x.t==="st"){const st={id:uid(),name:x.nm,code:x.single?x.nm:"",group:"Stein",unit:"CT",single:!!x.single,active:true,fine:0,ct:x.single?cm(x.ct):"",nat:x.nat||"",type:x.type||"",color:x.color||"",clar:x.clar||"",cut:x.cut||"",
+    note:[nt,parse(x.ek)>0?"EK "+x.ek+" "+(UN[f.unit]||f.unit):"",!x.single&&x.pcs?x.pcs+" Stk":""].filter(Boolean).join(" · "),sup:mv.pid,mref:mv.id,ek:x.ek||"",ekc:f.unit};
+   data.stock.push(st);if(st.single)syncInit(st);else data.smoves.push({id:uid(),sid:st.id,qty:parse(x.ct),date:mv.date,note:nt+(x.pcs?" · "+x.pcs+" Stk":""),ref:"w"+mv.id});out.st.push(st.id);return}
+  let sid=0,st0=null;if(x.certN){st0=data.stock.find(s=>s.group==="Stein"&&(wiNum(s.name)===x.certN||wiNum(s.code)===x.certN));
+   if(!st0){st0={id:uid(),name:x.certN,code:x.certN,group:"Stein",unit:"CT",single:true,active:true,fine:0,ct:cm(x.ct),nat:x.nat||"",type:x.type||"",color:x.color||"",clar:x.clar||"",cut:"",note:nt,sup:mv.pid,mref:mv.id};data.stock.push(st0);syncInit(st0);out.st.push(st0.id)}sid=st0.id}
+  const ek=parse(x.ek),gw=parse(x.gw),p=Object.assign(newP(),{grp:x.grp,code:x.code,name:x.name||"",orig:x.orig||"",maker:sup,status:"done",doneAt:Date.now(),date:mv.date,cur,sup:mv.pid,mref:mv.id,stepNo:{"Montage":1,"Montage D2":1,"Polieren":1}});
+  if(gw>0)p.metal=[{sid:0,qty:cm(x.gw),fine:x.kt||"585",wg:"",lab:"0",lt:"fix",lc:cur,maker:sup}];
+  const ct=parse(x.ct)||parse(st0&&st0.ct);
+  if(ct>0||sid)p.stones.push({sid,qty:ct>0?cm(ct):"",pcs:"1",price:"",cur,type:x.type||(st0&&st0.type)||"",color:x.color||(st0&&st0.color)||"",clar:x.clar||(st0&&st0.clar)||"",cut:""});
+  if(parse(x.d2)>0)p.stones.push({sid:0,qty:cm(x.d2),pcs:x.d2p||"",price:"",cur,type:"",color:"",clar:"",cut:"",d2:true});
+  if(ek>0)p.steps=[{type:"Einkauf",amt:cm(x.ek),cur,atelier:sup,out:"",in:"",state:"Erledigt"}];
+  p.cost=ek;p.w=gw;const sg=p.stones.reduce((a,s)=>a+parse(s.qty)*0.2,0);p.tw=(gw||sg)?w3(gw+sg):"";
+  p.m1="f";p.f1=p.f1||"2";p.p1=ek>0?fx(ek*parse(p.f1)):"";const vk=parse(x.vk);
+  if(vk>0){p.m2="p";p.p2=fx(vk);p.f2=parse(p.p1)>0?fs(vk/parse(p.p1)):"1"}else{p.m2="f";p.f2="1";let v=parse(p.p1);const ru=data.p2r||{};if(ru.on&&v>0){const s=parse(ru.st)||1;v=Math.ceil(v/s-1e-9)*s}p.p2=v>0?fx(v):""}
+  data.prods.push(p);syncStock(p);out.pr.push(p.id)});
+ mv.wi=out;if(!mv.note){const a=out.pr.length,b=(f.wi||[]).filter(x=>x.t==="st").length;
+  mv.note=[b?b+" Lagerstein"+(b>1?"e":""):"",a?a+" Ware"+(a>1?"n":"")+" ("+out.pr.map(id=>shortCode((data.prods.find(p=>p.id===id)||{}).code)).join(", ")+")":""].filter(Boolean).join(" · ")}
+ return out.st.length+out.pr.length}
+function wiUndo(m){let keep=0;
+ (m.wi.pr||[]).forEach(id=>{const p=data.prods.find(x=>x.id===id);if(!p)return;if(p.status==="sold"||p.saleId||pkgOf("prod",id)){keep++;return}data.prods=data.prods.filter(x=>x.id!==id);data.smoves=data.smoves.filter(s=>s.ref!=="p"+id)});
+ (m.wi.st||[]).forEach(sid=>{const s=data.stock.find(x=>x.id===sid);if(!s)return;if(stoneIn(sid)||pkgOf("stone",sid)||data.smoves.some(x=>x.sid===sid&&x.ref!=="init"&&x.ref!=="w"+m.id)){keep++;return}data.stock=data.stock.filter(x=>x.id!==sid);data.smoves=data.smoves.filter(x=>x.sid!==sid)});
+ if(keep)setTimeout(()=>toast(keep+" eingelagerte Teile bleiben (schon verwendet/verkauft)"),400)}
+act.wilbl=d=>{const m=data.moves.find(x=>x.id===Number(d.id));const ps=((m&&m.wi&&m.wi.pr)||[]).map(id=>data.prods.find(p=>p.id===id)).filter(p=>p&&p.status==="done");if(!ps.length){toast("Keine Ware mehr im Lager");return}lbMulti(ps.map(lbFields))};
 
 /* ---------- Lager ---------- */
 const SG=["Gold","Altgold","Stein","Sonderware"],SU={Gold:"GR",Altgold:"GR",Stein:"CT",Sonderware:"AD"},UL={GR:"g",CT:"ct",AD:"Stk"};
@@ -3226,7 +3524,7 @@ function uL(){const q=ui.lq.toLowerCase();
  const rows=data.stock.filter(s=>(!ui.lg||s.group===ui.lg)&&(!q||(s.name+" "+(s.code||"")).toLowerCase().includes(q)))
   .sort((a,b)=>SG.indexOf(a.group)-SG.indexOf(b.group)||(a.fine-b.fine)||a.name.localeCompare(b.name));
  $("lrows").innerHTML=rows.map(s=>{const q=qtyOf(s.id);
-  return `<div class="it click" data-a="sedit" data-id="${s.id}"><div><b>${esc(s.name)}</b>${s.active===false?' <span class="pill">passiv</span>':""}<small>${s.group}${s.fine?" · "+s.fine+" ‰":""}${s.code?" · Nr. "+esc(s.code):""}${s.group==="Stein"?[s.nat,s.type,s.color,s.clar,s.cut,s.ct?s.ct+" ct":""].filter(Boolean).map(x=>" · "+esc(x)).join(""):""}</small>${(g=>g?`<small style="color:${g.status==="ready"?"var(--in)":"#f0a020"}">${g.status==="ready"?"📦":"🔧"} ${esc(g.no)} · ${esc(pnm(g.pid))}${g.status==="ready"?" · abholbereit":g.sub?" · "+esc(g.sub):g.step?" · "+esc(g.step):""}</small>`:"")(pkgOf("stone",s.id)||pkgOf("mat",s.id))}</div><div class="r ${q<0?"out":""}">${isSingle(s)&&(u=>u&&u.status==="prod")(stoneIn(s.id))?(u=>'<span class="pill" style="color:#f0a020;border-color:#f0a020">'+esc(tx("in Fertigung"))+'</span><small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>')(stoneIn(s.id)):isSingle(s)&&q<=1e-9?(u=>'<span class="pill">'+esc(u?"verbaut":"nicht im Lager")+'</span>'+(u?'<small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>':""))(singleUse(s)):`<b>${f3(q)} ${UL[s.unit]}</b>`}</div></div>`}).join("")||'<p class="mu">Keine Lagerkarten.</p>'}
+  return `<div class="it click" data-a="sedit" data-id="${s.id}"><div><b>${esc(s.name)}</b>${s.active===false?' <span class="pill">passiv</span>':""}<small>${s.group}${s.fine?" · "+s.fine+" ‰":""}${s.code?" · Nr. "+esc(s.code):""}${s.sup?" · 📦 "+esc(pnm(s.sup)):""}${s.group==="Stein"?[s.nat,s.type,s.color,s.clar,s.cut,s.ct?s.ct+" ct":""].filter(Boolean).map(x=>" · "+esc(x)).join(""):""}</small>${(g=>g?`<small style="color:${g.status==="ready"?"var(--in)":"#f0a020"}">${g.status==="ready"?"📦":"🔧"} ${esc(g.no)} · ${esc(pnm(g.pid))}${g.status==="ready"?" · abholbereit":g.sub?" · "+esc(g.sub):g.step?" · "+esc(g.step):""}</small>`:"")(pkgOf("stone",s.id)||pkgOf("mat",s.id))}</div><div class="r ${q<0?"out":""}">${isSingle(s)&&(u=>u&&u.status==="prod")(stoneIn(s.id))?(u=>'<span class="pill" style="color:#f0a020;border-color:#f0a020">'+esc(tx("in Fertigung"))+'</span><small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>')(stoneIn(s.id)):isSingle(s)&&q<=1e-9?(u=>'<span class="pill">'+esc(u?"verbaut":"nicht im Lager")+'</span>'+(u?'<small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>':""))(singleUse(s)):`<b>${f3(q)} ${UL[s.unit]}</b>`}</div></div>`}).join("")||'<p class="mu">Keine Lagerkarten.</p>'}
 /* 4C: Standard-Karat mit ungefährem Durchmesser (Rund, Brillantschliff) */
 const CTD=[[0.05,2.5],[0.10,3.0],[0.20,3.8],[0.25,4.1],[0.30,4.5],[0.40,4.8],[0.50,5.2],[0.70,5.8],[0.90,6.3],[1.00,6.5],[1.25,6.9],[1.50,7.4],[1.75,7.8],[2.00,8.2],[2.50,8.8],[3.00,9.4]];
 function ctDiam(ct){if(!(ct>0))return 0;const t=CTD;
@@ -3278,13 +3576,17 @@ function mProds(m){let ps=Array.isArray(m.prods)&&m.prods.length?m.prods:(m.prod
  return ps.map(id=>data.prods.find(x=>x.id===id)).filter(Boolean)}
 function saleStat(m){const ps=mProds(m),u=m.unit,cv=(v,c)=>{const n=parse(v);return c===u?n:(cvC(n,c,u)||n)};
  const cost=ps.reduce((a,p)=>a+cv(p.cost,p.cur==="USD"?"USD":"EUR"),0),gold=ps.reduce((a,p)=>a+(p.w||0),0),tw=ps.reduce((a,p)=>a+(pTW(p)||0),0),ct=ps.reduce((a,p)=>a+mainCt(p),0),d2=ps.reduce((a,p)=>a+d2Ct(p),0);
- return{n:ps.length,cost,gold,tw,ct,d2,ein:m.amount,gew:m.amount-cost}}
+ let loss=0,pol=0,fl=0,np=0;ps.forEach(p=>{let l=0;(p.steps||[]).forEach(x=>{const v=stLoss(x);l+=v;if(/polier/i.test(x.type||""))pol+=v});if(l>0){np++;loss+=l;
+  const q=(p.metal||[]).reduce((a,r)=>a+parse(r.qty),0),fe=q>0?(p.metal||[]).reduce((a,r)=>a+parse(r.qty)*(pm(r.fine)+pm(r.wg)),0)/q/1000:0.585;fl+=l*fe}});
+ const lv=fl>0?(cvC(fl,"HAS",u)||0):0;
+ return{n:ps.length,cost,gold,tw,ct,d2,ein:m.amount,gew:m.amount-cost,loss,pol,fl,lv,np}}
 function saleHTML(m){const s=saleStat(m),n=s.n||mCnt(m),u=m.unit,a=(t,v,sm)=>`<div class="it" style="padding:6px 0"><div>${t}${sm?`<small>${sm}</small>`:""}</div><div class="r"><b>${v}</b></div></div>`;
  return `<div style="margin:8px 0 4px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px">
  ${a("Einnahmen",fu(s.ein,u))}${s.n?a("Kosten (Wareneinsatz)",fu(s.cost,u),"Ø "+fu(s.cost/s.n,u)+" pro Stück"):""}
  ${s.n?a("<b>Gewinn</b>",`<span style="color:${s.gew>=0?"var(--in)":"var(--out)"}">${fu(s.gew,u)}</span>`,s.ein?Math.round(s.gew/s.ein*100)+" % Marge":""):""}
  ${a("Stück",String(n),s.n&&s.ein?"Ø Verkaufspreis "+fu(s.ein/s.n,u):"")}
  ${s.n?a("Gold gesamt",f3(s.gold)+" g","Ø "+f3(s.gold/s.n)+" g · Gesamtgewicht "+f3(s.tw)+" g"):""}
+ ${s.n&&s.loss>0?a("Verlust durch Fertigung",f3(s.loss)+" g",[s.pol>0&&s.pol<s.loss-1e-9?"davon Polieren "+f3(s.pol)+" g":"",s.pol>0&&Math.abs(s.pol-s.loss)<1e-9?"nur Polieren":"","Feingold "+f3(s.fl)+" g"+(s.lv>0?" ≈ "+fu(s.lv,u):""),"bei "+s.np+" von "+s.n+" Stück",s.gold>0?f2(s.loss/s.gold*100)+" % vom Gold":""].filter(Boolean).join(" · ")):""}
  ${s.n&&s.ct?a("Karat gesamt (Hauptsteine)",f2(s.ct)+" ct","Ø "+f2(s.ct/s.n)+" ct"+(s.d2?" · D2 "+f2(s.d2)+" ct":"")):""}
  ${!s.n?'<p class="mu" style="margin:4px 0 0">Ohne Barcode-Waren – Kosten/Gold/Karat nicht bekannt.</p>':""}</div>`}
 act.sdet=d=>{ui.sd=ui.sd||{};const id=Number(d.id);ui.sd[id]=!ui.sd[id];render()};
@@ -3450,14 +3752,14 @@ act.pdup=()=>{const s=ui.pd;if(!s)return;const d=JSON.parse(JSON.stringify(s));l
  d.id=uid();d.code=nextCode(d.grp);d.code0="";d.ov=false;d.status="prod";d.date=today();["soldTo","soldDate","saleId","doneAt","pid","oid"].forEach(k=>delete d[k]);
  d.stones=(d.stones||[]).map(x=>{const st=data.stock.find(y=>y.id===x.sid);if(st&&isSingle(st)){cut++;return Object.assign({},x,{sid:0,qty:"",pauto:0})}return x});
  d.steps=(d.steps||[]).map(x=>Object.assign({},x,{in:"",out:"",state:"Offen"}));d.tw="";d.wm="a";
- ui.lp=null;ui.pd=d;ui.pnew=true;render();scrollTo(0,0);toast("Kopie "+d.code+" – Nummer prüfen"+(cut?", Hauptstein neu wählen":"")+", dann Speichern")};
+ ui.lp=null;ui.pd=d;ui.pnew=true;render();toTop();toast("Kopie "+d.code+" – Nummer prüfen"+(cut?", Hauptstein neu wählen":"")+", dann Speichern")};
 act.pnew=()=>{ui.lp=null;ui.cp=null;ui.nst=null;ui.pd=newP();ui.pnew=true;render()};
 act.pedit=d=>{ui.lp=null;ui.cp=null;ui.nst=null;ui.pd=openP(data.prods.find(p=>p.id===Number(d.id)));ui.pnew=false;render()};
 act.pback=()=>{const id=ui.pd&&ui.pd.id;ui.lp=null;ui.cp=null;ui.pd=null;render();
- setTimeout(()=>{const e=id&&document.querySelector(`#s-prod [data-a="pedit"][data-id="${id}"]`);if(e&&e.scrollIntoView)e.scrollIntoView({block:"center"});else scrollTo(0,0)},30)};
+ setTimeout(()=>{const e=id&&document.querySelector(`#s-prod [data-a="pedit"][data-id="${id}"]`);if(e&&e.scrollIntoView)e.scrollIntoView({block:"center"});else toTop()},30)};
 act.padd=d=>{const t=d.t;ui.pd[t].push(t==="metal"?{sid:0,qty:"",fine:"",wg:"",lab:"",lc:BC(),maker:""}:t==="stones"?{sid:0,qty:"",pcs:"",price:"",cur:BC(),type:"",color:"",clar:"",cut:""}:{type:"",amt:"",cur:BC(),atelier:"",out:"",in:"",state:"Offen"});render()};
 act.pdelr=d=>{const r=ui.pd[d.t][Number(d.i)];if(d.t==="steps"&&r&&["Montage","Montage D2","Polieren"].includes(r.type))(ui.pd.stepNo=ui.pd.stepNo||{})[r.type]=1;ui.pd[d.t].splice(Number(d.i),1);render()};
-function twAsk(d){const tw=parse(d.tw);if(!(tw>0))return"";const no=ui.twNo||{};
+function twAsk(d){const tw=parse(d.tw);if(!(tw>0)||stFin(d)>0)return"";const no=ui.twNo||{};
  const L=d.steps.map((s,i)=>({s,i})).filter(({s,i})=>s.type&&Math.abs(parse(s.in)-tw)>1e-9&&!no[i+":"+d.tw]);if(!L.length)return"";
  return `<div class="rowc" style="border-color:var(--ac);margin-top:4px"><b>Ist ${esc(d.tw)} g der Eingang für …</b><p class="mu" style="margin:2px 0 6px">Gewicht mit allen Steinen (auch D2)</p>
  ${L.map(({s,i})=>`<div class="it"><div>${esc(s.type)}${s.atelier?" · "+esc(s.atelier):""}<small>${parse(s.in)>0?"jetzt: "+esc(s.in)+" g":"Eingang noch leer"}</small></div><div class="r" style="display:flex;gap:6px"><button class="sm" data-a="twy" data-i="${i}">Ja</button><button class="sec sm" data-a="twn" data-i="${i}">Nein</button></div></div>`).join("")}
@@ -3538,20 +3840,25 @@ function pEdit0(p){const d=ui.pd,k=p.slice(6);
  calcP()}
 function setV(path,val){const e=document.querySelector(`[data-f="${path}"]`);if(e&&document.activeElement!==e)e.value=val}
 const pm=v=>{const n=parse(v||"");return n>0&&n<=1.5?n*1000:n};
-const pTW=p=>parse(p.tw)||((p.w||0)+(p.stones||[]).reduce((a,s)=>a+parse(s.qty)*0.2,0));
+const stLoss=s=>{const o=parse(s.out),n=parse(s.in);if(!(o>0&&n>0))return 0;const df=o-n;if(/^Montage/.test(s.type||"")&&df<=-0.05)return 0;return Math.abs(df)};
+const stAfter=s=>{const o=parse(s.out),n=parse(s.in);if(!(o>0&&n>0))return 0;return /^Montage/.test(s.type||"")&&n-o>=0.05?n:Math.min(o,n)};
+const stFin=p=>{let f=0;(p.steps||[]).forEach(s=>{const a=stAfter(s);if(a>0)f=a});return f};
+const pTW=p=>stFin(p)||parse(p.tw)||((p.w||0)+(p.stones||[]).reduce((a,s)=>a+parse(s.qty)*0.2,0));
 const w3=n=>String(Math.round(n*1000)/1000).replace(".",",");
 function calcP(){
  const d=ui.pd;if(!d)return;
  const sg=d.stones.reduce((a,s)=>a+parse(s.qty)*0.2,0);let wnote="";
- if(d.wm==="t"){const gw=Math.max(0,parse(d.tw)-sg);
+ let loss=0,fin=0,finT="";d.steps.forEach(s=>{loss+=stLoss(s);const a=stAfter(s);if(a>0){fin=a;finT=s.type||"Arbeitsschritt"}});
+ if(fin>0&&d.tw!==w3(fin)){d.tw=w3(fin);setV("ui.pd.tw",d.tw)}
+ if(d.wm==="t"){const gw=Math.max(0,parse(d.tw)+loss-sg);
   if(d.metal.length===1){d.metal[0].qty=w3(gw);setV("ui.pd.metal.0.qty",d.metal[0].qty)}
   else wnote=d.metal.length?" · Mehrere Metall-Zeilen: Goldgewicht bitte selbst aufteilen":" · Für das Goldgewicht bitte eine Metall-Zeile anlegen"}
- const g=R("gold");let w=0,has=0,eu=0,fire=0,usd=false;
+ const g=R("gold");let w=0,has=0,eu=0,usd=false;
  const cu=c=>{if(c==="USD")usd=true};cu(d.cur);
  d.metal.forEach((m,i)=>{const q=parse(m.qty),fe=pm(m.fine)+pm(m.wg),hv=q*fe/1000;w+=q;has+=hv;cu(m.lc);
   const fx=m.lt==="fix",lb=q*parse(m.lab),t=fx?toEUR(hv*parse(m.lab),m.lc):hv*g+toEUR(lb,m.lc);eu+=t;sT("mt_"+i,`Fein ${f3(fe)} ‰ · Feingold ${f3(hv)} g${fx?" × "+f2(parse(m.lab))+" "+m.lc:""} · je g ${f2(fx?fe/1000*parse(m.lab):fromEUR(fe/1000*g,m.lc)+parse(m.lab))} ${m.lc}${fx?" (Festpreis Feingold, ohne Goldkurs)":""} · Summe ${f2(fromEUR(t,d.cur))} ${d.cur}`)});
  d.stones.forEach((s,i)=>{cu(s.cur);const t=toEUR(parse(s.qty)*parse(s.price),s.cur);eu+=t;const pc=parse(s.pcs)||1,dd=diaTxt(parse(s.qty)/pc);sT("tt_"+i,`Summe ${f2(fromEUR(t,d.cur))} ${d.cur}${dd?" · "+dd+(pc>1?" je Stein":""):""}`)});
- d.steps.forEach((s,i)=>{cu(s.cur);const t=toEUR(parse(s.amt),s.cur),fr=parse(s.out)-parse(s.in);eu+=t;fire+=fr;sT("st_"+i,`Verlust ${f3(fr)} g · Summe ${f2(fromEUR(t,d.cur))} ${d.cur}`)});
+ d.steps.forEach((s,i)=>{cu(s.cur);const t=toEUR(parse(s.amt),s.cur),o=parse(s.out),n=parse(s.in),fr=stLoss(s);eu+=t;sT("st_"+i,(o>0&&n>0?(fr>0?`Verlust ${f3(fr)} g · `:n-o>=0.05?`+${f3(n-o)} g (Steine) · `:"Kein Verlust · "):"")+`Summe ${f2(fromEUR(t,d.cur))} ${d.cur}`)});
  const cost=fromEUR(eu,d.cur);
  d.cost=cost;d.w=w;
  if(d.m1==="p")d.f1=cost>0?fs(parse(d.p1)/cost):d.f1;else d.p1=fx(cost*parse(d.f1));
@@ -3559,8 +3866,10 @@ function calcP(){
  if(d.m2==="p")d.f2=b>0?fs(parse(d.p2)/b):d.f2;else{let v=b*parse(d.f2);const ru=data.p2r||{};if(ru.on&&v>0){const st=parse(ru.st)||1;v=Math.ceil(v/st-1e-9)*st}d.p2=fx(v)}
  const e=$("cT");if(e)e.value=f2(cost);
  setV("ui.pd.p1",d.p1);setV("ui.pd.f1",d.f1);setV("ui.pd.p2",d.p2);setV("ui.pd.f2",d.f2);
- if(d.wm!=="t"){d.tw=(w||sg)?w3(w+sg):"";setV("ui.pd.tw",d.tw)}
- sT("cW",`Gold ${f3(w)} g · Steine ${f3(sg)} g (${f3(sg*5)} ct) · Gesamt ${f3(w+sg)} g · Feingold ${f3(has)} g · Verlust ${f3(fire)} g${wnote}`);
+ if(!(fin>0)&&d.wm!=="t"){d.tw=(w||sg)?w3(w+sg):"";setV("ui.pd.tw",d.tw)}
+ {const te=document.querySelector('[data-f="ui.pd.tw"]');if(te)te.readOnly=fin>0}
+ sT("twH",fin>0?`Gewicht nach ${finT}${loss>0?` – Verlust ${f3(loss)} g abgezogen`:""} (aus Ausgang/Eingang der Arbeitsschritte)`:"");
+ sT("cW",`Gold ${f3(w)} g · Steine ${f3(sg)} g (${f3(sg*5)} ct) · Gesamt ${f3(w+sg)} g · Feingold ${f3(has)} g${loss>0?` · Verlust ${f3(loss)} g · Endgewicht ${f3(fin||Math.max(0,w+sg-loss))} g`:""}${wnote}`);
  sT("cWarn",(has>0&&!g?"Goldkurs fehlt (oben antippen). ":"")+(usd&&!R("usd")?"USD-Kurs fehlt (oben antippen).":""))}
 function rPE(){const d=ui.pd;
  const gold=data.stock.filter(s=>(s.group==="Gold"||s.group==="Altgold")&&s.active!==false);
@@ -3609,7 +3918,7 @@ ${d.status==="sold"&&d.soldTo?`<div class="card"><b>Verkauft</b><div>an ${esc(pn
  h+=`<button class="sec" data-a="padd" data-t="steps">+ Arbeitsschritt</button></div>
  <div class="bar"><span>Beträge</span><span>💰</span></div><div class="card">
  <div class="g2">${F("Gesamtkosten",'<input id="cT" readonly>')}${F("Währung",S("ui.pd.cur",d.cur,CUR,'data-r="1"'))}</div>
- ${F("Gesamtgewicht g (Gold + Steine)",I("ui.pd.tw",d.tw||"","z. B. 4,35",'inputmode="decimal" autocomplete="off" data-r="1"'))}${twAsk(d)}
+ ${F("Gesamtgewicht g (Gold + Steine)",I("ui.pd.tw",d.tw||"","z. B. 4,35",'inputmode="decimal" autocomplete="off" data-r="1"'+(stFin(d)>0?" readonly":"")))}<p class="mu" id="twH" style="margin:-4px 0 6px;font-size:13px"></p>${twAsk(d)}
  <p class="mu" id="cW" style="margin:0 0 8px"></p>
  <div class="g2">${F("Multiplikator (Verkauf)",N("ui.pd.f1",d.f1))}${F("Verkaufspreis",N("ui.pd.p1",d.p1))}</div>
  <div class="g2">${F("Multiplikator (Etikett)",N("ui.pd.f2",d.f2))}${F("Etikettenpreis",N("ui.pd.p2",d.p2))}</div>
@@ -3640,7 +3949,7 @@ function pSave(quiet){const d=ui.pd;{const a=ensureSteps();if(a.length)setTimeou
 act.psave=()=>{if(pSave(false))render()};
 act.pfin=()=>{const d=ui.pd,old=d.status;d.status=old==="prod"?"done":"prod";if(d.status==="done")d.doneAt=Date.now();
  if(pSave(true)){toast(d.status==="done"?"Fertig – Lager abgebucht":"Wieder in Fertigung – Lager zurückgebucht");
-  if(d.status==="done"){ui.pd=null;ui.ps="";ui.pq="";ui.phl=d.id;render();window.scrollTo(0,0);if((data.lbl||{}).auto){const p=data.prods.find(x=>x.id===d.id);if(p)lbMulti([lbFields(p)])}return}}else d.status=old;render()};
+  if(d.status==="done"){ui.pd=null;ui.ps="";ui.pq="";ui.phl=d.id;render();toTop();if((data.lbl||{}).auto){const p=data.prods.find(x=>x.id===d.id);if(p)lbMulti([lbFields(p)])}return}}else d.status=old;render()};
 act.pdel=()=>{if(!confirmTap("pdel"))return;const d=ui.pd,p=data.prods.find(x=>x.id===d.id);
  if(p&&p.status==="sold"){toast("Verkauft – erst den Verkauf löschen");return}
  data.prods=data.prods.filter(x=>x.id!==d.id);data.smoves=data.smoves.filter(m=>m.ref!=="p"+d.id);ui.pd=null;render()};
@@ -3857,15 +4166,16 @@ act.p3off=()=>{const f=ui.p3,qa=Array.isArray(data.secq);if((qa?pwJoin(f.a,ansN(
  pw=f.a;data.sec=1;delete data.secq;ui.p3={a:"",b:"",c:""};render();toast("Sicherheitsfragen aus – es gilt wieder nur das Passwort")};
 /* ---------- Etiketten (Zebra) ---------- */
 const C128=["212222","222122","222221","121223","121322","131222","122213","122312","132212","221213","221312","231212","112232","122132","122231","113222","123122","123221","223211","221132","221231","213212","223112","312131","311222","321122","321221","312212","322112","322211","212123","212321","232121","111323","131123","131321","112313","132113","132311","211313","231113","231311","112133","112331","132131","113123","113321","133121","313121","211331","231131","213113","213311","213131","311123","311321","331121","312113","312311","332111","314111","221411","431111","111224","111422","121124","121421","141122","141221","112214","112412","122114","122411","142112","142211","241211","221114","413111","241112","134111","111242","121142","121241","114212","124112","124211","411212","421112","421211","212141","214121","412121","111143","111341","131141","114113","114311","411113","411311","113141","114131","311141","411131","211412","211214","211232","2331112"];
-function c128(t){t=String(t||"").replace(/[^\x20-\x7e]/g,"");if(!t)return null;const v=[];let set="",i=0;
- const dg=k=>{let n=0;while(k+n<t.length&&/\d/.test(t[k+n]))n++;return n};
- while(i<t.length){const n=dg(i);
-  if(n>=4||(n>=2&&n===t.length-i&&set==="C")){let m=n-(n%2);if(set!=="C"){if(n%2&&set===""){v.push(104);set="B";v.push(t.charCodeAt(i)-32);i++;continue}v.push(set?99:105);set="C"}
-   for(let j=0;j<m;j+=2)v.push(Number(t.substr(i+j,2)));i+=m;continue}
-  if(set!=="B"){v.push(set?100:104);set="B"}v.push(t.charCodeAt(i)-32);i++}
- let s=v[0];for(let k=1;k<v.length;k++)s+=v[k]*k;v.push(s%103,106);
- let x=0,r="";v.forEach(c=>{const p=C128[c];for(let k=0;k<p.length;k++){const w=Number(p[k]);if(k%2===0)r+=`<rect x="${x}" y="0" width="${w}" height="10"/>`;x+=w}});
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x} 10" preserveAspectRatio="none" style="width:100%;height:100%;display:block" shape-rendering="crispEdges">${r}</svg>`}
+function c128p(t){t=String(t||"");const sg=[];let i=0;const put=(set,x)=>{const l=sg[sg.length-1];if(l&&l.set===set)l.s+=x;else sg.push({set,s:x})};
+ while(i<t.length){const r=(t.slice(i).match(/^\d+/)||[""])[0];
+  if(r.length>=4&&(r.length>=6||i===0||i+r.length===t.length)){let n=r.length;if(n%2){put("B",t[i]);i++;n--}put("C",t.slice(i,i+n));i+=n}
+  else{put("B",t[i]);i++}}return sg}
+function c128v(t){t=String(t||"").replace(/[^\x20-\x7e]/g,"");if(!t)return [];const v=[];c128p(t).forEach((g,k)=>{v.push(k?(g.set==="C"?99:100):(g.set==="C"?105:104));
+  if(g.set==="C"){for(let j=0;j<g.s.length;j+=2)v.push(Number(g.s.substr(j,2)))}else for(const ch of g.s)v.push(ch.charCodeAt(0)-32)});
+ let s=v[0];for(let k=1;k<v.length;k++)s+=v[k]*k;v.push(s%103,106);return v}
+function c128bars(t){const b=[];let x=0;c128v(t).forEach(c=>{const p=C128[c];for(let k=0;k<p.length;k++){const w=Number(p[k]);if(k%2===0)b.push([x,w]);x+=w}});return{b,n:x}}
+function c128(t){const r=c128bars(t);if(!r.n)return null;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r.n} 10" preserveAspectRatio="none" style="width:100%;height:100%;display:block" shape-rendering="crispEdges">${r.b.map(([x,w])=>`<rect x="${x}" y="0" width="${w}" height="10"/>`).join("")}</svg>`}
 const LBD={v:2,w:"84",h:"13",l:"27",r:"25",m:"1",fs:"100",x:"0",y:"0",rot:true,dpi:"203",w3:1};
 const LB=()=>{if(!data.lbl||data.lbl.v!==2)data.lbl=Object.assign({},LBD);const c=data.lbl;if(!c.w3){if(c.way==="bp")delete c.way;c.w3=1}const n=k=>parse(c[k]);return{w:n("w")||84,h:n("h")||13,l:n("l")||27,r:n("r")||25,m:n("m")||0,fs:(n("fs")||100)/100,x:n("x")||0,y:n("y")||0,rot:!!c.rot}};
 const KAR={333:"8K",375:"9K",417:"10K",585:"14K",750:"18K",833:"20K",875:"21K",916:"22K",999:"24K"};
@@ -3877,17 +4187,7 @@ function lbFields(d){const ss=(d.stones||[]).filter(s=>!s.d2&&(s.sid||parse(s.qt
  const d2=(d.stones||[]).filter(s=>s.d2).reduce((a,s)=>a+parse(s.qty),0);
  return{kar:karOf(m0.fine),ser:d.code||"",col:s0.color||st.color||"",ct:ct?dotN(f2(ct)):"",d2:d2?dotN(f2(d2)):"",gr:pTW(d)?dotN(f2(pTW(d))):"",cl:s0.clar||st.clar||"",pr:pr?String(Math.round(pr)):"",cert:String(st.name||"").replace(/^LG\s*/i,""),bc:d.code||"",
   stn:ss.map(s=>(data.stock.find(x=>x.id===s.sid)||{}).name).filter(Boolean).map(st4).join(" ")}}
-function lbOne(k,f){const c=LB(),fs=c.h*0.2*c.fs,e=v=>esc(String(v||""));
- const box=`width:${c.w}mm;height:${c.h}mm;position:relative;overflow:hidden;font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#000;background:#fff;box-sizing:border-box`;
- const inner=`position:absolute;left:${c.x}mm;top:${c.y}mm;width:${c.l+c.r}mm;height:${c.h}mm;display:flex`;
- const L=`width:${c.l}mm;height:100%;box-sizing:border-box;padding:${c.m}mm ${c.m*1.5}mm`;
- const Rt=`width:${c.r}mm;height:100%;box-sizing:border-box;padding:${c.m}mm ${c.m}mm ${c.m}mm ${c.m*1.5}mm;border-left:0.7mm solid #000`;
- const tail=`<div style="position:absolute;left:${c.l+c.r+(c.w-c.l-c.r)*0.7}mm;top:${c.h*0.25}mm;width:0.6mm;height:${c.h*0.25}mm;background:#000;display:none"></div>`;
- if(k==="ws"){const big=f.mode==="short"?f.ser:(f.stn||"–"),small=f.mode==="both"?f.ser:"";
-  return `<div style="${box}"><div style="${inner}"><div style="${L};display:flex;align-items:center;justify-content:center;font-size:${fs*0.95}mm;white-space:nowrap;flex-direction:column;gap:0.6mm">${small?`<div>${e(small)}</div>`:""}${f.note?`<div>${e(f.note)}</div>`:""}</div><div style="${Rt};border-left:0;display:flex;align-items:center;justify-content:center;font-size:${fs*(String(big).length>6?1.05:1.6)}mm;white-space:nowrap">${e(big)}</div></div></div>`}
- const bc=c128(f.bc),cert=f.cert?(/^\d/.test(f.cert)?"LG":"")+f.cert:"";
- return `<div style="${box}"><div style="${inner}"><div style="${L};display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:${f.d2?"auto auto 1fr":"1fr 1fr"};align-items:center;font-size:${f.d2?fs*0.85:fs}mm;line-height:1.05;white-space:nowrap"><div>${f.ct?"D :"+e(f.ct)+"ct":""}</div><div>${e([f.col,f.cl].filter(Boolean).join(" "))}</div>${f.d2?`<div style="grid-column:1/3">D2 :${e(f.d2)}ct</div>`:""}<div style="font-size:${fs}mm">${f.gr?e(f.gr)+"gr":""}</div><div style="font-size:${fs*1.3}mm;text-align:right">${e(f.pr)}</div></div>
- <div style="${Rt};display:flex;flex-direction:column;justify-content:center;gap:0.35mm;font-size:${fs*0.9}mm;line-height:1;white-space:nowrap;overflow:hidden"><div style="letter-spacing:0.25mm">${e(cert)}</div><div style="display:flex;align-items:center;gap:0.6mm;height:${c.h*0.32}mm"><div style="width:${c.r*0.62}mm;height:100%">${bc||""}</div><div style="font-size:${fs*0.95}mm">${e(f.kar)}</div></div><div>${e(f.ser)}</div></div></div></div>`}
+function lbOne(k,f){const c=LB();return `<div style="width:${c.w}mm;height:${c.h}mm;position:relative;overflow:hidden;background:#fff">${lbSvg(k,f)}</div>`}
 function lpHTML(){const l=ui.lp,f=l.f,k=l.k,c=LB();
  const inp=(key,lab)=>F(lab,I("ui.lp.f."+key,f[key],"",'data-u="uLp" autocorrect="off" autocomplete="off" spellcheck="false"'));
  const sc=Math.min(2.4,320/(c.w*3.78));
@@ -3972,38 +4272,53 @@ function cdSet(){const c=CD(),n=(k,l)=>F(l,I("data.card."+k,c[k]||"",CDD[k],'inp
 function uCs(){const e=$("csv");if(e)e.innerHTML=cdOne({model:"YZD0000256",gold:"14K",gram:"2.58 gr",d1:"0.60 + 0.13 ct",col:"D-E",cl:"VVS"},1)}
 
 /* Direktdruck über Zebra Browser Print (ZPL) */
-function zbc(t){t=String(t||"");if(!t)return{data:"",mods:0};let mods=35,i=0,cur="",out="";const esc=ch=>ch===">"?"><":ch==="^"||ch==="~"?" ":ch;
- while(i<t.length){const r=(t.slice(i).match(/^\d+/)||[""])[0];const useC=r.length>=4&&(r.length>=6||i===0||i+r.length===t.length);
-  if(useC){const pairs=Math.floor(r.length/2);if(cur!=="C"){if(cur){mods+=11;out+=">5"}else out+=">;";cur="C"}mods+=pairs*11;out+=t.slice(i,i+pairs*2);i+=pairs*2}
-  else{if(cur!=="B"){if(cur){mods+=11;out+=">6"}else out+=">:";cur="B"}mods+=11;out+=esc(t[i]);i++}}return{data:out,mods}}
-function zbw(t){t=String(t||"");if(!t)return 0;let mods=35,i=0,cur="";while(i<t.length){const r=(t.slice(i).match(/^\d+/)||[""])[0];const useC=r.length>=4&&(r.length>=6||i===0||i+r.length===t.length);
-  if(useC){const pairs=Math.floor(r.length/2);if(cur!=="C"){mods+=cur?11:0;cur="C"}mods+=pairs*11;i+=pairs*2}else{if(cur!=="B"){mods+=cur?11:0;cur="B"}mods+=11;i++}}return mods}
+function zbc(t){t=String(t||"").replace(/[^\x20-\x7e]/g,"");if(!t)return{data:"",mods:0};let mods=35,out="";const esc=ch=>ch===">"?"><":ch==="^"||ch==="~"?" ":ch;
+ c128p(t).forEach((g,k)=>{if(k){mods+=11;out+=g.set==="C"?">5":">6"}else out+=g.set==="C"?">;":">:";
+  if(g.set==="C"){mods+=g.s.length/2*11;out+=g.s}else{mods+=g.s.length*11;out+=[...g.s].map(esc).join("")}});return{data:out,mods}}
+function zbw(t){return zbc(t).mods}
 const c128n=t=>{const s=c128(t);return s?Number((s.match(/viewBox="0 0 (\d+)/)||[])[1]||0):0};
 const zs=v=>String(v??"").replace(/[\^~]/g," ");
-function zplOf(k,f,n){const c=LB(),dpi=parse((data.lbl||{}).dpi)||203,d=dpi/25.4,D=v=>Math.max(0,Math.round(v*d));
- const H=D(c.h),L=D(c.l),R=D(c.r),m=D(c.m),fs=c.h*0.2*c.fs,F=mm=>D(mm),T=(x,y,h,t,b)=>`^FO${x},${y}^A0N,${F(h)},${F(h*(b||0.9))}^FD${zs(t)}^FS`;
- let z=`^XA^CI28^PW${D(c.w)}^LL${H}^PO${(data.lbl||{}).zrot?"I":"N"}^LH${D(c.x)},${D(c.y)}^MMT^PR2,2,2`;
- if(k==="ws"){const big=f.mode==="short"?f.ser:(f.stn||"–"),small=f.mode==="both"?f.ser:"",bh=String(big).length>6?fs*1.05:fs*1.6;
-  z+=`^FO${L},${Math.round((H-F(bh))/2)}^FB${R},1,0,C^A0N,${F(bh)},${F(bh*0.95)}^FD${zs(big)}^FS`;
-  const sm=[small,f.note].filter(Boolean);sm.forEach((t,i)=>{z+=`^FO${m},${Math.round(H/2-F(fs)*(sm.length/2)+i*F(fs)*1.15)}^FB${L-2*m},1,0,C^A0N,${F(fs*0.95)},${F(fs*0.85)}^FD${zs(t)}^FS`})}
- else{const x0=Math.round(m*1.5),c2=x0+Math.round((L-3*m)*0.58),y1=Math.round(H*0.2),y2=Math.round(H*0.58),bw=Math.max(3,D(0.7)),fl=fs*1.06,wl=1.0;
-  const fa=f.d2?fl*0.85:fl,ya=f.d2?Math.round(H*0.12):y1;
-  const cw=t=>[...String(t)].reduce((a,ch)=>a+(/[.:,;']/.test(ch)?0.22:ch===" "?0.28:ch==="-"?0.34:/[0-9]/.test(ch)?0.5:/[MWmw]/.test(ch)?0.78:/[A-Z]/.test(ch)?0.66:/[ijlft]/.test(ch)?0.3:0.5),0);
-  const fitTo=(t,x,xmax,q)=>Math.max(0.6,Math.min(wl,(xmax-x-D(0.4))/Math.max(1,cw(t)*F(q)))),cc=[f.col,f.cl].filter(Boolean).join(" "),ctT="D :"+f.ct+"ct";
-  if(f.ct)z+=T(x0,ya,fa,ctT,fitTo(ctT,x0,c2-D(0.8),fa));z+=T(c2,ya,fa,cc,fitTo(cc,c2,L-m,fa));
-  if(f.gr)z+=T(x0,y2,fl,f.gr+"gr",wl);if(f.pr)z+=`^FO${x0},${Math.round(H*0.52)}^FB${L-x0-m},1,0,R^A0N,${F(fs*1.3)},${F(fs*1.15)}^FD${zs(f.pr)}^FS`;
-  z+=`^FO${L},${Math.round(H*0.06)}^GB${bw},${Math.round(H*0.88)},${bw}^FS`;
-  const cert=f.cert?(/^\d/.test(f.cert)?"LG":"")+f.cert:"",mod=dpi>=290?2:1,xs=L+bw,xe=L+R,gx=xs+D(0.4);
-  const kH=Math.min(fs*1.05,c.h*0.24);let tH=cert?kH:Math.min(fs*1.33,c.h*0.31);if(!cert&&f.ser){const avail=xe-gx-D(0.5),est=String(f.ser).length*F(tH)*0.92*0.6;if(est>avail)tH=tH*avail/est;tH=Math.max(tH,kH)}
-  const bh=Math.round(H*(cert?0.30:0.40)),g1=D(0.25),Ft=F(tH),blk=(cert?Ft+g1:0)+(f.bc?bh:0)+(f.ser?g1+Ft:0),top=cert?Math.min(D(0.4),Math.max(0,Math.round((H-blk)/2))):Math.max(0,Math.round((H-blk)/2));
-  const B=zbc(f.bc),bcw=B.mods*mod,bold=(x,y,hh,t,wr)=>`^FO${x},${y}^A0N,${F(hh)},${F(hh*(wr||0.92))}^FD${zs(t)}^FS`;
-  const kx=gx+bcw+D(0.35),kAvail=xe-D(1.0)-kx;let kh2=kH;if(f.kar){const kw=q=>String(f.kar).length*F(q)*0.8*0.62;while(kh2>kH*0.6&&kw(kh2)>kAvail)kh2*=0.93}const Fk=F(kh2);
-  let y=top;if(cert){z+=bold(gx,y,tH,cert);y+=Ft+g1}
-  const yb=y;if(f.bc){z+=`^FO${gx},${yb}^BY${mod},2,${bh}^BCN,${bh},N,N,N,N^FD${B.data}^FS`;y+=bh+g1}
-  if(f.kar)z+=bold(kx,f.bc?yb+Math.round((bh-Fk)/2):Math.round((H-Fk)/2),kh2,f.kar,0.8);
-  if(f.ser)z+=bold(gx,y,tH,f.ser);
-  const lb=data.lbl||{};if(lb.mk!==false){const mx=D(parse(lb.mx)||73),v=lb.mv||"o",y0=Math.round(H*(v==="o"?0.14:v==="m"?0.33:0.54)),lh=Math.round(H*0.32);if(mx>L+R&&mx<D(c.w))z+=`^FO${mx},${y0}^GB${Math.max(3,D(0.5))},${lh},${Math.max(3,D(0.5))}^FS`}}
+const fcw=t=>[...String(t||"")].reduce((a,ch)=>a+(/[.:,;']/.test(ch)?0.22:ch===" "?0.26:ch==="-"?0.32:/[0-9]/.test(ch)?0.49:/[MWmw]/.test(ch)?0.74:/[IJ]/.test(ch)?0.3:/[L]/.test(ch)?0.46:/[A-Z]/.test(ch)?0.58:/[ijlft]/.test(ch)?0.28:0.47),0);
+function lbLay(k,f){const c=LB(),lb=data.lbl||{},dpi=parse(lb.dpi)||203,d=dpi/25.4,D=v=>Math.max(0,Math.round(v*d)),s=dpi/203,P=v=>Math.round(v*s),q=c.fs;
+ const W=D(c.w),H=D(c.h),L=D(c.l),R=D(c.r),m=D(c.m),it=[];
+ const T=(x,y,h,w,t,o)=>{if(t!==""&&t!=null)it.push(Object.assign({k:"t",x:Math.round(x),y:Math.round(y),h:Math.max(6,Math.round(h)),w:Math.max(5,Math.round(w)),t:String(t)},o||{}))};
+ if(k==="ws"){const fs=c.h*0.2*c.fs,big=f.mode==="short"?f.ser:(f.stn||"–"),small=f.mode==="both"?f.ser:"",bh=D(String(big).length>6?fs*1.05:fs*1.6);
+  T(L,Math.round((H-bh)/2),bh,bh*0.95,big,{fb:R,al:"C"});
+  const sm=[small,f.note].filter(Boolean),F1=D(fs);sm.forEach((t,i)=>T(m,Math.round(H/2-F1*(sm.length/2)+i*F1*1.15),D(fs*0.95),D(fs*0.85),t,{fb:L-2*m,al:"C"}));
+  return{W,H,it,ox:D(c.x),oy:D(c.y),mod:1}}
+ // links: D / D2 / Gramm in einer Schrift, Farbe+Reinheit breiter, Preis rechtsbündig ~3 mm vor dem Strich
+ const x0=Math.max(P(8),Math.round(m*1.75)),hs=P(18*q),ws=P(18*q),ctT=f.ct?"D :"+f.ct+"ct":"";
+ if(ctT)T(x0,P(12),hs,Math.min(ws,(L-P(10)-x0)/Math.max(0.1,fcw(ctT))),ctT);
+ const cc=[f.col,f.cl].filter(Boolean).join(" ");
+ if(cc){const c2=Math.round(Math.max(L*0.527,ctT?x0+fcw(ctT)*ws+P(8):0)),wc=Math.max(P(22*q)*0.55,Math.min(P(22*q),(L-P(4)-c2)/Math.max(0.1,fcw(cc))));T(c2,P(12),hs,wc,cc)}
+ if(f.d2){const t="D2 :"+f.d2+"ct";T(x0,P(29),hs,Math.min(ws,(L-P(6)-x0)/Math.max(0.1,fcw(t))),t)}
+ if(f.gr)T(x0,P(57),hs,ws,f.gr+"gr");
+ if(f.pr)T(x0,P(54),P(21*q),P(22*q),f.pr,{fb:Math.max(P(20),L-P(25)-x0),al:"R"});
+ const bw=P(5);it.push({k:"b",x:L,y:P(2),w:bw,h:P(65)});
+ // rechts: LG oben (breit), Barcode, 14K mittig daneben, Seriennummer unten
+ const cert=f.cert?(/^\d/.test(f.cert)?"LG":"")+f.cert:"",mod=dpi>=290?2:1,gx=L+P(17),xe=L+R,B=zbc(f.bc),bcw=B.mods*mod;
+ let yb,bh,ks=P(18.5*q),kw=P(18*q);
+ if(cert){const lw=Math.min(P(24*q),(xe-P(6)-(gx-P(4)))/Math.max(0.1,fcw(cert)));T(gx-P(4),P(6),P(16*q),lw,cert);
+  yb=P(23);bh=P(32);if(f.ser)T(gx,P(59),P(18*q),Math.min(P(18*q),(xe-P(6)-gx)/Math.max(0.1,fcw(f.ser))),f.ser)}
+ else{bh=P(36);let sh=P(25*q);const sw=t=>Math.min(sh,(xe-P(6)-gx)/Math.max(0.1,fcw(t)));if(f.ser)sh=Math.max(P(18*q),Math.min(sh,sw(f.ser)*1.05));
+  const blk=(f.bc?bh:0)+(f.ser?P(4)+sh*0.77:0);yb=Math.max(P(2),Math.round(P(40)-blk/2));
+  if(f.ser)T(gx,(f.bc?yb+bh+P(4):yb),sh,Math.min(sh,sw(f.ser)),f.ser)}
+ if(f.bc)it.push({k:"bc",x:gx,y:yb,h:bh,mod,data:B.data,v:f.bc,n:B.mods});
+ if(f.kar){const kx=gx+(f.bc?bcw:0)+P(3),ka=xe-P(4)-kx;while(kw>P(10)&&fcw(f.kar)*kw>ka){kw*=0.94;ks*=0.97}
+  T(kx,f.bc?yb+(bh-ks*0.77)/2:Math.round((H-ks*0.77)/2),ks,kw,f.kar)}
+ if(lb.mk!==false){const mx=D(parse(lb.mx)||73),v=lb.mv||"o",y0=Math.round(H*(v==="o"?0.14:v==="m"?0.33:0.54)),lh=Math.round(H*0.32),t=Math.max(3,D(0.5));if(mx>L+R&&mx<W)it.push({k:"b",x:mx,y:y0,w:t,h:lh})}
+ return{W,H,it,ox:D(c.x),oy:D(c.y),mod}}
+function zplOf(k,f,n){const Y=lbLay(k,f);let z=`^XA^CI28^PW${Y.W}^LL${Y.H}^PO${(data.lbl||{}).zrot?"I":"N"}^LH${Y.ox},${Y.oy}^MMT^PR2,2,2`;
+ Y.it.forEach(e=>{if(e.k==="t")z+=`^FO${e.x},${e.y}${e.fb?`^FB${e.fb},1,0,${e.al||"L"}`:""}^A0N,${e.h},${e.w}^FD${zs(e.t)}^FS`;
+  else if(e.k==="b")z+=`^FO${e.x},${e.y}^GB${e.w},${e.h},${Math.min(e.w,e.h)}^FS`;
+  else if(e.k==="bc")z+=`^FO${e.x},${e.y}^BY${e.mod},2,${e.h}^BCN,${e.h},N,N,N,N^FD${e.data}^FS`});
  return z+`^PQ${n||1}^XZ`}
+function lbSvg(k,f){const Y=lbLay(k,f),c=LB(),e=v=>esc(String(v??""));let g="";
+ Y.it.forEach(o=>{if(o.k==="t"){const tw=fcw(o.t)*o.w,fz=o.h*1.07,by=o.y+o.h*0.77;let x=o.x,an="start";if(o.fb){if(o.al==="R"){x=o.x+o.fb;an="end"}else if(o.al==="C"){x=o.x+o.fb/2;an="middle"}}
+   g+=`<text x="${x}" y="${by.toFixed(1)}" font-size="${fz.toFixed(1)}" text-anchor="${an}" textLength="${tw.toFixed(1)}" lengthAdjust="spacingAndGlyphs">${e(o.t)}</text>`}
+  else if(o.k==="b")g+=`<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}"/>`;
+  else if(o.k==="bc"){const r=c128bars(o.v);g+=r.b.map(([x,w])=>`<rect x="${o.x+x*o.mod}" y="${o.y}" width="${w*o.mod}" height="${o.h}"/>`).join("")}});
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Y.W} ${Y.H}" style="width:${c.w}mm;height:${c.h}mm;display:block;background:#fff" shape-rendering="crispEdges" font-family="'Arial Narrow','Helvetica Neue',Arial,Helvetica,sans-serif" font-weight="700" fill="#000"><g transform="translate(${Y.ox},${Y.oy})">${g}</g></svg>`}
 const BPU="https://127.0.0.1:9101/";
 async function bpDev(){const r=await fetch(BPU+"default?type=printer",{cache:"no-store"});const t=await r.text();if(!t||!t.trim())throw new Error("noprinter");return JSON.parse(t)}
 async function bpSend(z){const dev=await bpDev();const r=await fetch(BPU+"write",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({device:dev,data:z})});if(!r.ok)throw new Error("write");return dev}

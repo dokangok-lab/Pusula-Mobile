@@ -1,10 +1,29 @@
-Pusula Mobile – Update 1.60 (Komplettpaket)
+Pusula Mobile – Update 1.66 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.60.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.66.
 
 Änderungen:
+
+1.66 (30.11.2026)
+  - Konten → 📊 Auswertung je Verkauf: neue Zeile „Verlust durch Fertigung“ – Gewichtsverlust aus den Arbeitsschritten (v. a. Polieren) der verkauften Waren in g, davon Polieren, als Feingold mit ungefährem Wert, bei wie vielen Stück und in % vom Gold
+
+1.65 (30.11.2026)
+  - Fertigung: Verlust bei Polieren/Montage wird automatisch vom Gesamtgewicht abgezogen – sobald Ausgang und Eingang eingetragen sind, ist das Gesamtgewicht das Gewicht nach dem letzten Arbeitsschritt (z. B. 2,665 → 2,645 g); egal in welchem Feld das kleinere Gewicht steht; Etikett, Listen und Karte zeigen das Endgewicht, das verbrauchte Gold (inkl. Verlust) bleibt in den Kosten
+
+1.64 (28.11.2026)
+  - iPhone: die untere Leiste bleibt jetzt fest unten und wandert beim Scrollen nicht mehr mit (Übersicht, Fertigung, Lager usw.) – der Inhalt scrollt in einer eigenen Fläche; nach dem Tippen (Tastatur zu) rückt die Ansicht automatisch wieder an die richtige Stelle
+
+1.63 (27.11.2026)
+  - Konten → Wareneingang: „📦 Ins Lager aufnehmen“ – Lagersteine (Einzelstein mit Zertifikat oder Steine nach Karat) und fertige Ware des Lieferanten gleich mit einlagern; fertige Ware bekommt automatisch die nächste Nummer, Gold/Karat, Gewicht, Hauptstein, D2, Zertifikat, Einkaufs- und Etikettenpreis; Betrag wird aus den Einkaufspreisen zusammengerechnet; „🏷️ Etiketten“ direkt im Verlauf; Löschen der Buchung nimmt unbenutzte Teile wieder aus dem Lager
+
+1.62 (26.11.2026)
+  - Bestellungen: 🔎 automatische Erkennung – beim Anhängen von Fotos, Screenshots oder PDFs liest die App den Text und trägt die Positionen selbst ein (Artikel, Anzahl, Gold/Karat, Goldfarbe, Steingröße, Form, Echt/CVD/HPHT, Ringgröße/Gravur, Frist); in claude.ai mit KI, in der Handy-/Laptop-App per Texterkennung (Internet nötig) oder über eingefügten Text
+  - Anhänge bei Bestellungen und Notizen: groß geöffnet zwischen allen Fotos und PDFs wischen (oder ‹ › bzw. Pfeiltasten), mit Zähler; PDFs am Laptop direkt im Fenster
+
+1.61 (26.11.2026)
+  - Zebra-Etikett 1:1 wie die ZebraDesigner-Vorlage: D2-Zeile ist wieder da (fehlte seit 1.58), D / D2 / Gramm in gleicher Schrift, Farbe+Reinheit breiter, Preis rechtsbündig mit ca. 3 mm Abstand zum Strich, LG oben breit, Barcode höher und so schmal wie bei ZebraDesigner, 14K mittig daneben, Seriennummer unten; die Vorschau zeigt jetzt genau das gedruckte Layout
 
 1.60 (24.11.2026)
   - Zebra: Etiketten werden langsamer gedruckt (2 Zoll/s) – gleichmäßigere Schriftdicke und Position, auch wenn viele Etiketten hintereinander gedruckt werden
