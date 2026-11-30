@@ -227,8 +227,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.66";
+const VER="1.67";
 const HIST=[
+ ["1.67","30.11.2026",["Zertifikat-Finder: neben Verkäufen jetzt auch 📦 Werkstattpakete auswählbar – nur Pakete, die noch in der Werkstatt oder abholbereit sind (abgeholte nicht); zeigt die Zertifikate der Waren und Einzelsteine im Paket (LG-Zertifikate und Kartenzertifikate) zum Vorbereiten, mit Kunde, Abhaken, Übergabe speichern und Gegenprüfung"]],
  ["1.66","30.11.2026",["Konten → 📊 Auswertung je Verkauf: neue Zeile „Verlust durch Fertigung“ – Gewichtsverlust aus den Arbeitsschritten (v. a. Polieren) der verkauften Waren in g, davon Polieren, als Feingold mit ungefährem Wert, bei wie vielen Stück und in % vom Gold"]],
  ["1.65","30.11.2026",["Fertigung: Verlust bei Polieren/Montage wird automatisch vom Gesamtgewicht abgezogen – sobald Ausgang und Eingang eingetragen sind, ist das Gesamtgewicht das Gewicht nach dem letzten Arbeitsschritt (z. B. 2,665 → 2,645 g); egal in welchem Feld das kleinere Gewicht steht; Etikett, Listen und Karte zeigen das Endgewicht, das verbrauchte Gold (inkl. Verlust) bleibt in den Kosten"]],
  ["1.64","28.11.2026",["iPhone: die untere Leiste bleibt jetzt fest unten und wandert beim Scrollen nicht mehr mit (Übersicht, Fertigung, Lager usw.) – der Inhalt scrollt in einer eigenen Fläche; nach dem Tippen (Tastatur zu) rückt die Ansicht automatisch wieder an die richtige Stelle"]],
@@ -908,6 +909,28 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Zertifikat-Finder: neben Verkäufen jetzt auch 📦 Werkstattpakete auswählbar – nur Pakete, die noch in der Werkstatt oder abholbereit sind (abgeholte nicht); zeigt die Zertifikate der Waren und Einzelsteine im Paket (LG-Zertifikate und Kartenzertifikate) zum Vorbereiten, mit Kunde, Abhaken, Übergabe speichern und Gegenprüfung ~ Certificate finder: besides sales you can now also select 📦 workshop packages – only packages still in the workshop or ready for pickup (not picked-up ones); shows the certificates of the items and single stones in the package (LG certificates and card certificates) for preparing, with customer, ticking, saving the handover and cross-check ~ Sertifika bulucu: satışların yanında artık 📦 atölye paketleri de seçilebilir – sadece hâlâ atölyede olan veya teslime hazır paketler (teslim alınanlar değil); paketteki ürünlerin ve tek taşların sertifikalarını (LG sertifikaları ve kart sertifikaları) hazırlamak için gösterir, müşteri, işaretleme, teslimi kaydetme ve çapraz kontrol ile
+1. Verkäufe oder Werkstattpakete wählen ~ 1. Select sales or workshop packages ~ 1. Satış veya atölye paketi seç
+Suchen (S2611…, Paket oder Kunde) ~ Search (S2611…, package or customer) ~ Ara (S2611…, paket veya müşteri)
+📦 Werkstattpakete ~ 📦 Workshop packages ~ 📦 Atölye paketleri
+(in Werkstatt oder abholbereit) ~ (in workshop or ready for pickup) ~ (atölyede veya teslime hazır)
+Keine offenen Pakete. ~ No open packages. ~ Açık paket yok.
+🏷️ Verkäufe ~ 🏷️ Sales ~ 🏷️ Satışlar
+📦 abholbereit ~ 📦 ready for pickup ~ 📦 teslime hazır
+🔧 in Werkstatt ~ 🔧 in workshop ~ 🔧 atölyede
+abholbereit ~ ready for pickup ~ teslime hazır
+in Werkstatt ~ in workshop ~ atölyede
+# Ware ~ # item ~ # ürün
+# Waren ~ # items ~ # ürün
+# Stein ~ # stone ~ # taş
+# Steine ~ # stones ~ # taş
+# Zertifikat ~ # certificate ~ # sertifika
+# Zertifikate ~ # certificates ~ # sertifika
+# Verkauf ~ # sale ~ # satış
+# Verkäufe ~ # sales ~ # satış
+# Paket ~ # package ~ # paket
+# Pakete ~ # packages ~ # paket
+Oben Verkäufe oder Werkstattpakete anhaken. ~ Tick sales or workshop packages above. ~ Yukarıda satış veya atölye paketlerini işaretle.
 Konten → 📊 Auswertung je Verkauf: neue Zeile „Verlust durch Fertigung“ – Gewichtsverlust aus den Arbeitsschritten (v. a. Polieren) der verkauften Waren in g, davon Polieren, als Feingold mit ungefährem Wert, bei wie vielen Stück und in % vom Gold ~ Accounts → 📊 Evaluation per sale: new line “Loss from production” – weight loss from the work steps (mainly polishing) of the sold items in g, of which polishing, as fine gold with approximate value, on how many pieces and in % of the gold ~ Hesaplar → 📊 Satış değerlendirmesi: yeni satır „Üretim firesi“ – satılan ürünlerin iş adımlarından (özellikle cila) gelen ağırlık kaybı g olarak, bunun cila kısmı, yaklaşık değeriyle saf altın olarak, kaç parçada ve altının %'si olarak
 Verlust durch Fertigung ~ Loss from production ~ Üretim firesi
 davon Polieren # g ~ of which polishing # g ~ bunun # g'ı cila
@@ -2640,7 +2663,7 @@ function cfDueHTML(L,act2){const G={};L.forEach(c=>{const k=c.for||c.buyer||"–
 function ocCfd(){const L=cfDue();if(!L.length)return"";return box("📜 Zertifikate noch abzugeben ("+L.length+")","⚠️",cfDueHTML(L.slice(0,8),false)+(L.length>8?`<p class="mu">… und ${L.length-8} weitere</p>`:""),"cert")}
 act.cfsave=()=>{const C=cfCerts(ui.cfs||{});if(!C.length)return;const ok=data.cfok||(data.cfok={}),g=C.filter(c=>ok[c.cert]),o=C.filter(c=>!ok[c.cert]);
  const D=data.cfdue=(data.cfdue||[]).filter(x=>!C.some(c=>c.cert===x.cert));o.forEach(c=>D.push({cert:c.cert,l4:c.l4,code:c.code,sno:c.sno,buyer:c.buyer,for:c.for,date:today()}));
- (data.cfh=data.cfh||[]).unshift({id:uid(),date:today(),snos:[...new Set(C.map(c=>c.sno))],given:g.length,total:C.length,open:o.map(c=>c.cert)});
+ (data.cfh=data.cfh||[]).unshift({id:uid(),date:today(),snos:[...new Set(C.map(c=>c.key||c.sno))],given:g.length,total:C.length,open:o.map(c=>c.cert)});
  rCert();toast(g.length+" abgegeben · "+o.length+" noch fällig")};
 act.cfgive=d=>{(data.cfok=data.cfok||{})[d.v]=1;cfDue();render();toast(d.v+" abgegeben ✓")};
 function ocOrd(){const l=ordSort(data.orders.filter(o=>!o.done)).slice(0,5);
@@ -2716,29 +2739,40 @@ function cfSales(){const g={};data.moves.filter(m=>m.type==="VB"&&m.sno).forEach
  return Object.values(g).sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.sno.localeCompare(a.sno))}
 function isArmband(p){return /armband|bracelet|bileklik|tennis/i.test([p.group,p.name,p.model,p.cat].filter(Boolean).join(" "))}
 function cardNeed(p){if(isArmband(p))return"Armband";const lg=(p.stones||[]).some(x=>!x.d2&&x.sid&&(data.stock.find(y=>y.id===x.sid)||{}).name&&!x.rng);return lg?"":"unter 1 ct / ohne Zertifikat"}
+function cfPkgs(q){q=String(q||"").trim().toLowerCase();return(data.pkgs||[]).filter(g=>g.status!=="back").filter(g=>!q||[g.no,pnm(g.pid),pkFor(g)?pnm(pkFor(g)):""].join(" ").toLowerCase().includes(q)).sort((a,b)=>String(b.no||"").localeCompare(String(a.no||""),"de",{numeric:true}))}
+function cfPkgCerts(g){const L=[],key="pk:"+g.id,cu=pkFor(g),buyer=cu?pnm(cu):pnm(g.pid),sno=g.no+(g.status==="ready"?" · abholbereit":" · in Werkstatt"),seen=new Set(),ordOf=p=>data.orders.find(o=>oItems(o).some(it=>Array.isArray(it.pids)&&it.pids.includes(p.id)));
+ (g.items||[]).forEach(x=>{if(x.k==="prod"){const p=data.prods.find(y=>y.id===x.ref);if(!p)return;const o=ordOf(p),fo=o&&o.pid!==cu?pnm(o.pid):"",ono=o?o.no||"":"",why=cardNeed(p);
+   if(why)L.push({l4:String(p.code).replace(/\D/g,"").slice(-4),cert:"KARTE·"+p.code,code:p.code,sno,key,ct:(p.stones||[]).reduce((a,t)=>a+(parse(t.qty)||0),0),type:"💳 Kartenzertifikat ("+why+")",card:1,buyer,for:fo,ono});
+   (p.stones||[]).filter(t=>!t.d2&&t.sid).forEach(t=>{const st=data.stock.find(y=>y.id===t.sid);if(st&&st.name&&!seen.has(st.name)){seen.add(st.name);L.push({l4:st4(st.name),cert:st.name,code:p.code,sno,key,ct:parse(t.qty)||parse(st.ct),type:t.type||st.type||"",buyer,for:fo,ono})}})}
+  else if(x.k==="stone"){const st=data.stock.find(y=>y.id===x.ref);if(!st||!st.name||!isSingle(st)||seen.has(st.name))return;seen.add(st.name);const p=stoneIn(st.id);
+   L.push({l4:st4(st.name),cert:st.name,code:p?p.code:"Stein",sno,key,ct:parse(st.ct),type:st.type||"",buyer,for:"",ono:""})}});return L}
+function cfPkList(P,sel){return P.map(g=>{const k="pk:"+g.id,c=cfPkgCerts(g).length,n=(g.items||[]).filter(x=>x.k==="prod").length,ns=(g.items||[]).filter(x=>x.k==="stone").length;
+ return `<label class="it" style="cursor:pointer"><div style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-cf="${esc(k)}"${sel[k]?" checked":""} style="width:22px;height:22px"><div><b>📦 ${esc(g.no)}</b> · ${esc(pnm(g.pid))}${pkFor(g)?" · 👤 "+esc(pnm(pkFor(g))):""}<small>${[g.status==="ready"?"📦 abholbereit":"🔧 in Werkstatt",n?n+(n===1?" Ware":" Waren"):"",ns?ns+(ns===1?" Stein":" Steine"):"",c+(c===1?" Zertifikat":" Zertifikate")].filter(Boolean).join(" · ")}</small></div></div></label>`}).join("")}
 function cfCerts(sel){const L=[];cfSales().filter(s=>sel[s.sno]).forEach(s=>s.ms.forEach(m=>mProds(m).forEach(p=>{const why=cardNeed(p);if(why){const o=data.orders.find(o=>oItems(o).some(it=>Array.isArray(it.pids)&&it.pids.includes(p.id)));const ct=(p.stones||[]).reduce((a,x)=>a+(parse(x.qty)||0),0);
   L.push({l4:String(p.code).replace(/\D/g,"").slice(-4),cert:"KARTE·"+p.code,code:p.code,sno:s.sno,ct,type:"💳 Kartenzertifikat ("+why+")",card:1,buyer:pnm(s.pid),for:o&&o.pid!==s.pid?pnm(o.pid):"",ono:o?o.no||"":""})}})));
  cfSales().filter(s=>sel[s.sno]).forEach(s=>s.ms.forEach(m=>mProds(m).forEach(p=>(p.stones||[]).filter(x=>!x.d2&&x.sid).forEach(x=>{const st=data.stock.find(y=>y.id===x.sid);
   if(st&&st.name){const o=data.orders.find(o=>oItems(o).some(it=>Array.isArray(it.pids)&&it.pids.includes(p.id)));L.push({l4:st4(st.name),cert:st.name,code:p.code,sno:s.sno,ct:parse(x.qty)||parse(st.ct),type:x.type||st.type||"",buyer:pnm(s.pid),for:o&&o.pid!==s.pid?pnm(o.pid):"",ono:o?o.no||"":""})}}))));
+ cfPkgs().filter(g=>sel["pk:"+g.id]).forEach(g=>cfPkgCerts(g).forEach(c=>{if(!L.some(x=>x.cert===c.cert))L.push(c)}));
  return L.sort((a,b)=>a.l4.localeCompare(b.l4,"de",{numeric:true})||a.cert.localeCompare(b.cert))}
-function rCert(){const sel=ui.cfs||(ui.cfs={}),q=String(ui.cfq||"").trim().toLowerCase(),S=cfSales().filter(s=>!q||(s.sno+" "+pnm(s.pid)).toLowerCase().includes(q)),C=cfCerts(sel),n=Object.values(sel).filter(Boolean).length;
+function rCert(){const sel=ui.cfs||(ui.cfs={}),q=String(ui.cfq||"").trim().toLowerCase(),S=cfSales().filter(s=>!q||(s.sno+" "+pnm(s.pid)).toLowerCase().includes(q)),C=cfCerts(sel),PK=cfPkgs(q),nP=cfPkgs().filter(g=>sel["pk:"+g.id]).length,nS=cfSales().filter(s=>sel[s.sno]).length,n=nS+nP;
  const DU=cfDue();$("s-cert").innerHTML=`<div class="bar"><span>Zertifikat-Finder</span><span>📜</span></div>
  ${DU.length?`<div class="card" style="border:1px solid #f0a020"><b>⚠️ Noch abzugeben (${DU.length})</b><p class="mu" style="margin:4px 0 0">Bei Übergabe „✓ Abgegeben“ tippen – oder unten in der Gegenprüfung die Nummer eintippen.</p>${cfDueHTML(DU,true)}</div>`:""}
- <div class="card"><b>1. Verkäufe wählen</b><input data-f="ui.cfq" data-u="uCf" value="${esc(ui.cfq||"")}" placeholder="Suchen (S2611… oder Kunde)" style="margin:8px 0" autocorrect="off" autocomplete="off" spellcheck="false">
- <div id="cfl">${cfList(S,sel)}</div>
+ <div class="card"><b>1. Verkäufe oder Werkstattpakete wählen</b><input data-f="ui.cfq" data-u="uCf" value="${esc(ui.cfq||"")}" placeholder="Suchen (S2611…, Paket oder Kunde)" style="margin:8px 0" autocorrect="off" autocomplete="off" spellcheck="false">
+ <div style="margin:4px 0 2px"><b>📦 Werkstattpakete</b> <span class="mu">(in Werkstatt oder abholbereit)</span></div><div id="cfpl">${cfPkList(PK,sel)||'<p class="mu" style="margin:4px 0 8px">Keine offenen Pakete.</p>'}</div>
+ <div style="margin:10px 0 2px"><b>🏷️ Verkäufe</b></div><div id="cfl">${cfList(S,sel)}</div>
  ${n?`<button class="sec sm" data-a="cfclr" style="margin-top:6px">Auswahl leeren (${n})</button>`:""}</div>
- <div class="card"><b>2. Zertifikate – nach letzten 4 Ziffern</b>${C.length?`<p class="mu" style="margin:4px 0 8px">${C.length} Zertifikat${C.length>1?"e":""} aus ${n} Verkauf${n>1?"en":""}</p>
+ <div class="card"><b>2. Zertifikate – nach letzten 4 Ziffern</b>${C.length?`<p class="mu" style="margin:4px 0 8px">${[C.length+(C.length>1?" Zertifikate":" Zertifikat"),nS?nS+(nS>1?" Verkäufe":" Verkauf"):"",nP?nP+(nP>1?" Pakete":" Paket"):""].filter(Boolean).join(" · ")}</p>
  ${(()=>{const ok=data.cfok||{},f=C.filter(c=>ok[c.cert]).length;return `<p style="margin:0 0 6px"><b>${f} von ${C.length} gefunden</b>${f?` <button class="sec sm" data-a="cfreset">Häkchen zurücksetzen</button>`:""}</p>`})()}
  ${C.map(c=>{const ok=!!(data.cfok||{})[c.cert];return `<label class="it" style="cursor:pointer;${ok?"opacity:.45;text-decoration:line-through;":""}"><div style="display:flex;gap:12px;align-items:center"><input type="checkbox" data-cfk="${esc(c.cert)}"${ok?" checked":""} style="width:24px;height:24px;flex:none"><div><b style="font-size:26px;letter-spacing:1px">${esc(c.l4)}</b><small>${esc(c.cert)} · ${esc(c.type)} ${c.ct?f2(c.ct)+" ct":""}${(data.cfok||{})[c.cert]===2?" · 🔍 per Gegenprüfung":""}</small></div></div><div class="r"><b>${esc(shortCode(c.code))} · ${esc(c.for||c.buyer)}</b><small>${c.for?"über "+esc(c.buyer)+" · ":""}${c.ono?esc(c.ono)+" · ":""}${esc(c.sno)}</small></div></label>`}).join("")}
  <div class="row" style="margin-top:8px"><button data-a="cfsave">💾 Übergabe speichern</button><button class="sec" data-a="cfcopy">📋 Liste kopieren</button></div>
  <p class="mu" style="margin:6px 0 0">Speichert: abgehakte = abgegeben, die übrigen erscheinen als „noch abzugeben“ (auch auf der Übersicht).</p>
- ${(data.cfh||[]).filter(x=>x.snos.some(s=>(ui.cfs||{})[s])).slice(0,3).map(x=>`<p class="mu" style="margin:4px 0 0">📝 ${dt(x.date)}: ${x.given} von ${x.total} abgegeben${x.open.length?" · "+x.open.length+" offen":""}</p>`).join("")}`:'<p class="mu" style="margin:6px 0 0">Oben einen oder mehrere Verkäufe anhaken.</p>'}</div>
+ ${(data.cfh||[]).filter(x=>x.snos.some(s=>(ui.cfs||{})[s])).slice(0,3).map(x=>`<p class="mu" style="margin:4px 0 0">📝 ${dt(x.date)}: ${x.given} von ${x.total} abgegeben${x.open.length?" · "+x.open.length+" offen":""}</p>`).join("")}`:'<p class="mu" style="margin:6px 0 0">Oben Verkäufe oder Werkstattpakete anhaken.</p>'}</div>
  ${C.length||DU.length?`<div class="card"><b>3. 🔍 Gegenprüfung</b><p class="mu" style="margin:4px 0 8px">Nur die Ziffern vom Zertifikat eintippen: alle 9 Ziffern → prüft sofort automatisch; oder letzte 4 Ziffern + „Prüfen“.</p>
  <input id="cfchk" name="cfchk-x" placeholder="z. B. 803620573 oder 0573" autocorrect="off" autocomplete="off" spellcheck="false" inputmode="numeric" pattern="[0-9]*" style="width:100%;margin-bottom:8px"><button data-a="cfcheck">Prüfen</button>
  ${(ui.cfr||[]).map(r=>`<div class="it" style="border-left:4px solid ${r.ok?"var(--in)":"var(--out)"};padding-left:10px;margin-top:6px"><div><b>${r.ok?"✅":"⚠️"} ${esc(r.q)}</b><small style="color:${r.ok?"inherit":"var(--out)"}">${esc(r.msg)}</small></div>${r.due&&!(data.cfok||{})[r.due]?`<div class="r"><button class="sec sm" data-a="cfgive" data-v="${esc(r.due)}">✓ Abgegeben</button></div>`:""}</div>`).join("")}
  ${(ui.cfr||[]).length?`<button class="sec sm" data-a="cfrclr" style="margin-top:8px">Prüfliste leeren</button>`:""}</div>`:""}`}
 function cfList(S,sel){return S.map(s=>{const k=s.ms.reduce((a,m)=>a+mProds(m).length,0);return `<label class="it" style="cursor:pointer"><div style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-cf="${esc(s.sno)}"${sel[s.sno]?" checked":""} style="width:22px;height:22px"><div><b>${esc(s.sno)}</b> · ${esc(pnm(s.pid))}<small>${dt(s.date)} · ${k} Stück</small></div></div></label>`}).join("")||'<p class="mu">Keine Verkäufe mit Barcode gefunden.</p>'}
-function uCf(){const e=$("cfl");if(!e)return;const q=String(ui.cfq||"").trim().toLowerCase();e.innerHTML=cfList(cfSales().filter(s=>!q||(s.sno+" "+pnm(s.pid)).toLowerCase().includes(q)),ui.cfs||{})}
+function uCf(){const e=$("cfl");if(!e)return;const q=String(ui.cfq||"").trim().toLowerCase();e.innerHTML=cfList(cfSales().filter(s=>!q||(s.sno+" "+pnm(s.pid)).toLowerCase().includes(q)),ui.cfs||{});const pe=$("cfpl");if(pe)pe.innerHTML=cfPkList(cfPkgs(q),ui.cfs||{})||'<p class="mu" style="margin:4px 0 8px">Keine offenen Pakete.</p>'}
 document.addEventListener("change",e=>{const el=e.target;if(!el||!el.dataset||el.dataset.cfk===undefined)return;data.cfok=data.cfok||{};if(el.checked)data.cfok[el.dataset.cfk]=1;else delete data.cfok[el.dataset.cfk];rCert()});
 act.cfreset=()=>{const C=cfCerts(ui.cfs||{});C.forEach(c=>{if(data.cfok)delete data.cfok[c.cert]});rCert()};
 document.addEventListener("change",e=>{const el=e.target;if(!el||!el.dataset||el.dataset.cf===undefined)return;ui.cfs=ui.cfs||{};ui.cfs[el.dataset.cf]=el.checked;rCert()});

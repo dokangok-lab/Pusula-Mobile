@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.66 (Komplettpaket)
+Pusula Mobile – Update 1.67 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.66.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.67.
 
 Änderungen:
+
+1.67 (30.11.2026)
+  - Zertifikat-Finder: neben Verkäufen jetzt auch 📦 Werkstattpakete auswählbar – nur Pakete, die noch in der Werkstatt oder abholbereit sind (abgeholte nicht); zeigt die Zertifikate der Waren und Einzelsteine im Paket (LG-Zertifikate und Kartenzertifikate) zum Vorbereiten, mit Kunde, Abhaken, Übergabe speichern und Gegenprüfung
 
 1.66 (30.11.2026)
   - Konten → 📊 Auswertung je Verkauf: neue Zeile „Verlust durch Fertigung“ – Gewichtsverlust aus den Arbeitsschritten (v. a. Polieren) der verkauften Waren in g, davon Polieren, als Feingold mit ungefährem Wert, bei wie vielen Stück und in % vom Gold
