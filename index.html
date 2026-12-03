@@ -152,8 +152,9 @@ html.hi #dock{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop
  <section id="s-kasse" class="hide">
   <div class="bar"><span>Kontobuch</span><span>📒</span></div>
   <div class="card" id="kbooks"></div>
+  <div class="card" id="kTot"></div>
   <div class="card">
-   <div class="nav"><button class="sec sm" id="prev">‹</button><b id="mon"></b><button class="sec sm" id="next">›</button></div>
+   <div class="mu" style="font-size:12px;text-align:center;margin:-4px 0 2px">Monatsstand</div><div class="nav"><button class="sec sm" id="prev">‹</button><b id="mon"></b><button class="sec sm" id="next">›</button></div>
    <div class="sum"><div><span class="mu">Einnahmen</span><b class="in" id="sIn"></b></div><div><span class="mu">Ausgaben</span><b class="out" id="sOut"></b></div><div><span class="mu">Saldo</span><b id="sBal"></b></div></div>
    <p class="mu" id="sNote" style="margin:6px 0 0;text-align:center;font-size:12px"></p>
   </div>
@@ -165,6 +166,7 @@ html.hi #dock{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop
    <div class="row"><input id="cat" list="cats" placeholder="Kategorie (z. B. Miete)"><datalist id="cats"></datalist></div>
    <div class="row"><input id="note" placeholder="Notiz (optional)"></div>
    <div class="row"><input id="date" type="date"></div>
+   <div class="row"><select id="estat"><option value="paid">✓ Bezahlt</option><option value="open">⏳ Noch offen (noch nicht bezahlt)</option></select></div>
    <button id="bAdd">Eintrag hinzufügen</button>
   </div>
   <div class="card"><b>Nach Kategorie</b><div id="bycat"></div></div>
@@ -227,8 +229,12 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.67";
+const VER="1.71";
 const HIST=[
+ ["1.71","03.12.2026",["Lager: neu „📥 Ankommenspakete“ – eine Lieferung gekaufter Steine (oder Gold) als Paket anlegen (Nummer AP…, Datum, Lieferant, Gesamtpreis, Notiz); die Steine werden darin wie gewohnt einzeln eingetragen („Speichern & nächster Stein“ für schnelles Erfassen), Gold und Steine nach Karat als Zugang; das Paket zeigt die Summen: Anzahl Steine, Karat gesamt und Ø, nach Steinart, Gold und Feingold, wie viele noch im Lager / in Fertigung / verbaut sind und den Ø-Preis je ct (mit einem Tipp bei Steinen ohne Preis eintragen); in der Lagerliste steht 📥 AP… am Stein, Suche auch nach Paketnummer"]],
+ ["1.70","03.12.2026",["Lager → Steine: neuer Bereich „💰 Preis“ – Preis je ct (Multiplikator) mit Währung eintragen, bei Einzelsteinen alternativ den Gesamtpreis (wird in Preis je ct umgerechnet); beim Auswählen des Steins in der Fertigung wird der Preis automatisch übernommen (vor der Preistabelle aus den Einstellungen); beim Speichern wird der Preis auch in Waren übernommen, die den Stein schon enthalten und noch keinen eigenen Preis haben; auch bei „💎 Neuer Stein“ und beim Wareneingang (aus dem Einkaufspreis); Lagerliste zeigt den Preis je ct"]],
+ ["1.69","02.12.2026",["Kontobuch: Einträge als „⏳ noch offen“ oder „✓ bezahlt“ markieren – beim Eintragen auswählbar und jederzeit umschaltbar (Knopf ✓ Bezahlt / ⏳ Offen); offene zählen nicht in Einnahmen/Ausgaben/Saldo und nicht in der Kasse; im Gesamtstand „⏳ Noch offen“ mit Summen (zu bekommen / zu zahlen) und Liste aller offenen Einträge über alle Monate; mit Person: Zahlung im Konto wird erst beim Bezahlen gebucht; Excel-Export mit Status"]],
+ ["1.68","01.12.2026",["Kontobuch: oben neu „📊 Gesamtstand“ – Einnahmen, Ausgaben und Saldo über alle Monate (je Währung, mit Anzahl Einträge und seit wann); darunter wie bisher der Monatsstand mit ‹ › zum Blättern; gilt für das Hauptbuch und jedes eigene Kontobuch"]],
  ["1.67","30.11.2026",["Zertifikat-Finder: neben Verkäufen jetzt auch 📦 Werkstattpakete auswählbar – nur Pakete, die noch in der Werkstatt oder abholbereit sind (abgeholte nicht); zeigt die Zertifikate der Waren und Einzelsteine im Paket (LG-Zertifikate und Kartenzertifikate) zum Vorbereiten, mit Kunde, Abhaken, Übergabe speichern und Gegenprüfung"]],
  ["1.66","30.11.2026",["Konten → 📊 Auswertung je Verkauf: neue Zeile „Verlust durch Fertigung“ – Gewichtsverlust aus den Arbeitsschritten (v. a. Polieren) der verkauften Waren in g, davon Polieren, als Feingold mit ungefährem Wert, bei wie vielen Stück und in % vom Gold"]],
  ["1.65","30.11.2026",["Fertigung: Verlust bei Polieren/Montage wird automatisch vom Gesamtgewicht abgezogen – sobald Ausgang und Eingang eingetragen sind, ist das Gesamtgewicht das Gewicht nach dem letzten Arbeitsschritt (z. B. 2,665 → 2,645 g); egal in welchem Feld das kleinere Gewicht steht; Etikett, Listen und Karte zeigen das Endgewicht, das verbrauchte Gold (inkl. Verlust) bleibt in den Kosten"]],
@@ -555,7 +561,7 @@ function go(s){ui.s=s;["home","kasse","konten","lager","prod","verkauf","orders"
  const nv=["kasse","orders","set","more","notes","trips","pkg","stat","cert","imp","help"].includes(s)?"more":s;document.querySelectorAll(".nb button").forEach(b=>b.classList.toggle("on",b.classList.contains("nbs")?b.dataset.v===s:(b.dataset.v===nv&&!(nv==="more"&&s!=="more"&&matchMedia("(min-width:900px)").matches))));render();toTop()}
 const NVM=["kasse","orders","set","more","notes","trips","pkg","stat","cert","imp","help"];
 function navReset(v){const R={konten:()=>{ui.pid=null;ui.kf=null;ui.pe=false;ui.pf=null;ui.wx=null;ui.sd={};ui.mx={};ui.cov={}},
- lager:()=>{ui.se=null;ui.sb=null;ui.lq=""},prod:()=>{ui.pd=null;ui.lp=null;ui.cp=null;ui.pq="";ui.ps="";ui.pg="";ui.pqm=false;ui.sq={}},
+ lager:()=>{ui.se=null;ui.sb=null;ui.lq="";ui.ap=0;ui.apz=null},prod:()=>{ui.pd=null;ui.lp=null;ui.cp=null;ui.pq="";ui.ps="";ui.pg="";ui.pqm=false;ui.sq={}},
  verkauf:()=>{ui.sv=null;ui.svl=false;ui.vbk=false;ui.sd={}},more:()=>{ui.imp=null;ui.cfs={};ui.cfr=[];ui.hlp=null;ui.wx=null;ui.pk=null},home:()=>{}};(R[v]||(()=>{}))()}
 act.go=d=>{const now=Date.now(),cur=NVM.includes(ui.s)?"more":ui.s,T=ui._tap;
  if(d.v===cur){if(T&&T.v===d.v&&now-T.t<1500){navReset(d.v);ui._tap=null;go(d.v);toast("Neu geladen");return}ui._tap={v:d.v,t:now}}else ui._tap=null;
@@ -909,6 +915,102 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+# Steine mit Ø-Preis # €/ct ~ # stones with avg. price # €/ct ~ # taşa ort. fiyat # €/ct
+# Steine mit Ø-Preis # $/ct ~ # stones with avg. price # $/ct ~ # taşa ort. fiyat # $/ct
+# Stein mit Ø-Preis # €/ct ~ # stone with avg. price # €/ct ~ # taşa ort. fiyat # €/ct
+# Stein mit Ø-Preis # $/ct ~ # stone with avg. price # $/ct ~ # taşa ort. fiyat # $/ct
+Lager: neu „📥 Ankommenspakete“ – eine Lieferung gekaufter Steine (oder Gold) als Paket anlegen (Nummer AP…, Datum, Lieferant, Gesamtpreis, Notiz); die Steine werden darin wie gewohnt einzeln eingetragen („Speichern & nächster Stein“ für schnelles Erfassen), Gold und Steine nach Karat als Zugang; das Paket zeigt die Summen: Anzahl Steine, Karat gesamt und Ø, nach Steinart, Gold und Feingold, wie viele noch im Lager / in Fertigung / verbaut sind und den Ø-Preis je ct (mit einem Tipp bei Steinen ohne Preis eintragen); in der Lagerliste steht 📥 AP… am Stein, Suche auch nach Paketnummer ~ Stock: new “📥 Incoming packages” – create a delivery of purchased stones (or gold) as a package (number AP…, date, supplier, total price, note); the stones are entered individually as usual (“Save & next stone” for fast entry), gold and stones by carat as receipts; the package shows the totals: number of stones, total and average carat, by stone type, gold and fine gold, how many are still in stock / in production / set, and the average price per ct (enter it in one tap for stones without a price); the stock list shows 📥 AP… on the stone, search also by package number ~ Depo: yeni „📥 Gelen paketler“ – satın alınan taşların (veya altının) teslimatını paket olarak oluştur (numara AP…, tarih, tedarikçi, toplam fiyat, not); taşlar içinde her zamanki gibi tek tek girilir (hızlı giriş için „Kaydet & sonraki taş“), altın ve karata göre taşlar giriş olarak; paket toplamları gösterir: taş sayısı, toplam ve ortalama karat, taş türüne göre, altın ve saf altın, kaçının hâlâ depoda / üretimde / takılı olduğu ve ct başı ortalama fiyat (fiyatı olmayan taşlara tek dokunuşla girilir); depo listesinde taşta 📥 AP… görünür, paket numarasıyla da arama
+📥 Ankommenspakete ~ 📥 Incoming packages ~ 📥 Gelen paketler
++ Neues Paket ~ + New package ~ + Yeni paket
+Noch keine. Mit „+ Neues Paket“ eine Lieferung gekaufter Steine oder Gold anlegen – die Steine werden darin einzeln eingetragen, das Paket zeigt die Summen. ~ None yet. Use “+ New package” to create a delivery of purchased stones or gold – the stones are entered individually, the package shows the totals. ~ Henüz yok. „+ Yeni paket“ ile satın alınan taş veya altın teslimatı oluştur – taşlar tek tek girilir, paket toplamları gösterir.
+Weniger anzeigen ~ Show less ~ Daha az göster
+Alle # anzeigen ~ Show all # ~ Tümünü göster (#)
+📥 Ankommenspaket # ~ 📥 Incoming package # ~ 📥 Gelen paket #
+Paketnummer ~ Package number ~ Paket numarası
+Lieferant (optional) ~ Supplier (optional) ~ Tedarikçi (isteğe bağlı)
+– kein Lieferant – ~ – no supplier – ~ – tedarikçi yok –
+Gesamtpreis (optional) ~ Total price (optional) ~ Toplam fiyat (isteğe bağlı)
+z. B. Lieferung Antwerpen ~ e.g. delivery Antwerp ~ örn. Anvers teslimatı
+Σ Summe des Pakets ~ Σ Package total ~ Σ Paket toplamı
+Karat gesamt ~ Total carat ~ Toplam karat
+Einzelsteine # · # ct · Ø # ct ~ Single stones # · # ct · avg # ct ~ Tek taşlar # · # ct · ort. # ct
+Steine nach Karat # ct ~ Stones by carat # ct ~ Karata göre taşlar # ct
+Feingold # g ~ Fine gold # g ~ Saf altın # g
+Im Lager # · in Fertigung # · verbaut/weg # ~ In stock # · in production # · set/gone # ~ Depoda # · üretimde # · takılı/çıktı #
+💰 Ø Preis je ct: ~ 💰 Avg. price per ct: ~ 💰 ct başı ort. fiyat:
+💰 Ø-Preis bei Steinen ohne Preis eintragen ~ 💰 Enter avg. price for stones without price ~ 💰 Fiyatı olmayan taşlara ort. fiyat gir
+💎 Steine im Paket (#) ~ 💎 Stones in package (#) ~ 💎 Paketteki taşlar (#)
++ Stein ~ + Stone ~ + Taş
+Noch keine Steine – mit „+ Stein“ einzeln eintragen (Nummer, Karat, Farbe, Reinheit …). ~ No stones yet – enter them one by one with “+ Stone” (number, carat, colour, clarity …). ~ Henüz taş yok – „+ Taş“ ile tek tek gir (numara, karat, renk, berraklık …).
+🥇 Gold / Steine nach Karat ~ 🥇 Gold / stones by carat ~ 🥇 Altın / karata göre taşlar
++ Zugang ~ + Receipt ~ + Giriş
+Lagerkarte ~ Stock card ~ Depo kartı
+✓ Buchen ~ ✓ Post ~ ✓ Kaydet
+Gold (z. B. 14K) oder Steine nach Karat, die mit diesem Paket kamen, als Zugang buchen. ~ Post gold (e.g. 14K) or stones by carat that came with this package as a receipt. ~ Bu paketle gelen altını (örn. 14K) veya karata göre taşları giriş olarak kaydet.
+Paket löschen ~ Delete package ~ Paketi sil
+Bitte Lagerkarte wählen ~ Please choose a stock card ~ Lütfen depo kartı seç
+in Fertigung # ~ in production # ~ üretimde #
+verbaut # ~ set # ~ takılı #
+im Lager ~ in stock ~ depoda
+nicht im Lager ~ not in stock ~ depoda değil
+📥 Ankommenspaket (optional) ~ 📥 Incoming package (optional) ~ 📥 Gelen paket (isteğe bağlı)
+– keins – ~ – none – ~ – yok –
+Speichern & nächster Stein ~ Save & next stone ~ Kaydet & sonraki taş
+📥 Zugang gehört zu Ankommenspaket (optional) ~ 📥 Receipt belongs to incoming package (optional) ~ 📥 Giriş gelen pakete ait (isteğe bağlı)
+Paket gelöscht – Steine bleiben im Lager ~ Package deleted – stones stay in stock ~ Paket silindi – taşlar depoda kalır
+Alle Steine haben schon einen Preis ~ All stones already have a price ~ Tüm taşların zaten fiyatı var
+# Stein ~ # stone ~ # taş
+# Steine ~ # stones ~ # taş
+Lager → Steine: neuer Bereich „💰 Preis“ – Preis je ct (Multiplikator) mit Währung eintragen, bei Einzelsteinen alternativ den Gesamtpreis (wird in Preis je ct umgerechnet); beim Auswählen des Steins in der Fertigung wird der Preis automatisch übernommen (vor der Preistabelle aus den Einstellungen); beim Speichern wird der Preis auch in Waren übernommen, die den Stein schon enthalten und noch keinen eigenen Preis haben; auch bei „💎 Neuer Stein“ und beim Wareneingang (aus dem Einkaufspreis); Lagerliste zeigt den Preis je ct ~ Stock → stones: new section “💰 Price” – enter price per ct (multiplier) with currency, for single stones alternatively the total price (converted to price per ct); when the stone is selected in production the price is taken over automatically (before the price table from the settings); on saving, the price is also applied to items that already contain the stone and have no own price yet; also in “💎 New stone” and goods in (from the purchase price); stock list shows the price per ct ~ Depo → taşlar: yeni „💰 Fiyat“ bölümü – ct başı fiyat (çarpan) ve para birimi gir, tek taşlarda alternatif olarak toplam fiyat (ct başı fiyata çevrilir); üretimde taş seçildiğinde fiyat otomatik alınır (ayarlardaki fiyat tablosundan önce); kaydederken fiyat, taşı zaten içeren ve kendi fiyatı olmayan ürünlere de aktarılır; „💎 Yeni taş“ ve mal girişinde de (alış fiyatından); depo listesi ct başı fiyatı gösterir
+💰 Preis ~ 💰 Price ~ 💰 Fiyat
+Wird in der Fertigung beim Auswählen des Steins automatisch übernommen (Preis je ct × Karat). ~ Taken over automatically in production when the stone is selected (price per ct × carat). ~ Üretimde taş seçildiğinde otomatik alınır (ct başı fiyat × karat).
+Preis je ct (Multiplikator) ~ Price per ct (multiplier) ~ ct başı fiyat (çarpan)
+oder Gesamtpreis des Steins ~ or total price of the stone ~ veya taşın toplam fiyatı
+wird in Preis je ct umgerechnet ~ converted to price per ct ~ ct başı fiyata çevrilir
+Noch kein Preis – dann gilt die Preistabelle aus den Einstellungen (Preis pro ct nach Karat). ~ No price yet – the price table from the settings applies (price per ct by carat). ~ Henüz fiyat yok – ayarlardaki fiyat tablosu geçerli (karata göre ct başı fiyat).
+= # € für diesen Stein (# ct × # €) ~ = # € for this stone (# ct × # €) ~ = bu taş için # € (# ct × # €)
+= # $ für diesen Stein (# ct × # $) ~ = # $ for this stone (# ct × # $) ~ = bu taş için # $ (# ct × # $)
+Preis je ct # € für Steine aus diesem Posten ~ Price per ct # € for stones from this lot ~ Bu partideki taşlar için ct başı fiyat # €
+Preis je ct # $ für Steine aus diesem Posten ~ Price per ct # $ for stones from this lot ~ Bu partideki taşlar için ct başı fiyat # $
+Preis je ct (optional) ~ Price per ct (optional) ~ ct başı fiyat (isteğe bağlı)
+Gespeichert – Preis in # Ware übernommen ~ Saved – price applied to # item ~ Kaydedildi – fiyat # ürüne aktarıldı
+Gespeichert – Preis in # Waren übernommen ~ Saved – price applied to # items ~ Kaydedildi – fiyat # ürüne aktarıldı
+💰 # €/ct ~ 💰 # €/ct ~ 💰 # €/ct
+💰 # $/ct ~ 💰 # $/ct ~ 💰 # $/ct
+Kontobuch: Einträge als „⏳ noch offen“ oder „✓ bezahlt“ markieren – beim Eintragen auswählbar und jederzeit umschaltbar (Knopf ✓ Bezahlt / ⏳ Offen); offene zählen nicht in Einnahmen/Ausgaben/Saldo und nicht in der Kasse; im Gesamtstand „⏳ Noch offen“ mit Summen (zu bekommen / zu zahlen) und Liste aller offenen Einträge über alle Monate; mit Person: Zahlung im Konto wird erst beim Bezahlen gebucht; Excel-Export mit Status ~ Account book: mark entries as “⏳ still open” or “✓ paid” – selectable when entering and switchable at any time (button ✓ Paid / ⏳ Open); open ones do not count in income/expenses/balance or in the cash; in the overall balance “⏳ Still open” with totals (to receive / to pay) and a list of all open entries across all months; with a person: the payment in the account is only posted when paid; Excel export with status ~ Kasa defteri: kayıtları „⏳ hâlâ açık“ veya „✓ ödendi“ olarak işaretle – girerken seçilebilir ve her zaman değiştirilebilir (✓ Ödendi / ⏳ Açık düğmesi); açık olanlar gelir/gider/bakiyede ve kasada sayılmaz; genel durumda toplamlarla (alınacak / ödenecek) „⏳ Hâlâ açık“ ve tüm aylardaki açık kayıtların listesi; kişi ile: hesaptaki ödeme ancak ödenince kaydedilir; Excel dışa aktarımında durum
+✓ Bezahlt ~ ✓ Paid ~ ✓ Ödendi
+⏳ Noch offen (noch nicht bezahlt) ~ ⏳ Still open (not paid yet) ~ ⏳ Hâlâ açık (henüz ödenmedi)
+⏳ noch offen ~ ⏳ still open ~ ⏳ hâlâ açık
+⏳ Offen ~ ⏳ Open ~ ⏳ Açık
+⏳ Noch offen (#) ~ ⏳ Still open (#) ~ ⏳ Hâlâ açık (#)
++# € zu bekommen ~ +# € to receive ~ +# € alınacak
++# $ zu bekommen ~ +# $ to receive ~ +# $ alınacak
+−# € zu zahlen ~ −# € to pay ~ −# € ödenecek
+−# $ zu zahlen ~ −# $ to pay ~ −# $ ödenecek
+Anzeigen ~ Show ~ Göster
+Ausblenden ~ Hide ~ Gizle
+bezahlt am # ~ paid on # ~ # tarihinde ödendi
+⏳ # Eintrag noch offen – zählt erst nach Bezahlung ~ ⏳ # entry still open – counts only after payment ~ ⏳ # kayıt hâlâ açık – ödendikten sonra sayılır
+⏳ # Einträge noch offen – zählen erst nach Bezahlung ~ ⏳ # entries still open – count only after payment ~ ⏳ # kayıt hâlâ açık – ödendikten sonra sayılır
+⏳ # Eintrag noch offen ~ ⏳ # entry still open ~ ⏳ # kayıt hâlâ açık
+⏳ # Einträge noch offen ~ ⏳ # entries still open ~ ⏳ # kayıt hâlâ açık
+zählt erst nach Bezahlung ~ counts only after payment ~ ödendikten sonra sayılır
+zählen erst nach Bezahlung ~ count only after payment ~ ödendikten sonra sayılır
+✓ Als bezahlt markiert ~ ✓ Marked as paid ~ ✓ Ödendi olarak işaretlendi
+⏳ Als noch offen markiert ~ ⏳ Marked as still open ~ ⏳ Hâlâ açık olarak işaretlendi
+Als „noch offen“ eingetragen – zählt erst nach „✓ Bezahlt“ ~ Entered as “still open” – counts only after “✓ Paid” ~ „Hâlâ açık“ olarak girildi – ancak „✓ Ödendi“ sonrası sayılır
+Gesamt umgerechnet in EUR ~ Total converted to EUR ~ EUR'ya çevrilmiş toplam
+Gesamt umgerechnet in USD ~ Total converted to USD ~ USD'ye çevrilmiş toplam
+Saldo ≈ # € ~ Balance ≈ # € ~ Bakiye ≈ # €
+Saldo ≈ # $ ~ Balance ≈ # $ ~ Bakiye ≈ # $
+Kurs am Buchungstag ~ rate on the posting date ~ kayıt günündeki kur
+Kontobuch: oben neu „📊 Gesamtstand“ – Einnahmen, Ausgaben und Saldo über alle Monate (je Währung, mit Anzahl Einträge und seit wann); darunter wie bisher der Monatsstand mit ‹ › zum Blättern; gilt für das Hauptbuch und jedes eigene Kontobuch ~ Account book: new “📊 Overall balance” at the top – income, expenses and balance across all months (per currency, with number of entries and since when); below it the monthly balance as before with ‹ › to browse; works for the main book and every own account book ~ Kasa defteri: üstte yeni „📊 Genel durum“ – tüm aylar boyunca gelir, gider ve bakiye (para birimine göre, kayıt sayısı ve başlangıç tarihi ile); altında eskisi gibi ‹ › ile gezilebilen aylık durum; ana defter ve her özel defter için geçerli
+📊 Gesamtstand ~ 📊 Overall balance ~ 📊 Genel durum
+Gesamtstand ~ Overall balance ~ Genel durum
+Monatsstand ~ Monthly balance ~ Aylık durum
+# Eintrag ~ # entry ~ # kayıt
+# Einträge ~ # entries ~ # kayıt
+seit # ~ since # ~ # tarihinden beri
 Zertifikat-Finder: neben Verkäufen jetzt auch 📦 Werkstattpakete auswählbar – nur Pakete, die noch in der Werkstatt oder abholbereit sind (abgeholte nicht); zeigt die Zertifikate der Waren und Einzelsteine im Paket (LG-Zertifikate und Kartenzertifikate) zum Vorbereiten, mit Kunde, Abhaken, Übergabe speichern und Gegenprüfung ~ Certificate finder: besides sales you can now also select 📦 workshop packages – only packages still in the workshop or ready for pickup (not picked-up ones); shows the certificates of the items and single stones in the package (LG certificates and card certificates) for preparing, with customer, ticking, saving the handover and cross-check ~ Sertifika bulucu: satışların yanında artık 📦 atölye paketleri de seçilebilir – sadece hâlâ atölyede olan veya teslime hazır paketler (teslim alınanlar değil); paketteki ürünlerin ve tek taşların sertifikalarını (LG sertifikaları ve kart sertifikaları) hazırlamak için gösterir, müşteri, işaretleme, teslimi kaydetme ve çapraz kontrol ile
 1. Verkäufe oder Werkstattpakete wählen ~ 1. Select sales or workshop packages ~ 1. Satış veya atölye paketi seç
 Suchen (S2611…, Paket oder Kunde) ~ Search (S2611…, package or customer) ~ Ara (S2611…, paket veya müşteri)
@@ -2425,11 +2527,21 @@ act.rtog=()=>{const e=$("rEd"),r=data.rates;e.classList.toggle("hide");
 $("prev").onclick=()=>{ui.view=new Date(ui.view.getFullYear(),ui.view.getMonth()-1,1);rKasse()};
 $("next").onclick=()=>{ui.view=new Date(ui.view.getFullYear(),ui.view.getMonth()+1,1);rKasse()};
 $("bAdd").onclick=()=>{const a=parse($("amt").value);if(!(a>0)){$("amt").focus();return}
- const kp=Number(($("kpers")||{}).value)||0,pp=data.people.find(x=>x.id===kp);let mref;
- if(pp){const inc=$("type").value==="in",mv={id:uid(),pid:pp.id,type:inc?"NT":"NO",dir:inc?"in":"out",unit:$("ecur").value==="USD"?"USD":"EUR",amount:Math.round(a*100)/100,note:$("note").value.trim()||"Kontobuch",date:$("date").value||today()};data.moves.push(mv);mref=mv.id}
- data.entries.push({id:uid(),type:$("type").value,amount:Math.round(a*100)/100,cat:$("cat").value.trim()||(pp?($("type").value==="in"?"Zahlung von ":"Zahlung an ")+pp.name:"Sonstiges"),...(mref?{mref,kp:1}:{}),note:$("note").value.trim(),date:$("date").value||today(),book:Number($("kbk").value)||0,cur:$("ecur").value==="USD"?"USD":"EUR",rate:($("ecur").value||BC())===BC()?1:R("usd")});
+ const kp=Number(($("kpers")||{}).value)||0,pp=data.people.find(x=>x.id===kp),op=($("estat")||{}).value==="open";let mref;
+ if(pp&&!op){const inc=$("type").value==="in",mv={id:uid(),pid:pp.id,type:inc?"NT":"NO",dir:inc?"in":"out",unit:$("ecur").value==="USD"?"USD":"EUR",amount:Math.round(a*100)/100,note:$("note").value.trim()||"Kontobuch",date:$("date").value||today()};data.moves.push(mv);mref=mv.id}
+ data.entries.push({id:uid(),type:$("type").value,amount:Math.round(a*100)/100,cat:$("cat").value.trim()||(pp?($("type").value==="in"?"Zahlung von ":"Zahlung an ")+pp.name:"Sonstiges"),...(mref?{mref,kp:1}:{}),...(op?{open:true}:{}),...(op&&pp?{ppid:pp.id}:{}),note:$("note").value.trim(),date:$("date").value||today(),book:Number($("kbk").value)||0,cur:$("ecur").value==="USD"?"USD":"EUR",rate:($("ecur").value||BC())===BC()?1:R("usd")});
  if(data.entries[data.entries.length-1].rate===0)toast("Kurs fehlt – Betrag zählt erst mit Kurs in der Summe");
- $("amt").value="";$("note").value="";if($("kpers"))$("kpers").value="0";ui.view=new Date(($("date").value||today())+"T12:00:00");rKasse()};
+ $("amt").value="";$("note").value="";if($("kpers"))$("kpers").value="0";if($("estat"))$("estat").value="paid";if(op)toast("Als „noch offen“ eingetragen – zählt erst nach „✓ Bezahlt“");ui.view=new Date(($("date").value||today())+"T12:00:00");rKasse()};
+function entRow(e){const tog=(!e.mref||e.kp)&&!e.tr;
+ return `<div class="it"${e.open?' style="background:color-mix(in srgb,#f0a020 12%,transparent);border-radius:8px;padding-left:8px;padding-right:6px"':""}><div>${e.mref?"🔗 ":""}${esc(e.cat)}${e.open?' <span class="pill" style="color:#b8730a;border-color:#f0a020;white-space:nowrap;display:inline-block">⏳ noch offen</span>':""}<small>${dt(e.date)}${e.note?" · "+esc(e.note):""}${!ui.kb&&e.book?" · 📒 "+esc(bkName(e.book)):""}${e.ppid&&!e.mref?" · 👤 "+esc(pnm(e.ppid)):""}${e.paidAt&&!e.open&&e.paidAt!==e.date?" · bezahlt am "+dt(e.paidAt):""}</small></div>
+ <div class="r ${e.type==="in"?"in":"out"}">${e.type==="in"?"+":"−"}${f2(e.amount)} ${SYM(e.cur||BC())}${(e.cur||BC())!==BC()?`<small>≈ ${eur(eBase(e))}</small>`:""}<div style="display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px">${tog?(e.open?`<button class="sm" data-a="kpaid" data-id="${e.id}">✓ Bezahlt</button>`:`<button class="sec sm" data-a="kunpaid" data-id="${e.id}">⏳ Offen</button>`):""}<button class="sec sm" onclick="del(${e.id})">Löschen</button></div></div></div>`}
+act.kpaid=d=>{const e=data.entries.find(x=>x.id===Number(d.id));if(!e)return;delete e.open;e.paidAt=today();
+ if(e.ppid&&!e.mref){const pp=data.people.find(x=>x.id===e.ppid);if(pp){const inc=e.type==="in",mv={id:uid(),pid:pp.id,type:inc?"NT":"NO",dir:inc?"in":"out",unit:e.cur==="USD"?"USD":"EUR",amount:e.amount,note:e.note||"Kontobuch",date:today()};data.moves.push(mv);e.mref=mv.id;e.kp=1}}
+ render();toast("✓ Als bezahlt markiert")};
+act.kunpaid=d=>{const e=data.entries.find(x=>x.id===Number(d.id));if(!e||e.tr||(e.mref&&!e.kp))return;
+ if(e.mref&&e.kp){const m=data.moves.find(x=>x.id===e.mref);if(m)e.ppid=m.pid;data.moves=data.moves.filter(x=>x.id!==e.mref);delete e.mref;delete e.kp}
+ e.open=true;delete e.paidAt;render();toast("⏳ Als noch offen markiert")};
+act.kopen=()=>{ui.kOpen=!ui.kOpen;rKasse()};
 function del(id){const e=data.entries.find(x=>x.id===id);data.entries=data.entries.filter(x=>x.id!==id&&!(e&&e.tr&&x.tr===e.tr));if(e&&e.kp&&e.mref)data.moves=data.moves.filter(m=>m.id!==e.mref);rKasse()}
 function kpOpts(){const e=$("kpers");if(!e)return;const v=e.value,io=$("type").value==="in";
  const ob=data.people.map(p=>({p,b:balOf(p.id)})),open=ob.filter(x=>Object.keys(x.b).some(u=>Math.abs(x.b[u])>1e-9)).sort((a,b)=>a.p.name.localeCompare(b.p.name)),rest=ob.filter(x=>!open.includes(x)).sort((a,b)=>a.p.name.localeCompare(b.p.name));
@@ -2468,19 +2580,27 @@ function rKasse(){
  {const s=$("ecur");if(s&&!s.dataset.init){s.value=BC();s.dataset.init="1"}}
  $("mon").textContent=ui.view.toLocaleDateString(LOC[lang]||"de-DE",{month:"long",year:"numeric"});
  kbRender();kpOpts();
+ {const all=data.entries.filter(e=>(!ui.kb||(e.book||0)===ui.kb)&&!(e.tr&&!ui.kb)),t={EUR:{i:0,o:0},USD:{i:0,o:0}};let ti=0,to=0,first="";
+  const op={EUR:{i:0,o:0},USD:{i:0,o:0}},allO=all.filter(e=>e.open);
+  all.forEach(e=>{const cu=(e.cur||BC())==="USD"?"USD":"EUR",a=eBase(e);if(e.date&&(!first||e.date<first))first=e.date;if(e.open){if(e.type==="in")op[cu].i+=e.amount;else op[cu].o+=e.amount;return}if(e.type==="in"){t[cu].i+=e.amount;ti+=a}else{t[cu].o+=e.amount;to+=a}});
+  const cs=[BC(),FC()],L=(v,cu,cl)=>`<span style="display:block"${cl?` class="${cl}"`:""}>${f2(v)} ${SYM(cu)}</span>`,fxa=all.some(e=>(e.cur||BC())!==BC()),kt=$("kTot");
+  if(kt)kt.innerHTML=`<div class="nav" style="margin:0 0 8px"><b>📊 Gesamtstand${ui.kb&&bkName(ui.kb)?" – "+esc(bkName(ui.kb)):""}</b><span class="mu" style="font-size:13px">${all.length?all.length+(all.length===1?" Eintrag":" Einträge")+(first?" · seit "+dt(first):""):""}</span></div>
+  <div class="sum"><div><span class="mu">Einnahmen</span><b class="in">${cs.map(cu=>L(t[cu].i,cu)).join("")}</b></div><div><span class="mu">Ausgaben</span><b class="out">${cs.map(cu=>L(t[cu].o,cu)).join("")}</b></div><div><span class="mu">Saldo</span><b style="font-size:20px">${cs.map(cu=>{const b=t[cu].i-t[cu].o;return L(b,cu,b<0?"out":"in")}).join("")}</b></div></div>
+  ${fxa?`<p class="mu" style="margin:6px 0 0;text-align:center;font-size:12px">Gesamt umgerechnet in ${BC()}: Saldo ≈ ${eur(ti-to)} (Kurs am Buchungstag)</p>`:""}
+  ${allO.length?`<div class="it" style="margin-top:8px;border-top:1px solid var(--bd);padding-top:8px"><div><b>⏳ Noch offen (${allO.length})</b><small>${[...cs.filter(cu=>op[cu].i>0).map(cu=>"+"+f2(op[cu].i)+" "+SYM(cu)+" zu bekommen"),...cs.filter(cu=>op[cu].o>0).map(cu=>"−"+f2(op[cu].o)+" "+SYM(cu)+" zu zahlen")].join(" · ")}</small></div><div class="r"><button class="sec sm" data-a="kopen">${ui.kOpen?"Ausblenden":"Anzeigen"}</button></div></div>${ui.kOpen?allO.slice().sort((a,b)=>String(a.date).localeCompare(b.date)).map(entRow).join(""):""}`:""}`}
  const m=ym(ui.view),es=data.entries.filter(e=>(!ui.kb||(e.book||0)===ui.kb)&&e.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
  let i=0,o=0;const c={};
  const pc={EUR:{i:0,o:0},USD:{i:0,o:0}};
- es.forEach(e=>{if(e.tr&&!ui.kb)return;const a=eBase(e),cu=(e.cur||BC())==="USD"?"USD":"EUR";e.type==="in"?(i+=a,pc[cu].i+=e.amount):(o+=a,pc[cu].o+=e.amount);const k=e.type+"|"+e.cat;c[k]=(c[k]||0)+a});
+let mo=0;
+ es.forEach(e=>{if(e.tr&&!ui.kb)return;if(e.open){mo++;return}const a=eBase(e),cu=(e.cur||BC())==="USD"?"USD":"EUR";e.type==="in"?(i+=a,pc[cu].i+=e.amount):(o+=a,pc[cu].o+=e.amount);const k=e.type+"|"+e.cat;c[k]=(c[k]||0)+a});
  const fx=es.some(e=>(e.cur||BC())!==BC());
  {const cs=[BC(),FC()],L=(v,cu,cl)=>`<span style="display:block"${cl?` class="${cl}"`:""}>${f2(v)} ${SYM(cu)}</span>`;
   $("sIn").innerHTML=cs.map(cu=>L(pc[cu].i,cu)).join("");$("sOut").innerHTML=cs.map(cu=>L(pc[cu].o,cu)).join("");
   $("sBal").innerHTML=cs.map(cu=>{const b=pc[cu].i-pc[cu].o;return L(b,cu,b<0?"out":"in")}).join("");$("sBal").className="";
-  const n=$("sNote");if(n)n.textContent=fx?"Gesamt umgerechnet in "+BC()+": Saldo ≈ "+eur(i-o)+" (Kurs am Buchungstag)":""}
+  const n=$("sNote");if(n)n.textContent=[fx?"Gesamt umgerechnet in "+BC()+": Saldo ≈ "+eur(i-o)+" (Kurs am Buchungstag)":"",mo?"⏳ "+mo+(mo===1?" Eintrag noch offen – zählt erst nach Bezahlung":" Einträge noch offen – zählen erst nach Bezahlung"):""].filter(Boolean).join(" · ")}
  $("bycat").innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const t=k.split("|")[0],n=k.slice(t.length+1);
   return `<div class="it"><span>${esc(n)}</span><span class="${t==="in"?"in":"out"}">${eur(v)}</span></div>`}).join("")||'<p class="mu">Noch nichts in diesem Monat.</p>';
- $("list").innerHTML=es.map(e=>`<div class="it"><div>${e.mref?"🔗 ":""}${esc(e.cat)}<small>${dt(e.date)}${e.note?" · "+esc(e.note):""}${!ui.kb&&e.book?" · 📒 "+esc(bkName(e.book)):""}</small></div>
-  <div class="r ${e.type==="in"?"in":"out"}">${e.type==="in"?"+":"−"}${f2(e.amount)} ${SYM(e.cur||BC())}${(e.cur||BC())!==BC()?`<small>≈ ${eur(eBase(e))}</small>`:""}<br><button class="sec sm" onclick="del(${e.id})">Löschen</button></div></div>`).join("")||'<p class="mu">Keine Einträge.</p>';
+ $("list").innerHTML=es.map(entRow).join("")||'<p class="mu">Keine Einträge.</p>';
  $("cats").innerHTML=[...new Set([...KCAT,...data.entries.map(e=>e.cat)])].map(x=>`<option value="${esc(x)}">`).join("")}
 
 /* ---------- Vorgänge (gemeinsam für Konten und Verkauf) ---------- */
@@ -3518,7 +3638,7 @@ act.wiok=()=>{const f=ui.kf,w=f&&f.wf;if(!w)return;const others=(f.wi||[]).filte
 function wiBook(f,mv){const sup=pnm(mv.pid),cur=["EUR","USD"].includes(f.unit)?f.unit:BC(),out={st:[],pr:[]},nt="Wareneingang von "+sup,cm=v=>String(v||"").replace(".",",");
  (f.wi||[]).forEach(x=>{
   if(x.t==="st"){const st={id:uid(),name:x.nm,code:x.single?x.nm:"",group:"Stein",unit:"CT",single:!!x.single,active:true,fine:0,ct:x.single?cm(x.ct):"",nat:x.nat||"",type:x.type||"",color:x.color||"",clar:x.clar||"",cut:x.cut||"",
-    note:[nt,parse(x.ek)>0?"EK "+x.ek+" "+(UN[f.unit]||f.unit):"",!x.single&&x.pcs?x.pcs+" Stk":""].filter(Boolean).join(" · "),sup:mv.pid,mref:mv.id,ek:x.ek||"",ekc:f.unit};
+    note:[nt,parse(x.ek)>0?"EK "+x.ek+" "+(UN[f.unit]||f.unit):"",!x.single&&x.pcs?x.pcs+" Stk":""].filter(Boolean).join(" · "),sup:mv.pid,mref:mv.id,ek:x.ek||"",ekc:f.unit,...(parse(x.ek)>0&&parse(x.ct)>0&&["EUR","USD"].includes(f.unit)?{ppc:String(Math.round(parse(x.ek)/parse(x.ct)*100)/100).replace(".",","),pcur:f.unit}:{})};
    data.stock.push(st);if(st.single)syncInit(st);else data.smoves.push({id:uid(),sid:st.id,qty:parse(x.ct),date:mv.date,note:nt+(x.pcs?" · "+x.pcs+" Stk":""),ref:"w"+mv.id});out.st.push(st.id);return}
   let sid=0,st0=null;if(x.certN){st0=data.stock.find(s=>s.group==="Stein"&&(wiNum(s.name)===x.certN||wiNum(s.code)===x.certN));
    if(!st0){st0={id:uid(),name:x.certN,code:x.certN,group:"Stein",unit:"CT",single:true,active:true,fine:0,ct:cm(x.ct),nat:x.nat||"",type:x.type||"",color:x.color||"",clar:x.clar||"",cut:"",note:nt,sup:mv.pid,mref:mv.id};data.stock.push(st0);syncInit(st0);out.st.push(st0.id)}sid=st0.id}
@@ -3547,18 +3667,20 @@ const qtyOf=sid=>data.smoves.filter(m=>m.sid===sid).reduce((a,m)=>a+m.qty,0);
 function rL(){
  const el=$("s-lager");
  if(ui.se){el.innerHTML=rLE();return}
+ if(ui.ap&&apkOf(ui.ap)){el.innerHTML=rAP();return}
  let fine=0;data.stock.forEach(s=>{if(s.group==="Gold"||s.group==="Altgold")fine+=qtyOf(s.id)*s.fine/1000});
  const fw=data.prods.filter(p=>p.status==="done");
  el.innerHTML=`<div class="card"><div class="sum"><div><span class="mu">Feingold gesamt</span><b>${f3(fine)} g</b></div><div><span class="mu">Fertige Ware</span><b>${fw.length} Stk · ${f3(fw.reduce((a,p)=>a+pTW(p),0))} g</b></div></div></div>
+ ${apBox()}
  <div class="row"><button data-a="snew">+ Neue Lagerkarte</button>${data.stock.length?"":'<button class="sec" data-a="sstd">Standard-Karten anlegen</button>'}</div>
  <div class="chips">${[["","Alle"],...SG.map(g=>[g,g])].map(([v,l])=>`<button class="${ui.lg===v?"":"sec"}" data-a="lg" data-v="${v}">${l}</button>`).join("")}</div>
  <div style="margin-bottom:10px"><input data-f="ui.lq" data-u="uL" value="${esc(ui.lq)}" placeholder="Suchen (Name oder Nummer)"></div>
  <div class="card" id="lrows"></div>`;uL()}
 function uL(){const q=ui.lq.toLowerCase();
- const rows=data.stock.filter(s=>(!ui.lg||s.group===ui.lg)&&(!q||(s.name+" "+(s.code||"")).toLowerCase().includes(q)))
+ const rows=data.stock.filter(s=>(!ui.lg||s.group===ui.lg)&&(!q||(s.name+" "+(s.code||"")+" "+((apkOf(s.apk)||{}).no||"")).toLowerCase().includes(q)))
   .sort((a,b)=>SG.indexOf(a.group)-SG.indexOf(b.group)||(a.fine-b.fine)||a.name.localeCompare(b.name));
  $("lrows").innerHTML=rows.map(s=>{const q=qtyOf(s.id);
-  return `<div class="it click" data-a="sedit" data-id="${s.id}"><div><b>${esc(s.name)}</b>${s.active===false?' <span class="pill">passiv</span>':""}<small>${s.group}${s.fine?" · "+s.fine+" ‰":""}${s.code?" · Nr. "+esc(s.code):""}${s.sup?" · 📦 "+esc(pnm(s.sup)):""}${s.group==="Stein"?[s.nat,s.type,s.color,s.clar,s.cut,s.ct?s.ct+" ct":""].filter(Boolean).map(x=>" · "+esc(x)).join(""):""}</small>${(g=>g?`<small style="color:${g.status==="ready"?"var(--in)":"#f0a020"}">${g.status==="ready"?"📦":"🔧"} ${esc(g.no)} · ${esc(pnm(g.pid))}${g.status==="ready"?" · abholbereit":g.sub?" · "+esc(g.sub):g.step?" · "+esc(g.step):""}</small>`:"")(pkgOf("stone",s.id)||pkgOf("mat",s.id))}</div><div class="r ${q<0?"out":""}">${isSingle(s)&&(u=>u&&u.status==="prod")(stoneIn(s.id))?(u=>'<span class="pill" style="color:#f0a020;border-color:#f0a020">'+esc(tx("in Fertigung"))+'</span><small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>')(stoneIn(s.id)):isSingle(s)&&q<=1e-9?(u=>'<span class="pill">'+esc(u?"verbaut":"nicht im Lager")+'</span>'+(u?'<small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>':""))(singleUse(s)):`<b>${f3(q)} ${UL[s.unit]}</b>`}</div></div>`}).join("")||'<p class="mu">Keine Lagerkarten.</p>'}
+  return `<div class="it click" data-a="sedit" data-id="${s.id}"><div><b>${esc(s.name)}</b>${s.active===false?' <span class="pill">passiv</span>':""}<small>${s.group}${s.fine?" · "+s.fine+" ‰":""}${s.code?" · Nr. "+esc(s.code):""}${parse(s.ppc)>0?" · 💰 "+f2(parse(s.ppc))+" "+SYM(s.pcur||BC())+"/ct":""}${s.sup?" · 📦 "+esc(pnm(s.sup)):""}${apkOf(s.apk)?" · 📥 "+esc(apkOf(s.apk).no):""}${s.group==="Stein"?[s.nat,s.type,s.color,s.clar,s.cut,s.ct?s.ct+" ct":""].filter(Boolean).map(x=>" · "+esc(x)).join(""):""}</small>${(g=>g?`<small style="color:${g.status==="ready"?"var(--in)":"#f0a020"}">${g.status==="ready"?"📦":"🔧"} ${esc(g.no)} · ${esc(pnm(g.pid))}${g.status==="ready"?" · abholbereit":g.sub?" · "+esc(g.sub):g.step?" · "+esc(g.step):""}</small>`:"")(pkgOf("stone",s.id)||pkgOf("mat",s.id))}</div><div class="r ${q<0?"out":""}">${isSingle(s)&&(u=>u&&u.status==="prod")(stoneIn(s.id))?(u=>'<span class="pill" style="color:#f0a020;border-color:#f0a020">'+esc(tx("in Fertigung"))+'</span><small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>')(stoneIn(s.id)):isSingle(s)&&q<=1e-9?(u=>'<span class="pill">'+esc(u?"verbaut":"nicht im Lager")+'</span>'+(u?'<small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>':""))(singleUse(s)):`<b>${f3(q)} ${UL[s.unit]}</b>`}</div></div>`}).join("")||'<p class="mu">Keine Lagerkarten.</p>'}
 /* 4C: Standard-Karat mit ungefährem Durchmesser (Rund, Brillantschliff) */
 const CTD=[[0.05,2.5],[0.10,3.0],[0.20,3.8],[0.25,4.1],[0.30,4.5],[0.40,4.8],[0.50,5.2],[0.70,5.8],[0.90,6.3],[1.00,6.5],[1.25,6.9],[1.50,7.4],[1.75,7.8],[2.00,8.2],[2.50,8.8],[3.00,9.4]];
 function ctDiam(ct){if(!(ct>0))return 0;const t=CTD;
@@ -3573,7 +3695,13 @@ function DLSf(){const o=(v,l)=>`<option value="${v}"${l?` label="${esc(tx(l))}"`
  const cu=[["Ideal","Hearts & Arrows"],["Excellent",""],["Very Good",""],["Good",""],["Fair",""],["Poor",""]];
  const fo=["Rund (Brillant)","Radiant","Prinzess","Oval","Marquise","Birne","Herz","Smaragd","Kissen (Cushion)","Baguette","Ascher"];
  return `<datalist id="dlForm">${fo.map(x=>o(x)).join("")}</datalist><datalist id="dlCol">${col.map(([v,l])=>o(v,l)).join("")}</datalist><datalist id="dlClar">${cl.map(([v,l])=>o(v,l)).join("")}</datalist><datalist id="dlCut">${cu.map(([v,l])=>o(v,l)).join("")}</datalist><datalist id="dlCt">${CTD.map(([c,d])=>o(f2(c),"≈ Ø "+String(d).replace(".",",")+" mm")).join("")}</datalist>`}
-function uCt(){const e=$("ctd");if(e&&ui.se)e.textContent=diaTxt(parse(ui.se.ct))}
+function uCt(){const e=$("ctd");if(e&&ui.se)e.textContent=diaTxt(parse(ui.se.ct));uPpc()}
+const ppTot=s=>{const c=parse(s.ct),p=parse(s.ppc);return c>0&&p>0?String(Math.round(c*p*100)/100).replace(".",","):""};
+const ppTxt=s=>{const c=parse(s.ct),p=parse(s.ppc),cu=SYM(s.pcur||BC());if(!(p>0))return"Noch kein Preis – dann gilt die Preistabelle aus den Einstellungen (Preis pro ct nach Karat).";return s.single!==false&&c>0?"= "+f2(c*p)+" "+cu+" für diesen Stein ("+String(c).replace(".",",")+" ct × "+f2(p)+" "+cu+")":"Preis je ct "+f2(p)+" "+cu+" für Steine aus diesem Posten"};
+function uPpc(){const s=ui.se;if(!s)return;const e=$("ppd");if(e)e.textContent=ppTxt(s);const t=document.querySelector('[data-f="ui.se.ptot"]');if(t&&document.activeElement!==t)t.value=ppTot(s)}
+function uPtot(){const s=ui.se;if(!s)return;const c=parse(s.ct),t=parse(s.ptot);if(c>0&&t>0){s.ppc=String(Math.round(t/c*100)/100).replace(".",",");setV("ui.se.ppc",s.ppc)}const e=$("ppd");if(e)e.textContent=ppTxt(s)}
+const stPP=t=>{const s=t&&t.sid&&data.stock.find(x=>x.id===t.sid);return s&&parse(s.ppc)>0?{price:String(s.ppc),cur:s.pcur||BC()}:null};
+function pRecalc(p){const keep=ui.pd;ui.pd=p;try{calcP()}catch(_){}finally{ui.pd=keep}}
 const DX='autocorrect="off" autocomplete="off" spellcheck="false"';
 const OTH="✎";
 const L_FORM=["Rund (Brillant)","Radiant","Prinzess","Oval","Marquise","Birne","Herz","Smaragd","Kissen (Cushion)","Baguette","Ascher"];
@@ -3695,16 +3823,21 @@ function rLE(){const s=ui.se,isNew=!data.stock.some(x=>x.id===s.id);
  <div class="g2">${F("IGI-Nummer",I("ui.se.igi",s.igi||String(s.name||"").replace(/^LG/i,""),"z. B. 811606660",'inputmode="numeric" autocomplete="off"'))}<button class="sec" data-a="igiopen" style="align-self:end;margin-bottom:10px">🌐 Bei IGI öffnen</button></div>
  <textarea id="igip" rows="3" placeholder="Text der IGI-Seite hier einfügen" style="width:100%;box-sizing:border-box"></textarea>
  <div class="row" style="margin-top:6px"><button class="sec" data-a="igipaste">✅ Übernehmen</button><label class="btn sec" style="text-align:center;cursor:pointer">📄 IGI-PDF wählen<input type="file" id="igif" accept=".pdf" style="display:none"></label></div></div>
+ ${s.single!==false?F("📥 Ankommenspaket (optional)",S("ui.se.apk",s.apk||0,[[0,"– keins –"],...APK().map(g=>[g.id,g.no+(g.pid?" · "+pnm(g.pid):"")+" · "+dt(g.date)])],'data-n="1"')):""}
  ${F("Steinart / Herkunft",S("ui.se.nat",s.nat||"",SNAT))}
  <div class="g2">${F("Art / Form",SX("ui.se.type",s.type,L_FORM))}${F("Karat je Stein (ct)",I("ui.se.ct",s.ct||"","z. B. 1,07",'inputmode="decimal" data-u="uCt" autocomplete="off"'))}</div>
  <p class="mu" id="ctd" style="margin:-4px 0 8px">${diaTxt(parse(s.ct))}</p>
  <div class="g2">${F("Farbe",SX("ui.se.color",s.color,L_COL))}${F("Reinheit",SX("ui.se.clar",s.clar,L_CLAR))}</div>
- ${F("Schliff",SX("ui.se.cut",s.cut,L_CUT))}`:""}
+ ${F("Schliff",SX("ui.se.cut",s.cut,L_CUT))}
+ <div class="rowc" style="margin:4px 0 10px"><b>💰 Preis</b><p class="mu" style="margin:2px 0 8px">Wird in der Fertigung beim Auswählen des Steins automatisch übernommen (Preis je ct × Karat).</p>
+ <div class="g2">${F("Preis je ct (Multiplikator)",I("ui.se.ppc",s.ppc||"","z. B. 107",'inputmode="decimal" autocomplete="off" data-u="uPpc"'))}${F("Währung",S("ui.se.pcur",s.pcur||BC(),[["EUR","EUR €"],["USD","USD $"]],'data-r="1"'))}</div>
+ ${s.single!==false?F("oder Gesamtpreis des Steins",I("ui.se.ptot",ppTot(s),"wird in Preis je ct umgerechnet",'inputmode="decimal" autocomplete="off" data-u="uPtot"')):""}
+ <p class="mu" id="ppd" style="margin:-2px 0 0">${esc(ppTxt(s))}</p></div>`:""}
  ${F("Notiz",I("ui.se.note",s.note))}
- <div class="row"><button data-a="ssave">Speichern</button>${isNew?"":`<button class="sec" data-a="sdel">${dl("sdel","Löschen")}</button>`}</div></div>`;
+ <div class="row"><button data-a="ssave">Speichern</button>${isNew&&s.apk&&s.group==="Stein"?`<button class="sec" data-a="ssnext">Speichern &amp; nächster Stein</button>`:""}${isNew?"":`<button class="sec" data-a="sdel">${dl("sdel","Löschen")}</button>`}</div></div>`;
  if(!isNew){
   h+=isSingle(s)?`<div class="card"><div class="lbl">Einzelstein: <b>${esc(singleTxt(s))}</b></div><p class="mu" style="margin:6px 0 0">Der Bestand ergibt sich aus „Karat je Stein“. Wird der Stein in einer Ware verbaut, ist er nicht mehr im Lager.</p></div>`:`<div class="card"><div class="lbl">Bestand: <b>${f3(qtyOf(s.id))} ${UL[s.unit]}</b></div>
-  <div class="g2">${F("Menge",N("ui.sb.qty",ui.sb.qty))}${F("Notiz",I("ui.sb.note",ui.sb.note))}</div>
+  <div class="g2">${F("Menge",N("ui.sb.qty",ui.sb.qty))}${F("Notiz",I("ui.sb.note",ui.sb.note))}</div>${APK().length?F("📥 Zugang gehört zu Ankommenspaket (optional)",S("ui.sb.apk",ui.sb.apk||0,[[0,"– keins –"],...APK().map(g=>[g.id,g.no+(g.pid?" · "+pnm(g.pid):"")])],'data-n="1"')):""}
   <div class="row" style="margin:0"><button data-a="sin">+ Zugang</button><button class="sec" data-a="sout">− Abgang</button></div></div>`;
   h+=`
   <div class="card"><b>Bestandsverlauf</b>${data.smoves.filter(m=>m.sid===s.id).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(m=>
@@ -3716,12 +3849,63 @@ act.sedit=d=>{const s=data.stock.find(x=>x.id===Number(d.id));ui.se={...s,fine:s
 act.sback=()=>{ui.se=null;render()};
 act.sact=d=>{ui.se.active=d.v==="a";render()};
 act.ssave=()=>{const s=ui.se;if(!s.name.trim()){toast("Name fehlt");return}
- const o={...s,name:s.name.trim(),fine:parse(s.fine),code:s.code.trim()},i=data.stock.findIndex(x=>x.id===s.id);
- if(i<0)data.stock.push(o);else data.stock[i]=o;syncInit(o);ui.se=null;render();toast("Gespeichert")};
+ const o={...s,name:s.name.trim(),fine:parse(s.fine),code:s.code.trim()},i=data.stock.findIndex(x=>x.id===s.id);delete o.ptot;
+ if(i<0)data.stock.push(o);else data.stock[i]=o;syncInit(o);
+ const nP=ppPush(o);if(!o.apk)delete o.apk;
+ ui.se=null;render();toast(nP?"Gespeichert – Preis in "+nP+(nP===1?" Ware":" Waren")+" übernommen":"Gespeichert")};
 act.sdel=()=>{if(!confirmTap("sdel"))return;const id=ui.se.id;data.stock=data.stock.filter(x=>x.id!==id);data.smoves=data.smoves.filter(m=>m.sid!==id);ui.se=null;render()};
 function sBook(sign){const q=parse(ui.sb.qty);if(!(q>0)){toast("Menge eingeben");return}
- data.smoves.push({id:uid(),sid:ui.se.id,qty:sign*q,date:today(),note:ui.sb.note.trim()});ui.sb={qty:"",note:""};render();toast("Gebucht")}
+ data.smoves.push({id:uid(),sid:ui.se.id,qty:sign*q,date:today(),note:ui.sb.note.trim(),...(sign>0&&Number(ui.sb.apk)?{apk:Number(ui.sb.apk)}:{})});ui.sb={qty:"",note:""};render();toast("Gebucht")}
 act.sin=()=>sBook(1);act.sout=()=>sBook(-1);
+/* ---------- Ankommenspakete (gekaufte Steine / Gold als Paket) ---------- */
+const APK=()=>data.apk||(data.apk=[]);
+const apkOf=id=>id?APK().find(g=>g.id===Number(id)):null;
+function apNo(){let mx=0;APK().forEach(g=>{const m=String(g.no||"").match(/(\d+)$/);if(m)mx=Math.max(mx,parseInt(m[1],10))});return"AP"+String(mx+1).padStart(4,"0")}
+function apSum(g){const st=data.stock.filter(s=>s.apk===g.id&&s.group==="Stein"&&isSingle(s)),mv=data.smoves.filter(m=>m.apk===g.id&&m.qty>0);
+ let ct=0,pct=0,gold=0,fine=0,inL=0,inF=0,used=0;const kinds={},other={};
+ st.forEach(s=>{const c=parse(s.ct);ct+=c;const k=s.nat||"ohne Angabe";(kinds[k]=kinds[k]||{n:0,ct:0}).n++;kinds[k].ct+=c;const u=stoneIn(s.id);if(u&&u.status==="prod")inF++;else if(qtyOf(s.id)<=1e-9)used++;else inL++});
+ mv.forEach(m=>{const s=data.stock.find(x=>x.id===m.sid);if(!s)return;if(s.unit==="CT")pct+=m.qty;else if(s.unit==="GR"){gold+=m.qty;fine+=m.qty*(parse(s.fine)||0)/1000}else other[s.name]=(other[s.name]||0)+m.qty});
+ return{st,mv,n:st.length,ct,pct,tct:ct+pct,gold,fine,kinds,other,inL,inF,used}}
+function apBox(){const L=APK().slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||b.id-a.id),N=ui.apAll?L.length:4;
+ return `<div class="card"><div class="nav" style="margin:0 0 6px"><b>📥 Ankommenspakete</b><button class="sec sm" data-a="apnew">+ Neues Paket</button></div>
+ ${L.slice(0,N).map(g=>{const t=apSum(g);return `<div class="it click" data-a="apopen" data-id="${g.id}"><div><b>📥 ${esc(g.no)}</b>${g.pid?" · "+esc(pnm(g.pid)):""}<small>${dt(g.date)}${g.note?" · "+esc(g.note):""}</small></div><div class="r"><b>${t.n+(t.n===1?" Stein":" Steine")} · ${f2(t.tct)} ct</b>${t.gold>0?`<small>🥇 ${f3(t.gold)} g</small>`:""}</div></div>`}).join("")||'<p class="mu" style="margin:4px 0">Noch keine. Mit „+ Neues Paket“ eine Lieferung gekaufter Steine oder Gold anlegen – die Steine werden darin einzeln eingetragen, das Paket zeigt die Summen.</p>'}
+ ${L.length>4?`<button class="sec sm" data-a="apall" style="margin-top:6px">${ui.apAll?"Weniger anzeigen":"Alle "+L.length+" anzeigen"}</button>`:""}</div>`}
+function rAP(){const g=apkOf(ui.ap);if(!g){ui.ap=0;return""}const i=APK().indexOf(g),t=apSum(g),cur=g.cur||BC(),pr=parse(g.price),avg=pr>0&&t.tct>0?pr/t.tct:0,P="data.apk."+i+".";
+ const ppl=[[0,"– kein Lieferant –"],...data.people.filter(p=>!p.walk).map(p=>[p.id,plabel(p)])],np=data.stock.filter(s=>s.active!==false&&!isSingle(s));
+ const rows=t.st.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"de",{numeric:true})).map(s=>{const u=stoneIn(s.id),q=qtyOf(s.id);
+  return `<div class="it click" data-a="sedit" data-id="${s.id}"><div><b>${esc(s.name)}</b><small>${[s.nat,s.type,s.color,s.clar,s.cut].filter(Boolean).map(esc).join(" · ")}${parse(s.ppc)>0?" · 💰 "+f2(parse(s.ppc))+" "+SYM(s.pcur||BC())+"/ct":""}</small></div><div class="r"><b>${esc(String(s.ct||"–"))} ct</b><small>${u&&u.status==="prod"?"in Fertigung "+esc(shortCode(u.code)):q<=1e-9?(u?"verbaut "+esc(shortCode(u.code)):"nicht im Lager"):"im Lager"}</small></div></div>`}).join("");
+ const zrows=t.mv.map(m=>{const s=data.stock.find(x=>x.id===m.sid)||{};return `<div class="it"><div>${s.unit==="GR"?"🥇":"💎"} ${esc(s.name||"?")}<small>${dt(m.date)}${s.fine?" · "+s.fine+" ‰":""}</small></div><div class="r"><b class="in">+${f3(m.qty)} ${UL[s.unit]||""}</b><br><button class="sec sm" data-a="smdel" data-id="${m.id}">Löschen</button></div></div>`}).join("");
+ const z=ui.apz;
+ return `<div class="nav"><b>📥 Ankommenspaket ${esc(g.no)}</b><button class="sec sm" data-a="apback">Zurück</button></div>
+ <div class="card"><div class="g2">${F("Paketnummer",I(P+"no",g.no))}${F("Datum",`<input type="date" data-f="${P}date" value="${esc(g.date||"")}">`)}</div>
+ ${F("Lieferant (optional)",S(P+"pid",g.pid||0,ppl,'data-n="1" data-r="1"'))}
+ <div class="g2">${F("Gesamtpreis (optional)",I(P+"price",g.price||"","z. B. 5000",'inputmode="decimal" autocomplete="off" data-r="1"'))}${F("Währung",S(P+"cur",cur,[["EUR","EUR €"],["USD","USD $"]],'data-r="1"'))}</div>
+ ${F("Notiz",I(P+"note",g.note||"","z. B. Lieferung Antwerpen"))}</div>
+ <div class="card"><b>Σ Summe des Pakets</b>
+ <div class="sum" style="margin:8px 0"><div><span class="mu">Steine</span><b>${t.n}</b></div><div><span class="mu">Karat gesamt</span><b>${f2(t.tct)} ct</b></div><div><span class="mu">Gold</span><b>${f3(t.gold)} g</b></div></div>
+ <p class="mu" style="margin:0">${[t.n?"Einzelsteine "+t.n+" · "+f2(t.ct)+" ct · Ø "+f2(t.ct/t.n)+" ct":"",t.pct>0?"Steine nach Karat "+f2(t.pct)+" ct":"",...Object.entries(t.kinds).map(([k,v])=>k+" "+v.n+" · "+f2(v.ct)+" ct"),t.gold>0?"Feingold "+f3(t.fine)+" g":"",...Object.entries(t.other).map(([k,v])=>k+" "+f3(v))].filter(Boolean).join(" · ")}</p>
+ ${t.n?`<p class="mu" style="margin:4px 0 0">Im Lager ${t.inL} · in Fertigung ${t.inF} · verbaut/weg ${t.used}</p>`:""}
+ ${avg>0?`<p style="margin:8px 0 0">💰 Ø Preis je ct: <b>${f2(avg)} ${SYM(cur)}</b> <span class="mu">(${f2(pr)} ${SYM(cur)} ÷ ${f2(t.tct)} ct)</span></p><button class="sec sm" data-a="apppc" style="margin-top:6px">💰 Ø-Preis bei Steinen ohne Preis eintragen</button>`:""}</div>
+ <div class="card"><div class="nav" style="margin:0 0 6px"><b>💎 Steine im Paket (${t.n})</b><button class="sm" data-a="apst">+ Stein</button></div>${rows||'<p class="mu" style="margin:4px 0">Noch keine Steine – mit „+ Stein“ einzeln eintragen (Nummer, Karat, Farbe, Reinheit …).</p>'}</div>
+ <div class="card"><div class="nav" style="margin:0 0 6px"><b>🥇 Gold / Steine nach Karat</b>${z?"":`<button class="sec sm" data-a="apz">+ Zugang</button>`}</div>
+ ${z?`<div class="rowc" style="border-color:var(--ac)">${F("Lagerkarte",S("ui.apz.sid",z.sid||0,[[0,"– wählen –"],...np.map(s=>[s.id,s.name+" ("+s.group+(s.fine?" · "+s.fine+" ‰":"")+")"])],'data-n="1"'))}${F("Menge",I("ui.apz.qty",z.qty||"","z. B. 50",'inputmode="decimal" autocomplete="off"'))}<div class="row" style="margin:0"><button data-a="apzok">✓ Buchen</button><button class="sec" data-a="apzx">Abbrechen</button></div></div>`:""}
+ ${zrows||(z?"":'<p class="mu" style="margin:4px 0">Gold (z. B. 14K) oder Steine nach Karat, die mit diesem Paket kamen, als Zugang buchen.</p>')}</div>
+ <button class="sec" data-a="apdel">${dl("apdel","Paket löschen")}</button>`}
+act.apnew=()=>{const g={id:uid(),no:apNo(),date:today(),pid:0,price:"",cur:BC(),note:""};APK().push(g);ui.ap=g.id;ui.se=null;render()};
+act.apopen=d=>{ui.ap=Number(d.id);ui.se=null;ui.apz=null;render();toTop()};
+act.apback=()=>{ui.ap=0;ui.apz=null;render()};
+act.apall=()=>{ui.apAll=!ui.apAll;render()};
+act.apst=()=>{const g=apkOf(ui.ap);if(!g)return;ui.se={id:uid(),name:"",group:"Stein",unit:"CT",single:true,fine:"",code:"",active:true,note:"",nat:data.apNat||"CVD",apk:g.id,...(g.pid?{sup:g.pid}:{})};ui.sb={qty:"",note:""};render();toTop()};
+act.apz=()=>{ui.apz={sid:0,qty:""};render()};act.apzx=()=>{ui.apz=null;render()};
+act.apzok=()=>{const g=apkOf(ui.ap),z=ui.apz;if(!g||!z)return;const s=data.stock.find(x=>x.id===Number(z.sid)),q=parse(z.qty);if(!s){toast("Bitte Lagerkarte wählen");return}if(!(q>0)){toast("Menge eingeben");return}
+ data.smoves.push({id:uid(),sid:s.id,qty:q,date:g.date||today(),note:"📥 "+g.no+(g.pid?" · "+pnm(g.pid):""),apk:g.id});ui.apz=null;render();toast("Gebucht")};
+act.apppc=()=>{const g=apkOf(ui.ap);if(!g)return;const t=apSum(g),pr=parse(g.price);if(!(pr>0&&t.tct>0))return;const avg=String(Math.round(pr/t.tct*100)/100).replace(".",","),cur=g.cur||BC();let n=0,nP=0;
+ const ids=new Set([...t.st.map(s=>s.id),...t.mv.map(m=>m.sid)]);data.stock.filter(s=>ids.has(s.id)&&s.unit==="CT"&&!(parse(s.ppc)>0)).forEach(s=>{s.ppc=avg;s.pcur=cur;n++;nP+=ppPush(s)});
+ render();toast(n?n+(n===1?" Stein":" Steine")+" mit Ø-Preis "+f2(pr/t.tct)+" "+SYM(cur)+"/ct"+(nP?" · "+nP+(nP===1?" Ware":" Waren")+" aktualisiert":""):"Alle Steine haben schon einen Preis")};
+act.apdel=()=>{const g=apkOf(ui.ap);if(!g)return;if(!confirmTap("apdel"))return;data.stock.forEach(s=>{if(s.apk===g.id)delete s.apk});data.smoves.forEach(m=>{if(m.apk===g.id)delete m.apk});data.apk=APK().filter(x=>x.id!==g.id);ui.ap=0;render();toast("Paket gelöscht – Steine bleiben im Lager")};
+function ppPush(o){let nP=0;if(parse(o.ppc)>0)data.prods.filter(p=>p.status!=="sold").forEach(p=>{let ch=false;(p.stones||[]).forEach(t=>{if(t.sid===o.id&&(!String(t.price||"").trim()||t.pauto||t.pst)&&(t.price!==String(o.ppc)||t.cur!==(o.pcur||BC()))){t.price=String(o.ppc);t.cur=o.pcur||BC();t.pauto=0;t.pst=1;ch=true}});if(ch){nP++;pRecalc(p)}});return nP}
+act.ssnext=()=>{const s=ui.se;if(!s)return;const ap=s.apk,nat=s.nat,sup=s.sup,n0=data.stock.length;act.ssave();if(data.stock.length===n0)return;data.apNat=nat||data.apNat;ui.ap=ap;act.apst()};
+
 act.smdel=d=>{data.smoves=data.smoves.filter(m=>m.id!==Number(d.id));render()};
 act.sstd=()=>{[["8K",333],["10K",417],["14K",585],["18K",750],["21K",875],["22K",916],["24K",995]].forEach(([n,f])=>{
   data.stock.push({id:uid(),name:n,group:"Gold",unit:"GR",fine:f,code:"",active:true,note:""});
@@ -3831,6 +4015,7 @@ function nstHTML(){const n=ui.nst;if(!n)return`<button data-a="nst" style="width
  <div class="g2">${F("Steinart / Herkunft",S("ui.nst.nat",n.nat,SNAT))}${F("Karat ct",I("ui.nst.ct",n.ct,"z. B. 2,06",'inputmode="decimal" autocomplete="off"'))}</div>
  <div class="g2">${F("Art / Form",SX("ui.nst.type",n.type,L_FORM))}${F("Farbe",SX("ui.nst.color",n.color,L_COL))}</div>
  <div class="g2">${F("Reinheit",SX("ui.nst.clar",n.clar,L_CLAR))}${F("Schliff",SX("ui.nst.cut",n.cut,L_CUT))}</div>
+ <div class="g2">${F("Preis je ct (optional)",I("ui.nst.ppc",n.ppc||"","z. B. 107",'inputmode="decimal" autocomplete="off"'))}${F("Währung",S("ui.nst.pcur",n.pcur||BC(),[["EUR","EUR €"],["USD","USD $"]]))}</div>
  ${CB("ui.nst.d2",!!n.d2,"D2 – seitlicher Stein")}
  <div class="row"><button data-a="nstok">✓ Anlegen & einsetzen</button><button class="sec" data-a="nstx">Abbrechen</button></div></div>`}
 function stPres(){const v=data.stPre===undefined?"LG, ER":data.stPre;return String(v).toUpperCase().split(/[\s,;]+/).filter(Boolean)}
@@ -3840,7 +4025,7 @@ act.nstok=()=>{const n=ui.nst,d=ui.pd;if(!n||!d)return;let nm=String(n.name||"")
  const ct=parse(n.ct);if(!nm){toast("Bitte die Steinnummer eintragen");return}if(!(ct>0)){toast("Bitte Karat eintragen");return}
  let st=data.stock.find(x=>x.group==="Stein"&&(x.name.toUpperCase()===nm||String(x.code||"").toUpperCase()===nm));
  if(st){const u=stoneIn(st.id,d.id);if(u){toast("Stein "+nm+" steckt schon in "+shortCode(u.code));return}}
- else{st={id:uid(),name:nm,code:nm,group:"Stein",unit:"CT",single:true,active:true,fine:0,ct:String(n.ct).replace(".",","),nat:n.nat||"",type:n.type||"",color:n.color||"",clar:n.clar||"",cut:n.cut||"",note:""};data.stock.push(st);syncInit(st)}
+ else{st={id:uid(),name:nm,code:nm,group:"Stein",unit:"CT",single:true,active:true,fine:0,ct:String(n.ct).replace(".",","),nat:n.nat||"",type:n.type||"",color:n.color||"",clar:n.clar||"",cut:n.cut||"",note:"",...(parse(n.ppc)>0?{ppc:String(n.ppc),pcur:n.pcur||BC()}:{})};data.stock.push(st);syncInit(st)}
  if(d.stones.some(x=>x.sid===st.id)){toast("Stein ist schon eingesetzt");return}
  let i=d.stones.findIndex(x=>!x.sid&&!String(x.qty||"").trim());if(i<0){d.stones.push({sid:0,qty:"",pcs:"",price:"",cur:BC(),type:"",color:"",clar:"",cut:""});i=d.stones.length-1}
  d.stones[i].sid=st.id;d.stones[i].d2=!!n.d2;pEdit("ui.pd.stones."+i+".sid");ui.nst=null;render();toast("💎 "+nm+" im Lager angelegt und eingesetzt")};
@@ -3852,8 +4037,8 @@ function pEdit0(p){const d=ui.pd,k=p.slice(6);
  if(rq){const s=d.stones[rq[1]];if(s){if(rq[2]==="rng")s.rngm=1;else if(!s.sid&&!s.rngm&&data.certAuto!==false){const per=parse(s.qty)/(parse(s.pcs)||1),thr=parse(data.certMin)||1;
   if(per>0){const want=per<thr-1e-9;if(want!==!!s.rng){s.rng=want;const cb=document.querySelector(`[data-f="ui.pd.stones.${rq[1]}.rng"]`);if(cb)cb.checked=want;ui.rrPend=1}}}}}
  const sp=k.match(/^stones\.(\d+)\.(qty|pcs|nat|d2|sid|price)$/);
- if(sp){const s=d.stones[sp[1]];if(s){if(sp[2]==="price")s.pauto=0;
-  else if(!String(s.price||"").trim()||s.pauto){const r=ctRule(s);if(r){s.price=String(r.price);s.cur=r.cur||s.cur;s.pauto=1;setV(`ui.pd.stones.${sp[1]}.price`,s.price);setV(`ui.pd.stones.${sp[1]}.cur`,s.cur)}}}}
+ if(sp){const s=d.stones[sp[1]];if(s){if(sp[2]==="price"){s.pauto=0;s.pst=0}
+  else if(!s.pst&&(!String(s.price||"").trim()||s.pauto)){const r=ctRule(s);if(r){s.price=String(r.price);s.cur=r.cur||s.cur;s.pauto=1;setV(`ui.pd.stones.${sp[1]}.price`,s.price);setV(`ui.pd.stones.${sp[1]}.cur`,s.cur)}}}}
  const d2=k.match(/^steps\.(\d+)\.(type|pcs|pp)$/);
  if(d2){const s=d.steps[d2[1]];if(s&&s.type==="Montage D2"){if(d2[2]==="type"&&!String(s.pp||"").trim())s.pp=data.d2p||"0,5";if(d2[2]==="pp")data.d2p=s.pp;
   if(d2[2]==="pcs")s.pcsAuto=0;if(d2[2]==="type"&&(!String(s.pcs||"").trim()||s.pcsAuto)){const n=d2Pcs(d);if(n>0){s.pcs=String(n);s.pcsAuto=1;setV(`ui.pd.steps.${d2[1]}.pcs`,s.pcs)}}
@@ -3870,7 +4055,8 @@ function pEdit0(p){const d=ui.pd,k=p.slice(6);
  if(sm){const t=d.stones[sm[1]],s=data.stock.find(x=>x.id===t.sid);
   if(s){if(s.nat)t.nat=s.nat;if(s.type)t.type=s.type;if(s.color)t.color=s.color;if(s.clar)t.clar=s.clar;if(s.cut)t.cut=s.cut;
    if(parse(s.ct)>0)t.qty=String(s.ct).replace(".",",");if(!String(t.pcs||"").trim())t.pcs="1";
-   if(!String(t.price||"").trim()||t.pauto){const r=ctRule(t);if(r){t.price=String(r.price);t.cur=r.cur||t.cur;t.pauto=1}}}}
+   {const sp=stPP(t);if(sp){t.price=sp.price;t.cur=sp.cur;t.pauto=0;t.pst=1}else if(!String(t.price||"").trim()||t.pauto||t.pst){const r=ctRule(t);if(r){t.price=String(r.price);t.cur=r.cur||t.cur;t.pauto=1;t.pst=0}}
+    setV(`ui.pd.stones.${sm[1]}.price`,t.price);setV(`ui.pd.stones.${sm[1]}.cur`,t.cur)}}}
  calcP()}
 function setV(path,val){const e=document.querySelector(`[data-f="${path}"]`);if(e&&document.activeElement!==e)e.value=val}
 const pm=v=>{const n=parse(v||"");return n>0&&n<=1.5?n*1000:n};
@@ -4104,7 +4290,7 @@ function ocDue(){const L=[];
  L.sort((a,b)=>a.d.localeCompare(b.d));
  return L.length?box("Fristen","⏰",L.slice(0,8).map(x=>x.h).join("")):""}
 function rHome(){
- const cash=cashBy({NT:1,NO:-1,KB:-1});data.entries.forEach(e=>{if(e.mref)return;const c=e.cur||BC();cash[c]=(cash[c]||0)+(e.type==="in"?e.amount:-e.amount)});
+ const cash=cashBy({NT:1,NO:-1,KB:-1});data.entries.forEach(e=>{if(e.mref||e.open)return;const c=e.cur||BC();cash[c]=(cash[c]||0)+(e.type==="in"?e.amount:-e.amount)});
  const bank=cashBy({KK:1,GH:-1,KU:-1});
  const bl=o=>Object.keys(o).filter(u=>Math.abs(o[u])>1e-9).map(u=>[UN[u],`<b class="${o[u]<0?"out":""}">${fn(o[u],u)}</b>`]);
  const rec={},owe={};
@@ -4180,7 +4366,7 @@ function xKonten(){const r=[["Name","Typ","Firma","Land","Stadt","Adresse","Tele
  data.people.forEach(p=>{const b=balOf(p.id),R=(u,d)=>b[u]?Math.round(b[u]*d)/d:"";r.push([p.name,p.type||"",p.company||"",p.country||"",p.city||"",p.addr||"",p.phone||"",p.note||"",R("EUR",100),R("USD",100),R("HAS",1000)])});return["Konten",r]}
 function xBuch(){return["Buchungen",[["Datum","Person","Richtung","Einheit","Betrag","Notiz"],...data.moves.slice().sort((a,b)=>String(a.date).localeCompare(b.date)).map(m=>[m.date,pnm(m.pid),m.dir==="out"?"Ich gebe":"Ich erhalte",UN[m.unit]||m.unit,m.amount,m.note||""])]]}
 function xOrd(){const r=[["Nummer","Datum","Person","Position","Anzahl","Geliefert","Offen","Notiz Position","Status","Notiz","Anhänge"]];data.orders.forEach(o=>oItems(o).forEach(x=>r.push([o.no||"",o.date,pnm(o.pid),itemTxt(x),x.qty,itGot(x),itOpen(x),x.pnote||"",o.done?"Erledigt":"Aktiv",o.note||"",(o.att||[]).length||""])));return["Bestellungen",r]}
-function xKasse(){return["Kontobuch",[["Datum","Kontobuch","Art","Kategorie","Betrag","Währung","Notiz"],...data.entries.slice().sort((a,b)=>String(a.date).localeCompare(b.date)).map(e=>[e.date,e.book?bkName(e.book):"Hauptbuch",e.type,e.cat,e.amount,e.cur||BC(),e.note||""])]]}
+function xKasse(){return["Kontobuch",[["Datum","Kontobuch","Art","Kategorie","Betrag","Währung","Notiz","Status"],...data.entries.slice().sort((a,b)=>String(a.date).localeCompare(b.date)).map(e=>[e.date,e.book?bkName(e.book):"Hauptbuch",e.type,e.cat,e.amount,e.cur||BC(),e.note||"",e.open?"noch offen":"bezahlt"])]]}
 async function xSave(kind){const an=ui.anon;ui.anon=false;try{return await xSave2(kind)}finally{ui.anon=an}}
 async function xSave2(kind){
  const sheets=kind==="lager"?[xLager(),xWare()]:[xLager(),xWare(),xKonten(),xBuch(),xKasse(),xOrd(),xNotes(),xTrips(),xPkg()];

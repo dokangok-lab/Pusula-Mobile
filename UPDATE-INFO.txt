@@ -1,10 +1,22 @@
-Pusula Mobile – Update 1.67 (Komplettpaket)
+Pusula Mobile – Update 1.71 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.67.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.71.
 
 Änderungen:
+
+1.71 (03.12.2026)
+  - Lager: neu „📥 Ankommenspakete“ – eine Lieferung gekaufter Steine (oder Gold) als Paket anlegen (Nummer AP…, Datum, Lieferant, Gesamtpreis, Notiz); die Steine werden darin wie gewohnt einzeln eingetragen („Speichern & nächster Stein“ für schnelles Erfassen), Gold und Steine nach Karat als Zugang; das Paket zeigt die Summen: Anzahl Steine, Karat gesamt und Ø, nach Steinart, Gold und Feingold, wie viele noch im Lager / in Fertigung / verbaut sind und den Ø-Preis je ct (mit einem Tipp bei Steinen ohne Preis eintragen); in der Lagerliste steht 📥 AP… am Stein, Suche auch nach Paketnummer
+
+1.70 (03.12.2026)
+  - Lager → Steine: neuer Bereich „💰 Preis“ – Preis je ct (Multiplikator) mit Währung eintragen, bei Einzelsteinen alternativ den Gesamtpreis (wird in Preis je ct umgerechnet); beim Auswählen des Steins in der Fertigung wird der Preis automatisch übernommen (vor der Preistabelle aus den Einstellungen); beim Speichern wird der Preis auch in Waren übernommen, die den Stein schon enthalten und noch keinen eigenen Preis haben; auch bei „💎 Neuer Stein“ und beim Wareneingang (aus dem Einkaufspreis); Lagerliste zeigt den Preis je ct
+
+1.69 (02.12.2026)
+  - Kontobuch: Einträge als „⏳ noch offen“ oder „✓ bezahlt“ markieren – beim Eintragen auswählbar und jederzeit umschaltbar (Knopf ✓ Bezahlt / ⏳ Offen); offene zählen nicht in Einnahmen/Ausgaben/Saldo und nicht in der Kasse; im Gesamtstand „⏳ Noch offen“ mit Summen (zu bekommen / zu zahlen) und Liste aller offenen Einträge über alle Monate; mit Person: Zahlung im Konto wird erst beim Bezahlen gebucht; Excel-Export mit Status
+
+1.68 (01.12.2026)
+  - Kontobuch: oben neu „📊 Gesamtstand“ – Einnahmen, Ausgaben und Saldo über alle Monate (je Währung, mit Anzahl Einträge und seit wann); darunter wie bisher der Monatsstand mit ‹ › zum Blättern; gilt für das Hauptbuch und jedes eigene Kontobuch
 
 1.67 (30.11.2026)
   - Zertifikat-Finder: neben Verkäufen jetzt auch 📦 Werkstattpakete auswählbar – nur Pakete, die noch in der Werkstatt oder abholbereit sind (abgeholte nicht); zeigt die Zertifikate der Waren und Einzelsteine im Paket (LG-Zertifikate und Kartenzertifikate) zum Vorbereiten, mit Kunde, Abhaken, Übergabe speichern und Gegenprüfung
