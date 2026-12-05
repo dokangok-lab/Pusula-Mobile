@@ -1,10 +1,29 @@
-Pusula Mobile – Update 1.71 (Komplettpaket)
+Pusula Mobile – Update 1.77 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.71.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.77.
 
 Änderungen:
+
+1.77 (05.12.2026)
+  - Gold-Paket: Feingold wird jetzt je Teil gerundet/abgeschnitten (wie beim Händler) und dann addiert – die Summe passt damit zur eigenen Rechnung; je Teil gibt es das Feld „Feingold g (änderbar)“ zum direkten Eintragen (leer machen = wieder rechnen); darunter steht die Rechnung mit allen 4 Stellen
+
+1.76 (05.12.2026)
+  - Gold-Buchungen: neue Auswahl „Nachkommastellen Feingold“ – 4 Stellen (voll, z. B. 32,0596 g – dann kannst du die 3./4. Stelle selbst löschen), 2 Stellen abschneiden (wie viele Händler: 32,05), 2 Stellen runden oder 2 Stellen aufrunden; gilt für Einzelbuchung, Paket, „Dafür genommen“ und Vorlagen (Çeyrek …); die Wahl wird je Person gemerkt
+
+1.75 (05.12.2026)
+  - Neu: 🪙 Gold-Vorlagen (Stückware) unter Einstellungen – z. B. Çeyrek, Yarım, Tam, Ata mit Gewicht je Stück, Feinheit ‰ und (optional fest) Feingold je Stück; bei Gold-Buchungen „🪙 Vorlage“ wählen und nur die Stückzahl eingeben – Gewicht und Feingold werden gerechnet (z. B. „5 × Çeyrek (je 1,75 g · 916 ‰) = 8,75 g = 8,02 g Feingold“); auch im 📦 Paket und bei „Dafür genommen“
+  - Wichtige Korrektur: In 1.74 hatte das neue Gold-Paket die Knöpfe „Hinzufügen/Entfernen“ und die Übersicht der Werkstattpakete gestört – Werkstattpakete funktionieren wieder normal
+
+1.74 (05.12.2026)
+  - Konten → Gold-Buchungen: neu „📦 Paket (mehrere Teile)“ – mehrere Teile auf einmal abgeben (je Teil Gewicht, Karat, Feinheit ‰, Stück) mit Gesamtsumme Gewicht und Feingold; darunter „Dafür kannst du nehmen“ (umgerechnet in 24K, 22K, 21K, 18K, 14K und ≈ € / $); „🔁 Dafür genommen“: Gold (Gewicht, Karat) oder Geld (€/$ mit Goldpreis) eintragen – wird als Gegenbuchung gebucht und vom Paket abgezogen, der Rest bleibt im Konto; Geld kommt bei aktivem Kontobuch-Automatik auch ins Kontobuch; Löschen einer Paket-Buchung entfernt alles zusammen
+
+1.73 (05.12.2026)
+  - Konten → Gold-Buchungen (Altgold-Abgabe, Goldeingang, Wareneingang …): neben dem Karat jetzt „Feinheit ‰ (gerechnet)“ – z. B. 22K nicht mit 916, sondern mit 910 rechnen; Feingold wird damit berechnet und in der Buchung vermerkt (z. B. „35 g 22K (910 ‰) = 31,85 g Feingold“); die Feinheit wird gespeichert – wahlweise nur für diese Person, für alle oder gar nicht – und beim nächsten Mal automatisch vorgeschlagen
+
+1.72 (03.12.2026)
+  - iPhone: App füllt wieder den ganzen Bildschirm (oben unter der Statusleiste und unten bis zum Rand) – seit 1.64 war die Ansicht oben und unten verkleinert; die untere Leiste bleibt trotzdem fest
 
 1.71 (03.12.2026)
   - Lager: neu „📥 Ankommenspakete“ – eine Lieferung gekaufter Steine (oder Gold) als Paket anlegen (Nummer AP…, Datum, Lieferant, Gesamtpreis, Notiz); die Steine werden darin wie gewohnt einzeln eingetragen („Speichern & nächster Stein“ für schnelles Erfassen), Gold und Steine nach Karat als Zugang; das Paket zeigt die Summen: Anzahl Steine, Karat gesamt und Ø, nach Steinart, Gold und Feingold, wie viele noch im Lager / in Fertigung / verbaut sind und den Ø-Preis je ct (mit einem Tipp bei Steinen ohne Preis eintragen); in der Lagerliste steht 📥 AP… am Stein, Suche auch nach Paketnummer
