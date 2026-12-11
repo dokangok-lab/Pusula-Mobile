@@ -181,6 +181,7 @@ html.hi #dock{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop
  <section id="s-stat" class="hide"></section>
  <section id="s-cert" class="hide"></section>
  <section id="s-imp" class="hide"></section>
+ <section id="s-exp" class="hide"></section>
  <section id="s-help" class="hide"></section>
  <section id="s-notes" class="hide"></section>
  <section id="s-trips" class="hide"></section>
@@ -205,6 +206,7 @@ html.hi #dock{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop
    <button class="nbs" data-a="go" data-v="notes"><span>📝</span>Notizen</button>
    <button class="nbs" data-a="go" data-v="trips"><span>🚗</span>Fahrtenbuch</button>
    <button class="nbs" data-a="go" data-v="imp"><span>📥</span>Import &amp; Abgleich</button>
+   <button class="nbs" data-a="go" data-v="exp"><span>📤</span>Export</button>
    <button class="nbs" data-a="go" data-v="set"><span>⚙️</span>Einstellungen</button>
   </div>
  </nav>
@@ -229,8 +231,10 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.77";
+const VER="1.79";
 const HIST=[
+ ["1.79","11.12.2026",["Neu unter Mehr: 📤 Export – Verkäufe als Excel-Tabelle: „Komplett“ (alle Verkäufe im gewählten Zeitraum: Blatt „Verkäufe“ je Verkaufsnummer mit Einnahme, Kosten, Gewinn, Gold, Karat und Summen + Blatt „Waren“), „Verkaufsnummer“ (nur angehakte Verkaufsnummern) oder „Einzelne Waren“ (jede verkaufte Ware eine Zeile mit Verkaufsnummer, Kunde, Gewicht, Karat, Steinen, Kosten und Verkaufspreis); Auswahl „📜 Zertifikate mitschreiben“: je Ware und je Verkauf Anzahl Zertifikate, wie viele abgegeben und wie viele noch fehlen (mit den fehlenden Nummern) plus eigenes Blatt „Zertifikate“ mit Status je Nummer"]],
+ ["1.78","06.12.2026",["Lager: neue Prüfung für Einzelsteine – passen Karat der Lagerkarte und Karat in der Ware nicht zusammen (z. B. Karte 2,02 ct, Ware 2,03 ct → Bestand −0,01 ct) oder steckt derselbe Stein in mehreren Waren, erscheint „⚠️ Bitte prüfen“ (Übersicht, Lager-Liste mit Filter „Nur diese zeigen“, Lagerkarte und in der Fertigung direkt beim Stein); es wird nichts automatisch gelöscht oder geändert – auf der Lagerkarte kannst du per Tipp die Karte oder die Ware angleichen oder die Ware öffnen"]],
  ["1.77","05.12.2026",["Gold-Paket: Feingold wird jetzt je Teil gerundet/abgeschnitten (wie beim Händler) und dann addiert – die Summe passt damit zur eigenen Rechnung; je Teil gibt es das Feld „Feingold g (änderbar)“ zum direkten Eintragen (leer machen = wieder rechnen); darunter steht die Rechnung mit allen 4 Stellen"]],
  ["1.76","05.12.2026",["Gold-Buchungen: neue Auswahl „Nachkommastellen Feingold“ – 4 Stellen (voll, z. B. 32,0596 g – dann kannst du die 3./4. Stelle selbst löschen), 2 Stellen abschneiden (wie viele Händler: 32,05), 2 Stellen runden oder 2 Stellen aufrunden; gilt für Einzelbuchung, Paket, „Dafür genommen“ und Vorlagen (Çeyrek …); die Wahl wird je Person gemerkt"]],
  ["1.75","05.12.2026",["Neu: 🪙 Gold-Vorlagen (Stückware) unter Einstellungen – z. B. Çeyrek, Yarım, Tam, Ata mit Gewicht je Stück, Feinheit ‰ und (optional fest) Feingold je Stück; bei Gold-Buchungen „🪙 Vorlage“ wählen und nur die Stückzahl eingeben – Gewicht und Feingold werden gerechnet (z. B. „5 × Çeyrek (je 1,75 g · 916 ‰) = 8,75 g = 8,02 g Feingold“); auch im 📦 Paket und bei „Dafür genommen“","Wichtige Korrektur: In 1.74 hatte das neue Gold-Paket die Knöpfe „Hinzufügen/Entfernen“ und die Übersicht der Werkstattpakete gestört – Werkstattpakete funktionieren wieder normal"]],
@@ -563,16 +567,16 @@ rcShow(true);
 
 /* ---------- Navigation und Ereignisse ---------- */
 const act={};
-function go(s){ui.s=s;["home","kasse","konten","lager","prod","verkauf","orders","set","more","notes","trips","pkg","stat","cert","imp","help"].forEach(x=>$("s-"+x).classList.toggle("hide",x!==s));
- const nv=["kasse","orders","set","more","notes","trips","pkg","stat","cert","imp","help"].includes(s)?"more":s;document.querySelectorAll(".nb button").forEach(b=>b.classList.toggle("on",b.classList.contains("nbs")?b.dataset.v===s:(b.dataset.v===nv&&!(nv==="more"&&s!=="more"&&matchMedia("(min-width:900px)").matches))));render();toTop()}
-const NVM=["kasse","orders","set","more","notes","trips","pkg","stat","cert","imp","help"];
+function go(s){ui.s=s;["home","kasse","konten","lager","prod","verkauf","orders","set","more","notes","trips","pkg","stat","cert","imp","exp","help"].forEach(x=>$("s-"+x).classList.toggle("hide",x!==s));
+ const nv=["kasse","orders","set","more","notes","trips","pkg","stat","cert","imp","exp","help"].includes(s)?"more":s;document.querySelectorAll(".nb button").forEach(b=>b.classList.toggle("on",b.classList.contains("nbs")?b.dataset.v===s:(b.dataset.v===nv&&!(nv==="more"&&s!=="more"&&matchMedia("(min-width:900px)").matches))));render();toTop()}
+const NVM=["kasse","orders","set","more","notes","trips","pkg","stat","cert","imp","exp","help"];
 function navReset(v){const R={konten:()=>{ui.pid=null;ui.kf=null;ui.pe=false;ui.pf=null;ui.wx=null;ui.sd={};ui.mx={};ui.cov={}},
- lager:()=>{ui.se=null;ui.sb=null;ui.lq="";ui.ap=0;ui.apz=null},prod:()=>{ui.pd=null;ui.lp=null;ui.cp=null;ui.pq="";ui.ps="";ui.pg="";ui.pqm=false;ui.sq={}},
+ lager:()=>{ui.se=null;ui.sb=null;ui.lq="";ui.ap=0;ui.apz=null;ui.lchk=0},prod:()=>{ui.pd=null;ui.lp=null;ui.cp=null;ui.pq="";ui.ps="";ui.pg="";ui.pqm=false;ui.sq={}},
  verkauf:()=>{ui.sv=null;ui.svl=false;ui.vbk=false;ui.sd={}},more:()=>{ui.imp=null;ui.cfs={};ui.cfr=[];ui.hlp=null;ui.wx=null;ui.pk=null},home:()=>{}};(R[v]||(()=>{}))()}
 act.go=d=>{const now=Date.now(),cur=NVM.includes(ui.s)?"more":ui.s,T=ui._tap;
  if(d.v===cur){if(T&&T.v===d.v&&now-T.t<1500){navReset(d.v);ui._tap=null;go(d.v);toast("Neu geladen");return}ui._tap={v:d.v,t:now}}else ui._tap=null;
  if(d.v==="prod"&&ui.s==="prod"&&ui.pd){act.pback();return}go(d.v)};
-function render(){snoSync();renderDock();({home:rHome,kasse:rKasse,konten:rKo,lager:rL,prod:rP,verkauf:rV,orders:rOrd,set:rSet,more:rMore,notes:rNotes,trips:rTrips,pkg:rPkg,stat:rStat,cert:rCert,imp:rImp,help:rHelp})[ui.s]()}
+function render(){snoSync();renderDock();({home:rHome,kasse:rKasse,konten:rKo,lager:rL,prod:rP,verkauf:rV,orders:rOrd,set:rSet,more:rMore,notes:rNotes,trips:rTrips,pkg:rPkg,stat:rStat,cert:rCert,imp:rImp,exp:rExp,help:rHelp})[ui.s]()}
 function getPath(p){const a=p.split("."),o=a[0]==="ui"?ui:data;let t=o;for(let i=1;i<a.length&&t!=null;i++)t=t[a[i]];return t}
 function setPath(p,v){const a=p.split("."),o=a[0]==="ui"?ui:data;let t=o;for(let i=1;i<a.length-1;i++)t=t[a[i]];t[a[a.length-1]]=v}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const f=act[t.dataset.a];if(f)f(t.dataset,t)});
@@ -921,6 +925,83 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Neu unter Mehr: 📤 Export – Verkäufe als Excel-Tabelle: „Komplett“ (alle Verkäufe im gewählten Zeitraum: Blatt „Verkäufe“ je Verkaufsnummer mit Einnahme, Kosten, Gewinn, Gold, Karat und Summen + Blatt „Waren“), „Verkaufsnummer“ (nur angehakte Verkaufsnummern) oder „Einzelne Waren“ (jede verkaufte Ware eine Zeile mit Verkaufsnummer, Kunde, Gewicht, Karat, Steinen, Kosten und Verkaufspreis); Auswahl „📜 Zertifikate mitschreiben“: je Ware und je Verkauf Anzahl Zertifikate, wie viele abgegeben und wie viele noch fehlen (mit den fehlenden Nummern) plus eigenes Blatt „Zertifikate“ mit Status je Nummer ~ New under More: 📤 Export – sales as an Excel table: “Complete” (all sales in the chosen period: sheet “Sales” per sale number with revenue, costs, profit, gold, carat and totals + sheet “Items”), “Sale number” (only ticked sale numbers) or “Single items” (every sold item in its own row with sale number, customer, weight, carat, stones, costs and sale price); option “📜 Include certificates”: per item and per sale the number of certificates, how many handed over and how many are still missing (with the missing numbers) plus a separate sheet “Certificates” with the status of each number ~ Mehr altında yeni: 📤 Dışa aktar – satışlar Excel tablosu olarak: „Tamamı“ (seçilen dönemdeki tüm satışlar: satış numarası başına gelir, maliyet, kâr, altın, karat ve toplamlarla „Satışlar“ sayfası + „Ürünler“ sayfası), „Satış numarası“ (sadece işaretlenen satış numaraları) veya „Tek tek ürünler“ (satılan her ürün satış numarası, müşteri, ağırlık, karat, taşlar, maliyet ve satış fiyatıyla ayrı satırda); „📜 Sertifikaları ekle“ seçeneği: ürün ve satış başına sertifika sayısı, kaçının verildiği ve kaçının hâlâ eksik olduğu (eksik numaralarla) ve her numaranın durumunu gösteren ayrı „Sertifikalar“ sayfası
+Export ~ Export ~ Dışa aktar
+Verkäufe und Waren als Excel – auf Wunsch mit Zertifikaten ~ Sales and items as Excel – with certificates if you like ~ Satışlar ve ürünler Excel olarak – istersen sertifikalarla
+1. Was exportieren? ~ 1. What to export? ~ 1. Ne dışa aktarılsın?
+Komplett ~ Complete ~ Tamamı
+Verkaufsnummer ~ Sale number ~ Satış numarası
+Einzelne Waren ~ Single items ~ Tek tek ürünler
+Alle Verkäufe: Blatt „Verkäufe“ (je Verkaufsnummer eine Zeile mit Summen) und Blatt „Waren“ (jede verkaufte Ware einzeln). ~ All sales: sheet “Sales” (one row per sale number with totals) and sheet “Items” (every sold item separately). ~ Tüm satışlar: „Satışlar“ sayfası (satış numarası başına toplamlarla bir satır) ve „Ürünler“ sayfası (satılan her ürün ayrı).
+Nur die unten angehakten Verkaufsnummern – Blatt „Verkäufe“ und alle Waren darin. ~ Only the sale numbers ticked below – sheet “Sales” and all items in them. ~ Sadece aşağıda işaretlenen satış numaraları – „Satışlar“ sayfası ve içindeki tüm ürünler.
+Jede verkaufte Ware in einer eigenen Zeile – mit Verkaufsnummer, Kunde, Gewicht, Karat, Kosten und Verkaufspreis. ~ Every sold item in its own row – with sale number, customer, weight, carat, costs and sale price. ~ Satılan her ürün ayrı satırda – satış numarası, müşteri, ağırlık, karat, maliyet ve satış fiyatıyla.
+2. Verkaufsnummern wählen ~ 2. Choose sale numbers ~ 2. Satış numaralarını seç
+Suchen (S2612…, Kunde oder Datum) ~ Search (S2612…, customer or date) ~ Ara (S2612…, müşteri veya tarih)
+2. Zeitraum ~ 2. Period ~ 2. Dönem
+3. Zertifikate ~ 3. Certificates ~ 3. Sertifikalar
+📜 Zertifikate mitschreiben (wie viele abgegeben, wie viele fehlen) ~ 📜 Include certificates (how many handed over, how many missing) ~ 📜 Sertifikaları ekle (kaçı verildi, kaçı eksik)
+Je Ware und je Verkauf: Anzahl Zertifikate, davon abgegeben und noch fehlend (aus dem Zertifikat-Finder) – plus eigenes Blatt „Zertifikate“ mit jeder Nummer und Status. ~ Per item and per sale: number of certificates, of which handed over and still missing (from the certificate finder) – plus a separate sheet “Certificates” with every number and status. ~ Ürün ve satış başına: sertifika sayısı, verilenler ve hâlâ eksik olanlar (sertifika bulucudan) – ayrıca her numara ve durumuyla ayrı „Sertifikalar“ sayfası.
+Zertifikat fehlt ~ certificate missing ~ sertifika eksik
+Zertifikate fehlen ~ certificates missing ~ sertifika eksik
+# Zertifikat fehlt noch ~ # certificate still missing ~ # sertifika hâlâ eksik
+# Zertifikate fehlen noch ~ # certificates still missing ~ # sertifika hâlâ eksik
+✓ Alle Zertifikate abgegeben ~ ✓ All certificates handed over ~ ✓ Tüm sertifikalar verildi
+Alle Zertifikate abgegeben ~ All certificates handed over ~ Tüm sertifikalar verildi
+⬇️ Excel exportieren ~ ⬇️ Export Excel ~ ⬇️ Excel olarak dışa aktar
+Excel exportieren ~ Export Excel ~ Excel olarak dışa aktar
+Keine Verkäufe gewählt ~ No sales selected ~ Satış seçilmedi
+Keine Verkäufe gefunden. ~ No sales found. ~ Satış bulunamadı.
+# fehlen ~ # missing ~ # eksik
+Verkaufsnr. ~ Sale no. ~ Satış no.
+Für (Bestellung) ~ For (order) ~ Kimin için (sipariş)
+Bestellnr. ~ Order no. ~ Sipariş no.
+Ware-Nr. ~ Item no. ~ Ürün no.
+Gesamtgewicht g ~ Total weight g ~ Toplam ağırlık g
+Gold g ~ Gold g ~ Altın g
+Karat (Hauptsteine) ~ Carat (main stones) ~ Karat (ana taşlar)
+D2 ct ~ D2 ct ~ D2 ct
+Währung Kosten ~ Cost currency ~ Maliyet para birimi
+Verkaufspreis ~ Sale price ~ Satış fiyatı
+Anzahl Zertifikate ~ Number of certificates ~ Sertifika sayısı
+Abgegeben ~ Handed over ~ Verildi
+Fehlen ~ Missing ~ Eksik
+Fehlt ~ Missing ~ Eksik
+Fehlende Zertifikate ~ Missing certificates ~ Eksik sertifikalar
+Kosten (Wareneinsatz) ~ Costs (cost of goods) ~ Maliyet (mal bedeli)
+Letzte 4 ~ Last 4 ~ Son 4
+Offen seit ~ Open since ~ Şu tarihten beri açık
+Summe ~ Total ~ Toplam
+Kartenzertifikat ~ Card certificate ~ Kart sertifikası
+Zertifikat ~ Certificate ~ Sertifika
+Zertifikate ~ Certificates ~ Sertifikalar
+Anzahl Verkäufe ~ Number of sales ~ Satış sayısı
+Anzahl Waren ~ Number of items ~ Ürün sayısı
+Zertifikate abgegeben ~ Certificates handed over ~ Verilen sertifikalar
+Lager: neue Prüfung für Einzelsteine – passen Karat der Lagerkarte und Karat in der Ware nicht zusammen (z. B. Karte 2,02 ct, Ware 2,03 ct → Bestand −0,01 ct) oder steckt derselbe Stein in mehreren Waren, erscheint „⚠️ Bitte prüfen“ (Übersicht, Lager-Liste mit Filter „Nur diese zeigen“, Lagerkarte und in der Fertigung direkt beim Stein); es wird nichts automatisch gelöscht oder geändert – auf der Lagerkarte kannst du per Tipp die Karte oder die Ware angleichen oder die Ware öffnen ~ Stock: new check for single stones – if the carat on the stock card and the carat in the item do not match (e.g. card 2.02 ct, item 2.03 ct → stock −0.01 ct) or the same stone is in several items, “⚠️ Please check” appears (Overview, stock list with filter “Show only these”, stock card and in production right at the stone); nothing is deleted or changed automatically – on the stock card you can align the card or the item with one tap or open the item ~ Depo: tek taşlar için yeni kontrol – depo kartındaki karat ile üründeki karat uyuşmazsa (ör. kart 2,02 ct, ürün 2,03 ct → stok −0,01 ct) veya aynı taş birden fazla üründe kayıtlıysa „⚠️ Lütfen kontrol edin“ görünür (Genel bakış, „Sadece bunları göster“ filtreli depo listesi, depo kartı ve üretimde doğrudan taşın yanında); hiçbir şey otomatik silinmez veya değiştirilmez – depo kartında tek dokunuşla kartı veya ürünü eşitleyebilir ya da ürünü açabilirsin
+Derselbe Stein ist mehrfach eingetragen ~ The same stone is entered more than once ~ Aynı taş birden fazla kez girilmiş
+Karat passt nicht ~ Carat does not match ~ Karat uyuşmuyor
+Lagerkarte # ct ~ Stock card # ct ~ Depo kartı # ct
+Ware # # ct ~ Item # # ct ~ Ürün # # ct
+Bestand ist negativ ~ Stock is negative ~ Stok eksi
+Bestand # ct passt nicht zu Karat je Stein # ct ~ Stock # ct does not match carat per stone # ct ~ Stok # ct, taş başı karat # ct ile uyuşmuyor
+Lager bitte prüfen ~ Please check stock ~ Depoyu lütfen kontrol et
+# Einzelstein ~ # single stone ~ # tek taş
+# Einzelsteine ~ # single stones ~ # tek taş
+Karat oder Bestand passt nicht ~ Carat or stock does not match ~ Karat veya stok uyuşmuyor
+Antippen zum Prüfen ~ Tap to check ~ Kontrol için dokun
+es wird nichts automatisch geändert ~ nothing is changed automatically ~ hiçbir şey otomatik değiştirilmez
+Karat oder Bestand passt nicht zusammen. ~ Carat or stock do not match. ~ Karat veya stok birbirini tutmuyor.
+Es wird nichts automatisch geändert. ~ Nothing is changed automatically. ~ Hiçbir şey otomatik değiştirilmez.
+Nur diese zeigen ~ Show only these ~ Sadece bunları göster
+Alle zeigen ~ Show all ~ Hepsini göster
+Bitte prüfen ~ Please check ~ Lütfen kontrol edin
+Ein Einzelstein ist nur ein Stein – Karat und Bestand müssen überall gleich sein. Es wird nichts automatisch gelöscht oder geändert. Wenn du willst, kannst du es hier angleichen. ~ A single stone is just one stone – carat and stock must be the same everywhere. Nothing is deleted or changed automatically. If you like, you can align it here. ~ Tek taş sadece bir taştır – karat ve stok her yerde aynı olmalı. Hiçbir şey otomatik silinmez veya değiştirilmez. İstersen burada eşitleyebilirsin.
+Lagerkarte auf # ct setzen ~ Set stock card to # ct ~ Depo kartını # ct yap
+Ware auf # ct setzen ~ Set item to # ct ~ Ürünü # ct yap
+Ware öffnen ~ Open item ~ Ürünü aç
+Wirklich ändern? ~ Really change? ~ Gerçekten değiştirilsin mi?
+Lagerkarte geändert ~ Stock card changed ~ Depo kartı değiştirildi
+Ware geändert ~ Item changed ~ Ürün değiştirildi
 Gold-Paket: Feingold wird jetzt je Teil gerundet/abgeschnitten (wie beim Händler) und dann addiert – die Summe passt damit zur eigenen Rechnung; je Teil gibt es das Feld „Feingold g (änderbar)“ zum direkten Eintragen (leer machen = wieder rechnen); darunter steht die Rechnung mit allen 4 Stellen ~ Gold package: fine gold is now rounded/cut per piece (like the dealer) and then added up – so the total matches your own calculation; each piece has the field “Fine gold g (editable)” for entering it directly (clear it = calculate again); below it the calculation with all 4 decimal places ~ Altın paketi: saf altın artık parça başına yuvarlanıyor/kesiliyor (satıcıdaki gibi) ve sonra toplanıyor – toplam böylece kendi hesabınla tutuyor; her parçada doğrudan girmek için „Saf altın g (değiştirilebilir)“ alanı (boşalt = tekrar hesapla); altında 4 basamaklı hesap
 Feingold g (änderbar) ~ Fine gold g (editable) ~ Saf altın g (değiştirilebilir)
 von Hand # ~ by hand # ~ elle #
@@ -3178,7 +3259,7 @@ act.hask=async()=>{const H=ui.hlp,q=String(H.q||"").trim();if(!q){toast("Bitte e
 function rMore(){const a=data.orders.filter(o=>!o.done).length,n=data.notes.length;
  const T=(v,i,t,s)=>`<button class="sec tile" data-a="go" data-v="${v}" style="text-align:left;padding:16px;display:flex;gap:14px;align-items:center"><span style="font-size:26px">${i}</span><span><b>${t}</b><br><small class="mu">${s}</small></span></button>`;
  $("s-more").innerHTML=`<div class="bar"><span>Mehr</span><span>☰</span></div><button data-a="savekeep" style="margin-bottom:10px">💾 Zwischenspeichern (App bleibt offen)</button><div class="card" style="display:grid;gap:10px">
- ${T("help","🤖","Helfer","Alles suchen – Personen, Waren, Steine, Verkäufe – und KI fragen")}${T("kasse","📒","Kontobuch","Einnahmen und Ausgaben")}${T("stat","📊","Statistik","Umsatz, Kosten, Lager, Kunden-Vorlieben")}${T("cert","📜","Zertifikat-Finder","Zertifikate eines Verkaufs nach letzten 4 Ziffern")}${T("imp","📥","Import & Abgleich","Excel/PDF mit Lager oder Verkauf vergleichen, Fehlendes hinzufügen")}${T("notes","📝","Notizen",n+" Notiz"+(n===1?"":"en"))}${T("pkg","🔧","Werkstatt",data.pkgs.filter(k=>k.status!=="back").length+" Paket(e) unterwegs")}${T("trips","🚗","Fahrtenbuch",data.trips.length+" Fahrt"+(data.trips.length===1?"":"en")+" · "+data.cars.length+" Fahrzeug"+(data.cars.length===1?"":"e"))}${T("orders","📋","Bestellungen",a+" aktiv")}${T("set","⚙️","Einstellungen","Sprache, Kürzel, Export, Passwort")}</div>`}
+ ${T("help","🤖","Helfer","Alles suchen – Personen, Waren, Steine, Verkäufe – und KI fragen")}${T("kasse","📒","Kontobuch","Einnahmen und Ausgaben")}${T("stat","📊","Statistik","Umsatz, Kosten, Lager, Kunden-Vorlieben")}${T("cert","📜","Zertifikat-Finder","Zertifikate eines Verkaufs nach letzten 4 Ziffern")}${T("imp","📥","Import & Abgleich","Excel/PDF mit Lager oder Verkauf vergleichen, Fehlendes hinzufügen")}${T("exp","📤","Export","Verkäufe und Waren als Excel – auf Wunsch mit Zertifikaten")}${T("notes","📝","Notizen",n+" Notiz"+(n===1?"":"en"))}${T("pkg","🔧","Werkstatt",data.pkgs.filter(k=>k.status!=="back").length+" Paket(e) unterwegs")}${T("trips","🚗","Fahrtenbuch",data.trips.length+" Fahrt"+(data.trips.length===1?"":"en")+" · "+data.cars.length+" Fahrzeug"+(data.cars.length===1?"":"e"))}${T("orders","📋","Bestellungen",a+" aktiv")}${T("set","⚙️","Einstellungen","Sprache, Kürzel, Export, Passwort")}</div>`}
 const nMatch=(x,q)=>!q||(x.title+" "+x.text).toLowerCase().includes(q);
 function noteRows(){const q=String(ui.nq||"").trim().toLowerCase();
  return data.notes.filter(x=>nMatch(x,q)).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||String(b.upd).localeCompare(String(a.upd))).map(x=>`<div class="it click" data-a="nedit" data-id="${x.id}"><div style="flex:1;min-width:0"><b>${x.pin?"📌 ":""}${esc(x.title||"(ohne Titel)")}</b><small style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${(x.att||[]).length?"📎 "+x.att.length+" · ":""}${esc(String(x.text||"").split("\n")[0])}</small></div><div class="r"><small>${dt(String(x.upd).slice(0,10))}</small></div></div>`).join("")||'<p class="mu">Keine Notizen.</p>'}
@@ -3864,18 +3945,19 @@ function rL(){
  if(ui.se){el.innerHTML=rLE();return}
  if(ui.ap&&apkOf(ui.ap)){el.innerHTML=rAP();return}
  let fine=0;data.stock.forEach(s=>{if(s.group==="Gold"||s.group==="Altgold")fine+=qtyOf(s.id)*s.fine/1000});
- const fw=data.prods.filter(p=>p.status==="done");
+ const fw=data.prods.filter(p=>p.status==="done"),nb=stBadN();if(!nb)ui.lchk=0;
  el.innerHTML=`<div class="card"><div class="sum"><div><span class="mu">Feingold gesamt</span><b>${f3(fine)} g</b></div><div><span class="mu">Fertige Ware</span><b>${fw.length} Stk · ${f3(fw.reduce((a,p)=>a+pTW(p),0))} g</b></div></div></div>
+ ${nb?`<div class="card" style="border:2px solid #f0a020"><div class="it click" data-a="lchk"><div><b>⚠️ ${nb} ${nb===1?"Einzelstein":"Einzelsteine"} – bitte prüfen</b><small>Karat oder Bestand passt nicht zusammen. Es wird nichts automatisch geändert.</small></div><div class="r"><span class="pill" style="white-space:nowrap">${ui.lchk?"Alle zeigen":"Nur diese zeigen"}</span></div></div></div>`:""}
  ${apBox()}
  <div class="row"><button data-a="snew">+ Neue Lagerkarte</button>${data.stock.length?"":'<button class="sec" data-a="sstd">Standard-Karten anlegen</button>'}</div>
  <div class="chips">${[["","Alle"],...SG.map(g=>[g,g])].map(([v,l])=>`<button class="${ui.lg===v?"":"sec"}" data-a="lg" data-v="${v}">${l}</button>`).join("")}</div>
  <div style="margin-bottom:10px"><input data-f="ui.lq" data-u="uL" value="${esc(ui.lq)}" placeholder="Suchen (Name oder Nummer)"></div>
  <div class="card" id="lrows"></div>`;uL()}
-function uL(){const q=ui.lq.toLowerCase();
- const rows=data.stock.filter(s=>(!ui.lg||s.group===ui.lg)&&(!q||(s.name+" "+(s.code||"")+" "+((apkOf(s.apk)||{}).no||"")).toLowerCase().includes(q)))
+function uL(){const q=ui.lq.toLowerCase(),B=stBadAll();
+ const rows=data.stock.filter(s=>(!ui.lchk||B[s.id])&&(!ui.lg||s.group===ui.lg)&&(!q||(s.name+" "+(s.code||"")+" "+((apkOf(s.apk)||{}).no||"")).toLowerCase().includes(q)))
   .sort((a,b)=>SG.indexOf(a.group)-SG.indexOf(b.group)||(a.fine-b.fine)||a.name.localeCompare(b.name));
  $("lrows").innerHTML=rows.map(s=>{const q=qtyOf(s.id);
-  return `<div class="it click" data-a="sedit" data-id="${s.id}"><div><b>${esc(s.name)}</b>${s.active===false?' <span class="pill">passiv</span>':""}<small>${s.group}${s.fine?" · "+s.fine+" ‰":""}${s.code?" · Nr. "+esc(s.code):""}${parse(s.ppc)>0?" · 💰 "+f2(parse(s.ppc))+" "+SYM(s.pcur||BC())+"/ct":""}${s.sup?" · 📦 "+esc(pnm(s.sup)):""}${apkOf(s.apk)?" · 📥 "+esc(apkOf(s.apk).no):""}${s.group==="Stein"?[s.nat,s.type,s.color,s.clar,s.cut,s.ct?s.ct+" ct":""].filter(Boolean).map(x=>" · "+esc(x)).join(""):""}</small>${(g=>g?`<small style="color:${g.status==="ready"?"var(--in)":"#f0a020"}">${g.status==="ready"?"📦":"🔧"} ${esc(g.no)} · ${esc(pnm(g.pid))}${g.status==="ready"?" · abholbereit":g.sub?" · "+esc(g.sub):g.step?" · "+esc(g.step):""}</small>`:"")(pkgOf("stone",s.id)||pkgOf("mat",s.id))}</div><div class="r ${q<0?"out":""}">${isSingle(s)&&(u=>u&&u.status==="prod")(stoneIn(s.id))?(u=>'<span class="pill" style="color:#f0a020;border-color:#f0a020">'+esc(tx("in Fertigung"))+'</span><small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>')(stoneIn(s.id)):isSingle(s)&&q<=1e-9?(u=>'<span class="pill">'+esc(u?"verbaut":"nicht im Lager")+'</span>'+(u?'<small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>':""))(singleUse(s)):`<b>${f3(q)} ${UL[s.unit]}</b>`}</div></div>`}).join("")||'<p class="mu">Keine Lagerkarten.</p>'}
+  return `<div class="it click" data-a="sedit" data-id="${s.id}"><div><b>${esc(s.name)}</b>${s.active===false?' <span class="pill">passiv</span>':""}<small>${s.group}${s.fine?" · "+s.fine+" ‰":""}${s.code?" · Nr. "+esc(s.code):""}${parse(s.ppc)>0?" · 💰 "+f2(parse(s.ppc))+" "+SYM(s.pcur||BC())+"/ct":""}${s.sup?" · 📦 "+esc(pnm(s.sup)):""}${apkOf(s.apk)?" · 📥 "+esc(apkOf(s.apk).no):""}${s.group==="Stein"?[s.nat,s.type,s.color,s.clar,s.cut,s.ct?s.ct+" ct":""].filter(Boolean).map(x=>" · "+esc(x)).join(""):""}</small>${B[s.id]?`<small style="color:#f0a020"><b>⚠️ Bitte prüfen: ${esc(B[s.id][0].t)}${B[s.id].length>1?" (+"+(B[s.id].length-1)+")":""}</b></small>`:""}${(g=>g?`<small style="color:${g.status==="ready"?"var(--in)":"#f0a020"}">${g.status==="ready"?"📦":"🔧"} ${esc(g.no)} · ${esc(pnm(g.pid))}${g.status==="ready"?" · abholbereit":g.sub?" · "+esc(g.sub):g.step?" · "+esc(g.step):""}</small>`:"")(pkgOf("stone",s.id)||pkgOf("mat",s.id))}</div><div class="r ${q<0?"out":""}">${isSingle(s)&&(u=>u&&u.status==="prod")(stoneIn(s.id))?(u=>'<span class="pill" style="color:#f0a020;border-color:#f0a020">'+esc(tx("in Fertigung"))+'</span><small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>')(stoneIn(s.id)):isSingle(s)&&q<=1e-9?(u=>'<span class="pill">'+esc(u?"verbaut":"nicht im Lager")+'</span>'+(u?'<small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>':""))(singleUse(s)):`<b>${f3(q)} ${UL[s.unit]}</b>`}</div></div>`}).join("")||'<p class="mu">Keine Lagerkarten.</p>'}
 /* 4C: Standard-Karat mit ungefährem Durchmesser (Rund, Brillantschliff) */
 const CTD=[[0.05,2.5],[0.10,3.0],[0.20,3.8],[0.25,4.1],[0.30,4.5],[0.40,4.8],[0.50,5.2],[0.70,5.8],[0.90,6.3],[1.00,6.5],[1.25,6.9],[1.50,7.4],[1.75,7.8],[2.00,8.2],[2.50,8.8],[3.00,9.4]];
 function ctDiam(ct){if(!(ct>0))return 0;const t=CTD;
@@ -3979,6 +4061,27 @@ act.wxbook=()=>{const w=ui.wx;if(!w)return;const a=parse(w.a),bb=parse(w.b);if(w
 function singleUse(s){const m=data.smoves.find(x=>x.sid===s.id&&x.qty<0&&x.ref&&x.ref[0]==="p");return m?data.prods.find(p=>"p"+p.id===m.ref):stoneIn(s.id)}
 const stoneIn=(sid,ex)=>data.prods.find(p=>p.id!==ex&&(p.stones||[]).some(x=>x.sid===sid))||null;
 function singleTxt(s){const ip=stoneIn(s.id);if(ip&&ip.status==="prod")return"Reserviert in Fertigung: "+shortCode(ip.code)+" ("+ip.code+")";if(qtyOf(s.id)>1e-9)return"Im Lager ("+f3(qtyOf(s.id))+" ct)";const p=singleUse(s);return p?"Verbaut in "+shortCode(p.code)+" ("+p.code+")"+(p.status==="sold"?" · verkauft":""):"Nicht im Lager"}
+/* ---------- 1.78: Einzelstein-Prüfung (nur Hinweis – ändert nichts von selbst) ---------- */
+function stIx(){const Q={},U={};data.smoves.forEach(m=>{Q[m.sid]=(Q[m.sid]||0)+m.qty});data.prods.forEach(p=>(p.stones||[]).forEach((x,i)=>{if(x.sid)(U[x.sid]=U[x.sid]||[]).push({p,x,i})}));return{Q,U}}
+function stIssues(s,ix){if(!isSingle(s))return[];ix=ix||stIx();const ct=parse(s.ct),q=ix.Q[s.id]||0,rows=ix.U[s.id]||[],R=[];
+ const ps=[...new Set(rows.map(r=>r.p))];
+ if(rows.length>1)R.push({t:"Derselbe Stein ist mehrfach eingetragen: "+ps.map(p=>p.code).join(", "),ps:ps.map(p=>p.id)});
+ rows.forEach(({p,x,i})=>{const c=parse(x.qty);if(ct>0&&c>0&&Math.abs(c-ct)>5e-4)R.push({t:"Karat passt nicht: Lagerkarte "+f3(ct)+" ct · Ware "+p.code+" "+f3(c)+" ct",pid:p.id,code:p.code,i,c,ct})});
+ if(!R.some(r=>r.pid)){if(q<-5e-4)R.push({t:"Bestand ist negativ ("+f3(q)+" ct)",ps:ps.map(p=>p.id)});else if(q>5e-4&&ct>0&&Math.abs(q-ct)>5e-4)R.push({t:"Bestand "+f3(q)+" ct passt nicht zu Karat je Stein "+f3(ct)+" ct"})}
+ return R}
+function stBadAll(){const ix=stIx(),M={};data.stock.forEach(s=>{const r=stIssues(s,ix);if(r.length)M[s.id]=r});return M}
+const stBadN=()=>Object.keys(stBadAll()).length;
+function swTxt(x){const st=x&&x.sid&&data.stock.find(y=>y.id===x.sid);if(!st||!isSingle(st))return"";const ct=parse(st.ct),c=parse(x.qty);return ct>0&&c>0&&Math.abs(c-ct)>5e-4?"⚠️ Lagerkarte: "+f3(ct)+" ct – bitte prüfen (Einzelstein)":""}
+function swUpd(i){const e=$("sw_"+i),x=ui.pd&&ui.pd.stones[i];if(!e)return;const t=swTxt(x);e.textContent=t;e.style.display=t?"":"none"}
+function stChkHome(){const n=stBadN();return n?box("Lager bitte prüfen","⚠️",`<div class="it click" data-a="lchkgo"><div><b>${n} ${n===1?"Einzelstein":"Einzelsteine"}: Karat oder Bestand passt nicht</b><small>Antippen zum Prüfen – es wird nichts automatisch geändert</small></div><div class="r"><small>›</small></div></div>`):""}
+function stChkCard(s){const iss=stIssues(s);if(!iss.length)return"";const fk=(k,l)=>armed(k)?"Wirklich ändern?":l;
+ return `<div class="card" style="border:2px solid #f0a020"><div class="lbl"><b>⚠️ Bitte prüfen</b></div><p class="mu" style="margin:4px 0 8px">Ein Einzelstein ist nur ein Stein – Karat und Bestand müssen überall gleich sein. Es wird nichts automatisch gelöscht oder geändert. Wenn du willst, kannst du es hier angleichen.</p>
+ ${iss.map(r=>`<div class="rowc"><b style="display:block">${esc(r.t)}</b>${r.pid?`<div style="display:grid;gap:8px;margin-top:8px"><button class="sec sm" data-a="stfixs" data-id="${s.id}" data-v="${r.c}">${esc(fk("stfs"+s.id+"_"+r.c,"Lagerkarte auf "+f3(r.c)+" ct setzen"))}</button><button class="sec sm" data-a="stfixp" data-id="${r.pid}" data-i="${r.i}" data-v="${r.ct}">${esc(fk("stfp"+r.pid+"_"+r.i,"Ware auf "+f3(r.ct)+" ct setzen"))}</button><button class="sec sm" data-a="stpgo" data-id="${r.pid}">Ware öffnen</button></div>`:(r.ps||[]).length?`<div style="display:grid;gap:8px;margin-top:8px">${r.ps.map(id=>{const p=data.prods.find(y=>y.id===id);return p?`<button class="sec sm" data-a="stpgo" data-id="${id}">Ware öffnen: ${esc(p.code)}</button>`:""}).join("")}</div>`:""}</div>`).join("")}</div>`}
+act.lchk=()=>{ui.lchk=!ui.lchk;render()};
+act.lchkgo=()=>{ui.lchk=1;ui.se=null;ui.ap=0;go("lager")};
+act.stfixs=d=>{if(!confirmTap("stfs"+d.id+"_"+d.v))return;const s=data.stock.find(x=>x.id===Number(d.id));if(!s)return;const v=String(Number(d.v)).replace(".",",");s.ct=v;if(ui.se&&ui.se.id===s.id)ui.se.ct=v;syncInit(s);render();toast("Lagerkarte geändert")};
+act.stfixp=d=>{if(!confirmTap("stfp"+d.id+"_"+d.i))return;const p=data.prods.find(x=>x.id===Number(d.id)),i=Number(d.i);if(!p||!p.stones[i])return;const v=String(Number(d.v)).replace(".",",");p.stones[i].qty=v;pRecalc(p);syncStock(p);if(ui.pd&&ui.pd.id===p.id&&ui.pd.stones[i])ui.pd.stones[i].qty=v;render();toast("Ware geändert")};
+act.stpgo=d=>{const p=data.prods.find(x=>x.id===Number(d.id));if(!p)return;ui.lp=null;ui.cp=null;ui.nst=null;ui.pd=openP(p);ui.pnew=false;go("prod")};
 /* ---------- IGI-Zertifikat übernehmen ---------- */
 function igiParse(t){t=String(t||"").replace(/ /g," ");const g=(re)=>{const m=t.match(re);return m?m[1].trim():""};const r={};
  r.no=g(/(?:Report\s*(?:number|No\.?)\s*[\/:]?\s*)(LG\s*\d{6,})/i)||g(/\b(LG\s?\d{8,10})\b/);if(r.no)r.no=r.no.replace(/\s+/g,"");
@@ -4031,6 +4134,7 @@ function rLE(){const s=ui.se,isNew=!data.stock.some(x=>x.id===s.id);
  ${F("Notiz",I("ui.se.note",s.note))}
  <div class="row"><button data-a="ssave">Speichern</button>${isNew&&s.apk&&s.group==="Stein"?`<button class="sec" data-a="ssnext">Speichern &amp; nächster Stein</button>`:""}${isNew?"":`<button class="sec" data-a="sdel">${dl("sdel","Löschen")}</button>`}</div></div>`;
  if(!isNew){
+  h+=stChkCard(data.stock.find(x=>x.id===s.id));
   h+=isSingle(s)?`<div class="card"><div class="lbl">Einzelstein: <b>${esc(singleTxt(s))}</b></div><p class="mu" style="margin:6px 0 0">Der Bestand ergibt sich aus „Karat je Stein“. Wird der Stein in einer Ware verbaut, ist er nicht mehr im Lager.</p></div>`:`<div class="card"><div class="lbl">Bestand: <b>${f3(qtyOf(s.id))} ${UL[s.unit]}</b></div>
   <div class="g2">${F("Menge",N("ui.sb.qty",ui.sb.qty))}${F("Notiz",I("ui.sb.note",ui.sb.note))}</div>${APK().length?F("📥 Zugang gehört zu Ankommenspaket (optional)",S("ui.sb.apk",ui.sb.apk||0,[[0,"– keins –"],...APK().map(g=>[g.id,g.no+(g.pid?" · "+pnm(g.pid):"")])],'data-n="1"')):""}
   <div class="row" style="margin:0"><button data-a="sin">+ Zugang</button><button class="sec" data-a="sout">− Abgang</button></div></div>`;
@@ -4196,7 +4300,7 @@ function mHook(p){const d=ui.pd;if(!d||!p.startsWith("ui.pd."))return;const k=p.
   else if(!String(s.amt||"").trim()||s.mAuto){if(!String(s.mb||"").trim())s.mb=data.mbase||"15";s.mAuto=1;mCalc(s,i);ch=true}}}
  if(/^stones/.test(k))d.steps.forEach((s,i)=>{if(s.type==="Montage"&&s.mAuto){mCalc(s,i);ch=true}});
  if(ch)calcP()}
-function pEdit(p){pEdit0(p);mHook(p);if(/^ui\.pd\.stones\.\d+\.(sid|qty|d2)$/.test(p)){const a=ensureSteps();if(a.length){toast("➕ Automatisch hinzugefügt: "+a.join(", "));ui.rrPend=1}}}
+function pEdit(p){pEdit0(p);mHook(p);{const w=p.match(/^ui\.pd\.stones\.(\d+)\.qty$/);if(w)swUpd(Number(w[1]))}if(/^ui\.pd\.stones\.\d+\.(sid|qty|d2)$/.test(p)){const a=ensureSteps();if(a.length){toast("➕ Automatisch hinzugefügt: "+a.join(", "));ui.rrPend=1}}}
 function ensureSteps(){const d=ui.pd;if(!d)return[];d.steps=d.steps||[];const no=d.stepNo||{},has=t=>d.steps.some(s=>s.type===t),add=[];
  const real=d.stones.filter(s=>s.sid||parse(s.qty)>0);if(!real.length)return add;
  const mk=t=>{d.steps.push({type:t,amt:"",cur:BC(),atelier:"",out:"",in:"",state:"Offen"});pEdit0(`ui.pd.steps.${d.steps.length-1}.type`);mHook(`ui.pd.steps.${d.steps.length-1}.type`);add.push(t)};
@@ -4315,6 +4419,7 @@ ${d.status==="sold"&&d.soldTo?`<div class="card"><b>Verkauft</b><div>an ${esc(pn
  d.stones.forEach((s,i)=>{h+=`<div class="rowc"${s.d2?' style="border-style:dashed"':""}>${s.d2?'<b style="display:block;margin-bottom:6px">💎 D2 (seitlich)</b>':""}${s.sid?"":`<input data-f="ui.sq.${i}" data-u="uSq" value="${esc((ui.sq||{})[i]||"")}" placeholder="🔍 Stein suchen (Nummer, Form, ct, Farbe …)" autocorrect="off" autocomplete="off" spellcheck="false" style="margin-bottom:8px">`}${F("Stein (Lagerartikel)",`<select data-f="ui.pd.stones.${i}.sid" data-n="1" data-r="1" id="ssel_${i}">${sqOpts(i,s.sid)}</select>`)}
   ${F("Steinart / Herkunft",S(`ui.pd.stones.${i}.nat`,s.nat||"",SNAT))}
   <div class="g2">${F("Karat ct",I(`ui.pd.stones.${i}.qty`,s.qty,"z. B. 1,07",'inputmode="decimal" autocomplete="off"'))}${F("Stück",N(`ui.pd.stones.${i}.pcs`,s.pcs))}</div>
+  ${(t=>`<p class="mu" id="sw_${i}" style="margin:-4px 0 8px;color:#f0a020;font-weight:600${t?"":";display:none"}">${esc(t)}</p>`)(swTxt(s))}
   <div class="g2">${F("Preis pro ct",N(`ui.pd.stones.${i}.price`,s.price))}${F("Währung",S(`ui.pd.stones.${i}.cur`,s.cur,CUR))}</div>
   <div class="g2">${F("Art / Form",SX(`ui.pd.stones.${i}.type`,s.type,L_FORM))}${F("Farbe",SX(`ui.pd.stones.${i}.color`,s.color,s.rng?L_COLR:L_COL))}</div>
   <div class="g2">${F("Reinheit",SX(`ui.pd.stones.${i}.clar`,s.clar,s.rng?L_CLARR:L_CLAR))}${F("Schliff",SX(`ui.pd.stones.${i}.cut`,s.cut,L_CUT))}</div>
@@ -4507,7 +4612,7 @@ function rHome(){
  const nS=Object.values(days).reduce((a,d)=>a+d.n,0);
  const dR=Object.keys(days).sort().reverse().slice(0,10).map(k=>[dt(k),String(days[k].n),Object.keys(days[k].r).map(c=>f2(days[k].r[c])+" "+c).join(" + ")||"–"]);
  $("s-home").innerHTML=
-  ocDue()+ocBox()+ocCfd()+ocOrd()+
+  stChkHome()+ocDue()+ocBox()+ocCfd()+ocOrd()+
   box("Kasse","💶",TB(["Währung","Bestand"],bl(cash)),"kasse")+
   box("Bank","🏦",TB(["Währung","Bestand"],bl(bank)),"kasse")+
   box("Lager ohne Barcode","📦",TB(["Artikel","Menge","Feingehalt"],stR),"lager")+
@@ -4571,6 +4676,61 @@ async function xSave2(kind){
   else{const f=new File([blob],name),a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;a.click()}
   toast("Excel bereit")}catch(e){toast("Nicht gespeichert")}}
 act.xl=d=>xSave(d.v);
+/* ---------- 1.79: Export (Verkäufe / Verkaufsnummer / einzelne Waren, optional mit Zertifikaten) ---------- */
+function exSales(){const g={};data.moves.filter(m=>(m.type==="VB"||m.type==="VO")&&m.sno).forEach(m=>{(g[m.sno]=g[m.sno]||{sno:m.sno,date:m.date,pid:m.pid,ms:[]}).ms.push(m);if(String(m.date)<String(g[m.sno].date))g[m.sno].date=m.date});
+ return Object.values(g).sort((a,b)=>String(a.date).localeCompare(String(b.date))||a.sno.localeCompare(b.sno,"de",{numeric:true}))}
+function exItems(s){const L=[],seen=new Set();s.ms.filter(m=>m.type==="VB").forEach(m=>mProds(m).forEach(p=>{if(seen.has(p.id))return;seen.add(p.id);L.push({p,m})}));return L}
+function exPrice(p,m){if(m.saleId){const s=data.sales.find(x=>x.id===m.saleId),l=s&&s.lines.find(l=>l.prod===p.id&&l.k==="VB");if(l)return{v:l.amount,c:s.cur}}
+ return mProds(m).length===1?{v:m.amount,c:m.unit}:null}
+function exCerts(p){const L=[],why=cardNeed(p),seen=new Set();
+ if(why)L.push({cert:"KARTE·"+p.code,type:"Kartenzertifikat ("+why+")",ct:(p.stones||[]).reduce((a,x)=>a+(parse(x.qty)||0),0)});
+ (p.stones||[]).filter(x=>!x.d2&&x.sid).forEach(x=>{const st=data.stock.find(y=>y.id===x.sid);if(st&&st.name&&!seen.has(st.name)){seen.add(st.name);L.push({cert:st.name,type:x.type||st.type||"",ct:parse(x.qty)||parse(st.ct)})}});
+ const ok=data.cfok||{};L.forEach(c=>{c.ok=!!ok[c.cert];const d=(data.cfdue||[]).find(x=>x.cert===c.cert);c.since=d?d.date:""});return L}
+const exOrd=p=>data.orders.find(o=>oItems(o).some(it=>Array.isArray(it.pids)&&it.pids.includes(p.id)));
+function exPick(){const e=ui.ex,A=exSales();if(e.m==="sno")return A.filter(s=>e.sel[s.sno]);const r=perRange(e.per||"all");return A.filter(s=>inR(s.date,r))}
+function exStat(S){let n=0,c=0,g=0;S.forEach(s=>exItems(s).forEach(({p})=>{n++;exCerts(p).forEach(x=>{c++;if(x.ok)g++})}));return{s:S.length,n,c,g,f:c-g}}
+function exList(){const e=ui.ex,q=String(e.q||"").trim().toLowerCase();const L=exSales().reverse().filter(s=>!q||(s.sno+" "+pnm(s.pid)+" "+dt(s.date)).toLowerCase().includes(q)).slice(0,q?200:60);
+ return L.map(s=>{const it=exItems(s),k=it.length||s.ms.reduce((a,m)=>a+(mCnt(m)||0),0),C=it.reduce((a,{p})=>a.concat(exCerts(p)),[]),f=C.filter(x=>!x.ok).length;
+  return `<label class="it" style="cursor:pointer"><div style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-exs="${esc(s.sno)}"${e.sel[s.sno]?" checked":""} style="width:22px;height:22px;flex:none"><div><b>${esc(s.sno)}</b> · ${esc(pnm(s.pid))}<small>${dt(s.date)} · ${k} Stück${C.length?" · 📜 "+(C.length-f)+"/"+C.length+(f?" · "+f+" fehlen":" ✓"):""}</small></div></div></label>`}).join("")||'<p class="mu">Keine Verkäufe gefunden.</p>'}
+function uEx(){const x=$("exl");if(x)x.innerHTML=exList()}
+function rExp(){const e=ui.ex||(ui.ex={m:"all",per:"all",c:true,sel:{},q:""}),S=exPick(),st=exStat(S),nSel=Object.keys(e.sel).filter(k=>e.sel[k]).length;
+ $("s-exp").innerHTML=`<div class="bar"><span>Export</span><span>📤</span></div>
+ <div class="card"><b>1. Was exportieren?</b><div class="tg" style="margin-top:8px">${TG("exm",e.m,[["all","Komplett"],["sno","Verkaufsnummer"],["items","Einzelne Waren"]])}</div>
+ <p class="mu" style="margin:8px 0 0">${e.m==="all"?"Alle Verkäufe: Blatt „Verkäufe“ (je Verkaufsnummer eine Zeile mit Summen) und Blatt „Waren“ (jede verkaufte Ware einzeln).":e.m==="sno"?"Nur die unten angehakten Verkaufsnummern – Blatt „Verkäufe“ und alle Waren darin.":"Jede verkaufte Ware in einer eigenen Zeile – mit Verkaufsnummer, Kunde, Gewicht, Karat, Kosten und Verkaufspreis."}</p></div>
+ ${e.m==="sno"?`<div class="card"><b>2. Verkaufsnummern wählen</b><input data-f="ui.ex.q" data-u="uEx" value="${esc(e.q||"")}" placeholder="Suchen (S2612…, Kunde oder Datum)" style="margin:8px 0" autocorrect="off" autocomplete="off" spellcheck="false"><div id="exl">${exList()}</div>${nSel?`<button class="sec sm" data-a="exclr" style="margin-top:6px">Auswahl leeren (${nSel})</button>`:""}</div>`
+ :`<div class="card"><b>2. Zeitraum</b><div class="chips" style="margin-top:8px">${SPER.map(([v,t])=>`<button class="${(e.per||"all")===v?"":"sec"}" data-a="exper" data-v="${v}">${t}</button>`).join("")}</div></div>`}
+ <div class="card"><b>3. Zertifikate</b><div style="margin-top:8px">${CB("ui.ex.c",e.c,"📜 Zertifikate mitschreiben (wie viele abgegeben, wie viele fehlen)",'data-r="1"')}</div>
+ ${e.c?`<p class="mu" style="margin:6px 0 0">Je Ware und je Verkauf: Anzahl Zertifikate, davon abgegeben und noch fehlend (aus dem Zertifikat-Finder) – plus eigenes Blatt „Zertifikate“ mit jeder Nummer und Status.</p>`:""}</div>
+ <div class="card"><div class="sum"><div><span class="mu">Anzahl Verkäufe</span><b>${st.s}</b></div><div><span class="mu">Anzahl Waren</span><b>${st.n}</b></div>${e.c?`<div><span class="mu">Zertifikate abgegeben</span><b>${st.g} / ${st.c}</b></div>`:""}</div>
+ ${e.c&&st.c?`<p style="margin:8px 0 0">${st.f?`<b style="color:var(--out)">⚠️ ${st.f} ${st.f===1?"Zertifikat fehlt":"Zertifikate fehlen"} noch</b>`:`<b style="color:var(--in)">✓ Alle Zertifikate abgegeben</b>`}</p>`:""}
+ <button data-a="exgo" style="margin-top:10px"${st.s?"":" disabled"}>⬇️ Excel exportieren</button></div>`}
+act.exm=d=>{ui.ex.m=d.v;render()};
+act.exper=d=>{ui.ex.per=d.v;render()};
+act.exclr=()=>{ui.ex.sel={};render()};
+document.addEventListener("change",e=>{const el=e.target;if(!el||!el.dataset||el.dataset.exs===undefined||!ui.ex)return;ui.ex.sel[el.dataset.exs]=el.checked;rExp()});
+function exBuild(S,mode,wc){const r2=v=>Math.round((+v||0)*100)/100,r3=v=>Math.round((+v||0)*1000)/1000,H=a=>a.map(x=>tx(x)),cv=(v,c,u)=>{const n=parse(v);return c===u?n:(cvC(n,c,u)||n)};
+ const SH=[],W=[H(["Verkaufsnr.","Datum","Kunde","Für (Bestellung)","Bestellnr.","Ware-Nr.","Gruppe","Bezeichnung","Status","Gesamtgewicht g","Gold g","Karat (Hauptsteine)","D2 ct","Steine","Kosten","Währung Kosten","Verkaufspreis","Währung",...(wc?["Zertifikate","Anzahl Zertifikate","Abgegeben","Fehlen","Fehlende Zertifikate"]:[])])],
+  V=[H(["Verkaufsnr.","Datum","Kunde","Stück","Einnahme","Währung","Kosten (Wareneinsatz)","Gewinn","Gold g","Gesamtgewicht g","Karat (Hauptsteine)","D2 ct",...(wc?["Zertifikate","Abgegeben","Fehlen","Fehlende Zertifikate"]:[]),"Notiz"])],
+  Z=[H(["Verkaufsnr.","Datum","Kunde","Für (Bestellung)","Ware-Nr.","Zertifikat","Letzte 4","Art","ct","Status","Offen seit"])];
+ const T={n:0,ein:{},cost:{},gold:0,tw:0,ct:0,d2:0,c:0,g:0};
+ S.forEach(s=>{const u=s.ms[0].unit,buyer=pnm(s.pid),it=exItems(s);let cost=0,gold=0,tw=0,ct=0,d2=0,c=0,g=0;const miss=[];
+  it.forEach(({p,m})=>{const pr=exPrice(p,m),C=wc?exCerts(p):[],o=exOrd(p),fo=o&&o.pid!==s.pid?pnm(o.pid):"",f=C.filter(x=>!x.ok);
+   cost+=cv(p.cost,p.cur==="USD"?"USD":"EUR",u);gold+=p.w||0;tw+=pTW(p)||0;ct+=mainCt(p);d2+=d2Ct(p);c+=C.length;g+=C.length-f.length;f.forEach(x=>miss.push(x.cert));
+   W.push([s.sno,dt(s.date),buyer,fo,o?o.no||"":"",p.code,p.grp||"",p.name||"",tx(ST[p.status]||p.status||""),r3(pTW(p))||"",r3(p.w)||"",r3(mainCt(p))||"",r3(d2Ct(p))||"",mainSt(p).map(x=>[x.type,parse(x.qty)?f3(parse(x.qty))+" ct":"",x.color,x.clar].filter(Boolean).join(" ")).join(" + "),r2(p.cost)||"",p.cost?(p.cur||"EUR"):"",pr?r2(pr.v):"",pr?pr.c:"",
+    ...(wc?[C.map(x=>x.cert).join(", "),C.length,C.length-f.length,f.length,f.map(x=>x.cert).join(", ")]:[])]);
+   if(wc)C.forEach(x=>Z.push([s.sno,dt(s.date),buyer,fo,p.code,x.cert,st4(x.cert.replace(/^KARTE·/,"")),tx(x.type),x.ct?r3(x.ct):"",tx(x.ok?"Abgegeben":"Fehlt"),x.since?dt(x.since):""]))});
+  const ein=s.ms.reduce((a,m)=>a+cv(m.amount,m.unit,u),0),n=it.length||s.ms.reduce((a,m)=>a+(mCnt(m)||0),0);
+  V.push([s.sno,dt(s.date),buyer,n,r2(ein),u,it.length?r2(cost):"",it.length?r2(ein-cost):"",r3(gold)||"",r3(tw)||"",r3(ct)||"",r3(d2)||"",...(wc?[c,g,c-g,miss.join(", ")]:[]),[...new Set(s.ms.map(m=>m.note).filter(Boolean))].join(" | ")]);
+  T.n+=n;T.ein[u]=(T.ein[u]||0)+ein;if(it.length)T.cost[u]=(T.cost[u]||0)+cost;T.gold+=gold;T.tw+=tw;T.ct+=ct;T.d2+=d2;T.c+=c;T.g+=g});
+ Object.keys(T.ein).forEach((u,i)=>V.push([i?"":tx("Summe"),"",i?"":S.length+" "+tx("Verkäufe"),i?"":T.n,r2(T.ein[u]),u,T.cost[u]!=null?r2(T.cost[u]):"",T.cost[u]!=null?r2(T.ein[u]-T.cost[u]):"",i?"":r3(T.gold),i?"":r3(T.tw),i?"":r3(T.ct),i?"":r3(T.d2),...(wc?(i?["","","",""]:[T.c,T.g,T.c-T.g,""]):[]),""]));
+ if(W.length>1)W.push([tx("Summe"),"","","","","",W.length-1+" "+tx("Waren"),"","",r3(T.tw),r3(T.gold),r3(T.ct),r3(T.d2),"","","","","",...(wc?["",T.c,T.g,T.c-T.g,""]:[])]);
+ const SN={en:["Sales","Items","Certificates"],tr:["Satışlar","Ürünler","Sertifikalar"]}[lang]||["Verkäufe","Waren","Zertifikate"];
+ if(mode!=="items")SH.push([SN[0],V]);SH.push([SN[1],W]);if(wc)SH.push([SN[2],Z]);return SH}
+act.exgo=async()=>{const e=ui.ex,S=exPick();if(!S.length){toast("Keine Verkäufe gewählt");return}
+ const an=ui.anon;ui.anon=false;let SH;try{SH=exBuild(S,e.m,!!e.c)}finally{ui.anon=an}
+ const lab=e.m==="sno"?(S.length===1?S[0].sno:S.length+"_Verkaeufe"):((e.m==="items"?"Waren_einzeln":"Verkaeufe_komplett")+"_"+((SPER.find(x=>x[0]===(e.per||"all"))||[,""])[1]).replace(/\s+/g,"_"));
+ const name=(data.user||"Export")+"_"+lab+".xlsx";
+ try{const blob=xlsx(SH),d=await claude.use("downloads");if(d)await d.save({filename:name,data:blob});else{const f=new File([blob],name),a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;a.click()}toast("Excel bereit")}catch(err){toast("Nicht gespeichert")}};
 const SECQ=["Wie heißt dein Vater?","Wie lautet der Mädchenname deiner Mutter?","In welcher Stadt bist du geboren?","Wie hieß dein erstes Haustier?","Wie hieß deine erste Schule?","Wie heißt dein bester Freund aus der Kindheit?","Was ist dein Lieblingsessen?","In welcher Straße bist du aufgewachsen?"];
 act.p3on=()=>{const f=ui.p3;if(f.a!==pw){toast("Aktuelles Passwort stimmt nicht");return}
  const q=[1,2].map(n=>f["q"+n]==="__own"?String(f["o"+n]||"").trim():f["q"+n]);

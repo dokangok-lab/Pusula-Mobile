@@ -1,10 +1,16 @@
-Pusula Mobile – Update 1.77 (Komplettpaket)
+Pusula Mobile – Update 1.79 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.77.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.79.
 
 Änderungen:
+
+1.79 (11.12.2026)
+  - Neu unter Mehr: 📤 Export – Verkäufe als Excel-Tabelle: „Komplett“ (alle Verkäufe im gewählten Zeitraum: Blatt „Verkäufe“ je Verkaufsnummer mit Einnahme, Kosten, Gewinn, Gold, Karat und Summen + Blatt „Waren“), „Verkaufsnummer“ (nur angehakte Verkaufsnummern) oder „Einzelne Waren“ (jede verkaufte Ware eine Zeile mit Verkaufsnummer, Kunde, Gewicht, Karat, Steinen, Kosten und Verkaufspreis); Auswahl „📜 Zertifikate mitschreiben“: je Ware und je Verkauf Anzahl Zertifikate, wie viele abgegeben und wie viele noch fehlen (mit den fehlenden Nummern) plus eigenes Blatt „Zertifikate“ mit Status je Nummer
+
+1.78 (06.12.2026)
+  - Lager: neue Prüfung für Einzelsteine – passen Karat der Lagerkarte und Karat in der Ware nicht zusammen (z. B. Karte 2,02 ct, Ware 2,03 ct → Bestand −0,01 ct) oder steckt derselbe Stein in mehreren Waren, erscheint „⚠️ Bitte prüfen“ (Übersicht, Lager-Liste mit Filter „Nur diese zeigen“, Lagerkarte und in der Fertigung direkt beim Stein); es wird nichts automatisch gelöscht oder geändert – auf der Lagerkarte kannst du per Tipp die Karte oder die Ware angleichen oder die Ware öffnen
 
 1.77 (05.12.2026)
   - Gold-Paket: Feingold wird jetzt je Teil gerundet/abgeschnitten (wie beim Händler) und dann addiert – die Summe passt damit zur eigenen Rechnung; je Teil gibt es das Feld „Feingold g (änderbar)“ zum direkten Eintragen (leer machen = wieder rechnen); darunter steht die Rechnung mit allen 4 Stellen
@@ -392,3 +398,209 @@ Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.77.
 
 0.61 (13.11.2026)
   - Neues Logo: Kontobuch mit Kompass (App-Symbol und Anmeldeseite)
+
+0.60 (12.11.2026)
+  - Zwischenspeichern: Datei speichern, ohne die App zu leeren (in den Einstellungen und unter „Mehr“), mit Zeitpunkt der letzten Sicherung
+
+0.59 (12.11.2026)
+  - Werkstatt: Zwischenschritte (z. B. „Etikett muss gedruckt werden“, „Wird gerade gemacht“) frei wählbar und erweiterbar, mit Notiz; Verlauf mit Datum und Uhrzeit für jede Änderung; Optionen in den Einstellungen verwalten
+
+0.58 (12.11.2026)
+  - Werkstatt: neuer Status „📦 Abholbereit“ mit eigenem Knopf (dann „✓ Abgeholt“ oder „Wieder in Arbeit“); eigener Filter; abholbereite Pakete oben in „Fristen“ der Übersicht; Anzeige im Lager und in der Fertigung
+
+0.57 (12.11.2026)
+  - Übersicht „Verkäufe“: auch Verkäufe aus Konten (Verkauf mit/ohne Barcode) werden gezählt
+  - „Fertige Ware: Gold“: Feingehalt 0,585 wird erkannt, Ware ohne Feingehalt steht unter „ohne Angabe“
+
+0.56 (12.11.2026)
+  - Warenliste zeigt die Steine mit voller Steinnummer (z. B. 💎 Oval 1,07 ct CVD LG82923732); Auswahllisten in Bestellung, Verkauf und Werkstatt zeigen Steinform, Karat und Nummer; Suche findet Ware auch über die Steinnummer
+
+0.55 (12.11.2026)
+  - Kunden-Chiffre: jede Person bekommt automatisch eine Nummer (K0001 …, Kürzel änderbar, Chiffre auch selbst änderbar); groß in der Personenkarte, in Auswahllisten und Suche; beim Teilen „Nur Chiffre statt Kundendaten“; Diskret-Modus zeigt in Listen nur die Chiffre
+
+0.54 (12.11.2026)
+  - Neu unter „Mehr“: Werkstatt – Pakete mit fortlaufender Nummer (P0001, Kürzel änderbar), Werkstatt, Arbeit (Montage, Polieren …), für wen / Bestellung, Frist; Inhalt aus Steinen, Waren, Gold/Material oder Sonstigem mit Summe; Status „In Werkstatt“ / „Zurück“; Anzeige 🔧 im Lager und in der Fertigung; WhatsApp an die Werkstatt; Excel-Blatt
+
+0.53 (11.11.2026)
+  - Statt 3-fach Passwort: zwei Sicherheitsfragen (z. B. „Wie heißt dein Vater?“, auch eigene Fragen) – beim Öffnen werden Passwort und beide Antworten verlangt; Groß-/Kleinschreibung egal
+
+0.52 (11.11.2026)
+  - Einstellungen: 3-fach Passwort (ein-/ausschaltbar) – die Datei öffnet sich nur mit allen drei Passwörtern; beim Laden werden Passwort 2 und 3 abgefragt
+
+0.51 (11.11.2026)
+  - Kontobuch: Einnahmen, Ausgaben und Saldo getrennt in USD und EUR; Gesamtsaldo umgerechnet darunter
+
+0.50 (11.11.2026)
+  - Bestellung teilen: „💬 WhatsApp“ (Text), „💬 WhatsApp an Kunde“ (wenn Telefon hinterlegt), „📤 Teilen + Fotos“ über das iPhone-Teilen-Menü; Option „Ohne Kundendaten“ für die Werkstatt
+
+0.49 (11.11.2026)
+  - Bestellung: Lieferung je Position eintragen – fertige Ware wählen oder ohne Barcode mit Stückzahl und Notiz; „Geliefert X von Y · noch Z offen“
+  - Eigene Notiz je Position (z. B. Ringgröße, Gravur)
+
+0.48 (11.11.2026)
+  - Bestellung: Feld „Modell“ (z. B. Tiffany Style) als Auswahl; eigene Modelle direkt in der Bestellung (➕ Neues Modell) oder in den Einstellungen hinzufügen und entfernen
+
+0.47 (11.11.2026)
+  - Bestellungen bearbeiten: Positionen ändern, hinzufügen oder entfernen, Anzahl, Notiz, Datum, Frist, Anhänge und Person nachträglich anpassen; Zuordnungen bleiben erhalten
+
+0.46 (11.11.2026)
+  - Bestellungen: fertige Ware je Position zuordnen (in der aufgeklappten Bestellung oder beim „Verkauf mit Barcode“ in Konten); Anzeige „noch X Stück offen“; vollständige Bestellung wird automatisch erledigt; Warenliste zeigt 📋 Bestellnummer
+
+0.45 (11.11.2026)
+  - Bar- und Überweisungsbuchungen in Konten und Verkauf landen automatisch im Kontobuch (Ziel-Kontobuch für Bar und Überweisung einstellbar, 🔗 markiert)
+  - Kontobuch: Übertragung zwischen Kontobüchern (z. B. Hauptbuch → SAFE); zählt im Hauptbuch (alle) nicht als Einnahme/Ausgabe
+
+0.44 (11.11.2026)
+  - Fahrzeuge: Termine TÜV/HU, Inspektion, Ölwechsel (Datum/km), Kfz-Steuer und Versicherung (Betrag + Fälligkeit); Kosten direkt am Fahrzeug buchen – ins Hauptbuch, ein bestehendes oder ein eigenes Kontobuch; nächster Termin wird automatisch gesetzt; Fahrzeugtermine in „Fristen“
+  - Knopf-Leisten (Kontobücher, Lager-Gruppen) brechen um statt seitlich zu wischen
+
+0.43 (11.11.2026)
+  - Neu unter „Mehr“: Fahrtenbuch – Fahrzeuge mit Kennzeichen, Kraftstoff, Ø-Verbrauch und Preis pro Liter; Fahrten mit Start/Ziel (aktueller Standort, Adresse oder gespeicherte Person), Route in Karten öffnen, km, Hin und zurück; Liter und Kosten werden berechnet; Monatssumme; Excel-Blatt
+
+0.42 (11.11.2026)
+  - Bestellung: Steinform (Radiant, Oval …) als Auswahl
+  - Fristen: 2 Wochen, 3 Wochen, 1 Monat oder eigenes Datum – bei Bestellungen und bei Geld-Buchungen in Konten; Anzeige „in X Tg.“ / „überfällig“, Box „Fristen“ in der Übersicht; aktive Bestellungen nach Frist sortiert
+
+0.41 (11.11.2026)
+  - Bestellungen: Anhänge – Foto mit Kamera, Bilder oder PDF (z. B. gescannte Dokumente); auch nachträglich in der aufgeklappten Bestellung; antippen zum Ansehen
+
+0.40 (11.11.2026)
+  - Untere Leiste: „☰ Mehr“ statt Kontobuch – dort Kontobuch, Notizen, Bestellungen, Einstellungen
+  - Neu: Notizen (Titel, Text, anheften, suchen); im Excel-Export als eigenes Blatt
+
+0.39 (11.11.2026)
+  - Kontobuch: Währung je Eintrag wählbar (EUR oder USD); Summen in der Hauptwährung, Fremdwährung zum Kurs am Buchungstag; Kasse in der Übersicht getrennt nach Währung
+
+0.38 (11.11.2026)
+  - Personenauswahl: neben dem Namen steht die Firma (Juwelier), sonst die Stadt
+
+0.37 (11.11.2026)
+  - Fertigung: nach „Fertigstellen“ springt die App zur Warenliste, die fertige Ware ist grün markiert
+
+0.36 (11.11.2026)
+  - Warenliste, Lager und Verkauf zeigen das Gesamtgewicht (Gold + Steine); Goldgewicht steht in Klammern; Excel mit beiden Spalten
+
+0.35 (11.11.2026)
+  - Fertigung: Gesamtgewicht (Gold + Steine); Steingewicht = Karat × 0,2 g. Goldgewicht eingetragen → Gesamtgewicht rechnet sich; Gesamtgewicht eingetragen → Goldgewicht rechnet sich
+
+0.34 (11.11.2026)
+  - Lager: bei verbauten Einzelsteinen steht die Kurznummer der Ware (z. B. RNG1) unter „verbaut“
+
+0.33 (11.11.2026)
+  - Fertigung: Arbeitsschritt (Vorgang) per Auswahl – Guss, Fassen, Polieren, Rhodinieren, Vergolden, Löten, Montage, Größe ändern, Gravur, Reparatur u. a., oder selbst eingeben
+
+0.32 (11.11.2026)
+  - Karat wieder frei eintippen (Zahlentastatur, z. B. 1,07); Farbe nur noch als Buchstabe (D–Z, Fancy)
+
+0.31 (10.11.2026)
+  - Steine: Art/Form, Farbe, Reinheit, Schliff und Karat als iPhone-Auswahl (mit „Andere … selbst eingeben“)
+  - Einzelstein: Bestand kommt automatisch aus „Karat je Stein“; nach dem Verbauen steht „Verbaut in …“ statt Minusbestand; verbaute Einzelsteine erscheinen nicht mehr zur Auswahl
+  - Bestellung mit mehreren Positionen (z. B. 10× 1 ct + 2× 2 ct), Menge gesamt; Bestellung antippen zeigt alle Positionen
+  - Neuer Artikel „Ring mit Seitensteinen“
+
+0.30 (10.11.2026)
+  - Steinart kurz: nur noch Echt, CVD oder HPHT (alte Einträge werden automatisch umbenannt)
+
+0.29 (10.11.2026)
+  - Steinart / Herkunft: Natürlich, Labor (CVD), Labor (HPHT), Moissanit, Zirkonia, Farbstein u. a. – im Lager, in der Fertigung (automatisch übernommen) und in Bestellungen
+
+0.28 (10.11.2026)
+  - Steine nach 4C-Tabelle: Farbe D–Z mit Gruppen, Reinheit IF bis I3, Schliff mit Ideal (Hearts & Arrows), Standard-Karat 0,05–3,00 als Vorschlag; ungefährer Durchmesser (rund) wird angezeigt
+
+0.27 (10.11.2026)
+  - Lager: Steinkarten mit Art/Form (z. B. Radiant), Farbe (z. B. F), Reinheit (z. B. VVS2), Schliff und Karat je Stein, mit Auswahlvorschlägen; in der Fertigung werden diese Werte beim Auswählen des Steins automatisch übernommen; Excel-Export erweitert
+
+0.26 (10.11.2026)
+  - Hauptwährung Euro oder US-Dollar (bei neuem Benutzer wählbar, danach in den Einstellungen, solange keine Daten); Gold und zweite Währung werden entsprechend gerechnet
+  - Kursabruf: „Abgleich“ (+/− je g) wird beim Abruf zum Goldkurs addiert, zum Angleichen an den eigenen Vergleichskurs
+
+0.25 (10.11.2026)
+  - Einstellungen: Passwort ändern (aktuelles Passwort prüfen, neues zweimal eingeben)
+
+0.24 (10.11.2026)
+  - App heißt jetzt „Pusula Mobile“ (Titel, Startbildschirm, Symbolname)
+
+0.23 (10.11.2026)
+  - Kein Zoomen mehr durch Doppeltippen
+
+0.22 (10.11.2026)
+  - Kurse online holen (Gold und USD, Spot von xaus.com) mit Bestätigung, optional automatisch beim Öffnen; ohne Internet bleibt der letzte Kurs mit Hinweis stehen
+  - Kopfzeile: „Speichern & Beenden“ bricht nicht mehr um
+
+0.21 (10.11.2026)
+  - Konten: „Navigieren“ (Apple Karten, Google Maps, Waze) und „Kontakt teilen“ (Name, Adresse, Telefon per Teilen-Menü oder Kopieren)
+
+0.20 (10.11.2026)
+  - Bestellung: Goldfarbe Nur Gelb / Nur Weiß / 50 : 50 / Eigene Angabe (Gelb eintragen, Weiß wird automatisch ergänzt); Anzeige z. B. „3× Gelb + 2× Weiß“
+
+0.19 (10.11.2026)
+  - Bestellnummern automatisch: Kürzel + Jahr + Monat + Zähler (z. B. B2611001), Kürzel änderbar, Nummer überschreibbar
+
+0.18 (10.11.2026)
+  - Fertigung: Foto je Ware (aus Fotos/Dateien, wird verkleinert, Transparenz bleibt erhalten); Vorschaubild in der Warenliste
+
+0.17 (10.11.2026)
+  - Untere Leiste sitzt tiefer am Bildschirmrand
+
+0.16 (10.11.2026)
+  - Bestellungen: in Konten dritte Option „Bestellung“ (Artikel, Metall, Feingehalt, Steingröße in ct, Anzahl); neue Seite „Bestellungen“ (📋 oben und in der Übersicht) mit Aktiv grün, Erledigt rot, aktive zuerst
+
+0.15 (10.11.2026)
+  - Kontobuch: mehrere Kontobücher (z. B. Personalkosten, Auslagen); das Hauptbuch zeigt alles; Excel-Export mit Spalte Kontobuch
+
+0.14 (10.11.2026)
+  - Fertigung: Metallzeile mit „Arbeit in Gold“ (z. B. 585 + 115 = 700 fein) und „Zuschlag pro g“; Preis je Gramm wird angezeigt
+
+0.13 (10.11.2026)
+  - Konten: „Verkauf mit Barcode“ (Ware aus der Liste wählen, Preis automatisch) und „Verkauf ohne Barcode“ (optional mit Lagerabbuchung); verkaufte Ware bleibt in der Liste mit „verkauft an … am …“
+
+0.12 (10.11.2026)
+  - Einstellungen: Excel-Export (.xlsx) – Lagertabelle (Lager + Fertige Ware) oder Alles (zusätzlich Konten, Buchungen, Kontobuch)
+
+0.11 (10.11.2026)
+  - Übersicht: Tipp auf den lila Balken öffnet den passenden Bereich (Kasse, Bank, Lager, Fertigware, Konten)
+
+0.10 (10.11.2026)
+  - Personen mit Details: Typ, Firma, Land, Stadt, Adresse, Telefon, Notiz; Personensuche; Offene Konten in der Übersicht
+
+0.09 (10.11.2026)
+  - Suche findet Nummern auch ohne Nullen (YZD178 findet YZD0000178); Nummernsuche auch beim Verkauf
+
+0.08 (10.11.2026)
+  - Eigene Nummern-Kürzel pro Gruppe (z. B. YZD statt RNG), direkt in der Ware und in den Einstellungen änderbar
+
+0.07 (10.11.2026)
+  - Sprachauswahl in den Einstellungen: Deutsch, Englisch, Türkisch (mit Flaggen)
+  - Menü-Tasten reagieren jetzt auf Antippen
+
+0.06 (10.11.2026)
+  - Neue Startseite „Übersicht“: Offene Position, Kasse, Bank, Lager ohne Barcode, fertige Gold- und Sonderware, Verkäufe nach Zeitraum
+  - „Kasse“ heißt jetzt „Kontobuch“ und ist nicht mehr die erste Seite
+  - Menüleiste überarbeitet (schwebend, besser antippbar); Einstellungen über ⚙️ oben
+
+0.05 (10.11.2026)
+  - Verkauf: Kunde wählen, Verkauf mit/ohne Barcode, Einkauf, Zahlungen, Rabatt, Rückgabe
+  - Jeder Verkauf landet automatisch im Konto der Person (ein Verlauf, keine Doppeleingabe)
+  - Verkaufte Ware wird automatisch als „Verkauft“ markiert; Verkaufsliste mit Löschen
+
+0.04 (10.11.2026)
+  - Fertigung: eigene Ware mit automatischer Nummer und Haken „Nummer überschreiben“
+  - Metall, Steine und Arbeitsschritte (Arbeit, Politur …) mit automatischer Kostenberechnung
+  - Verkaufs- und Etikettenpreis per Multiplikator oder Handeingabe
+  - Fertigstellen bucht Metall und Steine vom Lager ab
+
+0.03 (10.11.2026)
+  - Lager: Lagerkarten für Gold, Altgold, Steine und Sonderware mit Nummer; Bestand buchen mit Verlauf; Feingold-Summe
+  - Konten: Vorgangs-Tasten (Goldeingang, Bareinzug …), Risikostatus und Saldo je Währung
+  - Neues Design im Stil der Vorlage: Menüleiste unten, violette Kopfleisten
+  - Kursleiste mit Kauf/Verkauf (Tippen zum Ändern)
+
+0.02 (10.11.2026)
+  - Passwort: Datei wird verschlüsselt gespeichert und nur mit Passwort geladen
+  - Konten mit Verlauf
+  - Kursleiste oben mit Handeingabe
+  - Einstellungen mit Update-Historie, Versionsnummer x.xx
+
+0.01 (10.11.2026)
+  - Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht
+  - Speichern und Laden als Datei pro Benutzer
