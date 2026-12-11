@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.81 (Komplettpaket)
+Pusula Mobile – Update 1.82 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.81.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.82.
 
 Änderungen:
+
+1.82 (11.12.2026)
+  - Export verbessert: 👤 Kundensicht – eigenen Namen und Anschrift nur für dieses Dokument eintragen (der gespeicherte Name bleibt unverändert); Firmenname im PDF änderbar; Warenübersicht zeigt jetzt den Verkaufspreis (nicht verkaufte Waren: Etikettpreis, mit Hinweis; wählbar auch Etikettpreis oder ohne Preis); in unserer Sicht steht der Verkaufspreis groß, der Etikettpreis nur klein darunter; PDF/Excel wird nicht mehr in einer eigenen Seite geöffnet: am iPhone öffnet sich direkt „Teilen“ (In Dateien sichern, WhatsApp, Mail, AirDrop …), am Laptop wird die Datei heruntergeladen – zusätzlich Knöpfe „📤 Teilen“ und „⬇️ Herunterladen“
 
 1.81 (11.12.2026)
   - Export: neu „📄 PDF“ neben Excel – von der App selbst erstellt (offline, ohne anderes Programm); neu „Ansicht“: 🔒 Unsere Sicht (Verkaufsbericht bzw. Warenliste mit Kosten, Gewinn, Marge, Etikettpreis, anteiligen Paketpreisen und Zertifikat-Status) oder 👤 Kundensicht mit Auswahl 🧾 Rechnungsübersicht (Käufe je Verkaufsnummer mit Preisen, „im Paket“ + echter Paketpreis, Gesamtsumme, Zertifikate übergeben/folgt – ohne Kosten und Gewinn) oder 💍 Warenübersicht (nur Waren mit Gold, Steinen, Karat, Gramm, Zertifikat und Wert); Kundensicht auch als Excel; bei „Komplett“ jetzt Kunde wählbar; Firmenzeile für das PDF (z. B. Adresse · Telefon) eintragbar
