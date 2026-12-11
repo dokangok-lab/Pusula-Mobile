@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.80";
+const VER="1.81";
 const HIST=[
+ ["1.81","11.12.2026",["Export: neu „📄 PDF“ neben Excel – von der App selbst erstellt (offline, ohne anderes Programm); neu „Ansicht“: 🔒 Unsere Sicht (Verkaufsbericht bzw. Warenliste mit Kosten, Gewinn, Marge, Etikettpreis, anteiligen Paketpreisen und Zertifikat-Status) oder 👤 Kundensicht mit Auswahl 🧾 Rechnungsübersicht (Käufe je Verkaufsnummer mit Preisen, „im Paket“ + echter Paketpreis, Gesamtsumme, Zertifikate übergeben/folgt – ohne Kosten und Gewinn) oder 💍 Warenübersicht (nur Waren mit Gold, Steinen, Karat, Gramm, Zertifikat und Wert); Kundensicht auch als Excel; bei „Komplett“ jetzt Kunde wählbar; Firmenzeile für das PDF (z. B. Adresse · Telefon) eintragbar"]],
  ["1.80","11.12.2026",["Export verbessert: „Waren auswählen“ – einzelne Waren selbst anhaken (Filter Verkauft / Im Lager / Alle, Suche nach Nummer, „Alle angezeigten anhaken“) und nur diese mit Karat, Gramm, Gold, Steinen, Kosten, Verkaufspreis und Etikettpreis exportieren; bei „Komplett“ und „Verkaufsnummer“ neue Option „📋 Waren einzeln unter jedem Verkauf aufschreiben“ – im Blatt „Verkäufe“ steht unter jedem Verkauf jede Ware mit Karat, Gramm, Verkaufspreis und Etikettpreis; wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Preis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert; neue Spalte Etikettpreis überall"]],
  ["1.79","11.12.2026",["Neu unter Mehr: 📤 Export – Verkäufe als Excel-Tabelle: „Komplett“ (alle Verkäufe im gewählten Zeitraum: Blatt „Verkäufe“ je Verkaufsnummer mit Einnahme, Kosten, Gewinn, Gold, Karat und Summen + Blatt „Waren“), „Verkaufsnummer“ (nur angehakte Verkaufsnummern) oder „Einzelne Waren“ (jede verkaufte Ware eine Zeile mit Verkaufsnummer, Kunde, Gewicht, Karat, Steinen, Kosten und Verkaufspreis); Auswahl „📜 Zertifikate mitschreiben“: je Ware und je Verkauf Anzahl Zertifikate, wie viele abgegeben und wie viele noch fehlen (mit den fehlenden Nummern) plus eigenes Blatt „Zertifikate“ mit Status je Nummer"]],
  ["1.78","06.12.2026",["Lager: neue Prüfung für Einzelsteine – passen Karat der Lagerkarte und Karat in der Ware nicht zusammen (z. B. Karte 2,02 ct, Ware 2,03 ct → Bestand −0,01 ct) oder steckt derselbe Stein in mehreren Waren, erscheint „⚠️ Bitte prüfen“ (Übersicht, Lager-Liste mit Filter „Nur diese zeigen“, Lagerkarte und in der Fertigung direkt beim Stein); es wird nichts automatisch gelöscht oder geändert – auf der Lagerkarte kannst du per Tipp die Karte oder die Ware angleichen oder die Ware öffnen"]],
@@ -926,6 +927,77 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Gesamtsumme ~ Total ~ Genel toplam
+Käufe ~ Purchases ~ Alımlar
+Zeitraum ~ Period ~ Dönem
+Export: neu „📄 PDF“ neben Excel – von der App selbst erstellt (offline, ohne anderes Programm); neu „Ansicht“: 🔒 Unsere Sicht (Verkaufsbericht bzw. Warenliste mit Kosten, Gewinn, Marge, Etikettpreis, anteiligen Paketpreisen und Zertifikat-Status) oder 👤 Kundensicht mit Auswahl 🧾 Rechnungsübersicht (Käufe je Verkaufsnummer mit Preisen, „im Paket“ + echter Paketpreis, Gesamtsumme, Zertifikate übergeben/folgt – ohne Kosten und Gewinn) oder 💍 Warenübersicht (nur Waren mit Gold, Steinen, Karat, Gramm, Zertifikat und Wert); Kundensicht auch als Excel; bei „Komplett“ jetzt Kunde wählbar; Firmenzeile für das PDF (z. B. Adresse · Telefon) eintragbar ~ Export: new “📄 PDF” next to Excel – created by the app itself (offline, no other program); new “View”: 🔒 Our view (sales report or item list with costs, profit, margin, label price, proportional package prices and certificate status) or 👤 Customer view with choice 🧾 Invoice overview (purchases per sale number with prices, “in package” + real package price, total, certificates handed over/to follow – without costs and profit) or 💍 Item overview (only items with gold, stones, carat, grams, certificate and value); customer view also as Excel; “Complete” now lets you choose a customer; company line for the PDF (e.g. address · phone) can be entered ~ Dışa aktarma: Excel’in yanında yeni „📄 PDF“ – uygulamanın kendisi oluşturur (çevrimdışı, başka program gerekmez); yeni „Görünüm“: 🔒 Bizim görünüm (maliyet, kâr, marj, etiket fiyatı, orantılı paket fiyatları ve sertifika durumuyla satış raporu veya ürün listesi) veya 👤 Müşteri görünümü, seçenekli: 🧾 Fatura özeti (satış numarası başına fiyatlarla alımlar, „pakette“ + gerçek paket fiyatı, genel toplam, sertifikalar verildi/gelecek – maliyet ve kâr olmadan) veya 💍 Ürün listesi (sadece altın, taşlar, karat, gram, sertifika ve değerle ürünler); müşteri görünümü Excel olarak da; „Tamamı“nda artık müşteri seçilebilir; PDF için firma satırı (ör. adres · telefon) girilebilir
+Alle Verkäufe im Zeitraum (wahlweise nur von einem Kunden). ~ All sales in the period (optionally only from one customer). ~ Dönemdeki tüm satışlar (istersen sadece bir müşterinin).
+Nur die unten angehakten Verkaufsnummern. ~ Only the sale numbers ticked below. ~ Sadece aşağıda işaretlenen satış numaraları.
+Du hakst einzelne Waren an (verkauft oder im Lager) – nur diese werden aufgeschrieben. ~ You tick single items (sold or in stock) – only these are listed. ~ Tek tek ürünleri işaretlersin (satılmış veya depoda) – sadece bunlar yazılır.
+2. Zeitraum und Kunde ~ 2. Period and customer ~ 2. Dönem ve müşteri
+– alle Kunden – ~ – all customers – ~ – tüm müşteriler –
+3. Format und Ansicht ~ 3. Format and view ~ 3. Biçim ve görünüm
+Unsere Sicht ~ Our view ~ Bizim görünüm
+Kundensicht ~ Customer view ~ Müşteri görünümü
+Rechnungsübersicht ~ Invoice overview ~ Fatura özeti
+Warenübersicht ~ Item overview ~ Ürün listesi
+Kundensicht bei ausgewählten Waren: ~ Customer view for selected items: ~ Seçilen ürünlerde müşteri görünümü:
+nur die Waren mit ihren Angaben und ihrem Wert. ~ only the items with their details and value. ~ sadece ürünler, bilgileri ve değerleriyle.
+Alles, was für uns wichtig ist: Kosten, Gewinn, Marge, Etikettpreis, anteilige Paketpreise, Zertifikat-Status. ~ Everything that matters to us: costs, profit, margin, label price, proportional package prices, certificate status. ~ Bizim için önemli olan her şey: maliyet, kâr, marj, etiket fiyatı, orantılı paket fiyatları, sertifika durumu.
+Für den Kunden: seine Käufe je Verkaufsnummer mit Preisen, Paketpreis und Gesamtsumme – ohne Kosten, Gewinn und interne Notizen. ~ For the customer: his purchases per sale number with prices, package price and total – without costs, profit and internal notes. ~ Müşteri için: satış numarası başına fiyatlar, paket fiyatı ve genel toplamla alımları – maliyet, kâr ve iç notlar olmadan.
+Für den Kunden: nur die Waren mit Angaben (Gold, Steine, Karat, Gramm, Zertifikat) und ihrem Wert (Etikettpreis) – ohne Kosten und Verkaufsdaten. ~ For the customer: only the items with details (gold, stones, carat, grams, certificate) and their value (label price) – without costs and sales data. ~ Müşteri için: sadece bilgileriyle (altın, taşlar, karat, gram, sertifika) ve değeriyle (etiket fiyatı) ürünler – maliyet ve satış bilgisi olmadan.
+Firmenzeile im PDF (unter dem Namen, z. B. Adresse · Telefon) ~ Company line in the PDF (below the name, e.g. address · phone) ~ PDF’te firma satırı (ismin altında, ör. adres · telefon)
+z. B. Schmuck & Diamanten · Tel. … ~ e.g. Jewellery & Diamonds · Tel. … ~ ör. Mücevher & Pırlanta · Tel. …
+4. Optionen ~ 4. Options ~ 4. Seçenekler
+📜 Zertifikate mitschreiben (Nummern, übergeben / folgt) ~ 📜 Include certificates (numbers, handed over / to follow) ~ 📜 Sertifikaları ekle (numaralar, verildi / gelecek)
+Wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Verkaufspreis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert. In der Kundensicht steht stattdessen „im Paket“ und der echte Paketpreis. ~ If several items were sold as a package for one total, the sale price per item is split proportionally by label price and marked “proportional (package)”. The customer view shows “in package” and the real package price instead. ~ Birden fazla ürün paket olarak tek toplam fiyata satıldıysa, ürün başına satış fiyatı etiket fiyatına göre orantılı bölünür ve „orantılı (paket)“ olarak işaretlenir. Müşteri görünümünde bunun yerine „pakette“ ve gerçek paket fiyatı yazar.
+ℹ️ Mehrere Kunden enthalten – im Kopf steht dann kein Kundenname. Tipp: oben einen Kunden wählen. ~ ℹ️ Several customers included – the header then shows no customer name. Tip: choose a customer above. ~ ℹ️ Birden fazla müşteri var – başlıkta müşteri adı olmaz. İpucu: yukarıda bir müşteri seç.
+Mehrere Kunden enthalten – im Kopf steht dann kein Kundenname. Tipp: oben einen Kunden wählen. ~ Several customers included – the header then shows no customer name. Tip: choose a customer above. ~ Birden fazla müşteri var – başlıkta müşteri adı olmaz. İpucu: yukarıda bir müşteri seç.
+⬇️ PDF erstellen ~ ⬇️ Create PDF ~ ⬇️ PDF oluştur
+PDF erstellen ~ Create PDF ~ PDF oluştur
+PDF wird erstellt … ~ Creating PDF … ~ PDF oluşturuluyor …
+Excel wird erstellt … ~ Creating Excel … ~ Excel oluşturuluyor …
+PDF bereit ~ PDF ready ~ PDF hazır
+Fehler beim Erstellen ~ Error while creating ~ Oluşturulurken hata
+Verkaufsbericht ~ Sales report ~ Satış raporu
+Warenliste ~ Item list ~ Ürün listesi
+Buchführung ~ Bookkeeping ~ Muhasebe
+Seite # von # ~ Page # of # ~ Sayfa # / #
+Etikett ~ Label ~ Etiket
+Wareneinsatz ~ Cost of goods ~ Mal bedeli
+Marge ~ margin ~ marj
+fehlen noch ~ still missing ~ hâlâ eksik
+alle abgegeben ~ all handed over ~ hepsi verildi
+ohne Barcode ~ without barcode ~ barkodsuz
+keine Warendaten ~ no item data ~ ürün bilgisi yok
+Noch abzugebende Zertifikate ~ Certificates still to hand over ~ Verilecek sertifikalar
+offen seit ~ open since ~ şu tarihten beri açık
+mehrere Waren wurden zu einem Gesamtbetrag verkauft – der Preis je Ware ist nach Etikettpreis aufgeteilt. ~ several items were sold for one total – the price per item is split by label price. ~ birden fazla ürün tek toplam fiyata satıldı – ürün başına fiyat etiket fiyatına göre bölündü.
+Hauptsteine ~ main stones ~ ana taşlar
+Verkauft für ~ Sold for ~ Satış tutarı
+in Fertigung ~ in production ~ üretimde
+Karat = Hauptsteine (ohne D2) · Gramm = Gesamtgewicht der Ware. ~ Carat = main stones (without D2) · Grams = total weight of the item. ~ Karat = ana taşlar (D2 hariç) · Gram = ürünün toplam ağırlığı.
+Für ~ For ~ Alıcı
+mehrere Kunden ~ several customers ~ birden fazla müşteri
+Übersicht ~ Overview ~ Özet
+übergeben ~ handed over ~ verildi
+folgen ~ to follow ~ gelecek
+folgt ~ to follow ~ gelecek
+Beschreibung ~ Description ~ Açıklama
+Paketpreis ~ Package price ~ Paket fiyatı
+Ware ohne Einzelangaben ~ Goods without single details ~ Tek tek bilgisi olmayan ürün
+im Paket ~ in package ~ pakette
+Karat gesamt ~ Total carat ~ Toplam karat
+Gramm gesamt ~ Total grams ~ Toplam gram
+Zertifikate, die noch folgen ~ Certificates still to follow ~ Daha sonra verilecek sertifikalar
+aus # ~ from # ~ satış #
+Vielen Dank für Ihren Einkauf. ~ Thank you for your purchase. ~ Alışverişiniz için teşekkür ederiz.
+Wert ~ Value ~ Değer
+Wert = Etikettpreis. Alle Angaben ohne Gewähr. ~ Value = label price. All details without guarantee. ~ Değer = etiket fiyatı. Tüm bilgiler garanti dışıdır.
+Verkaufsnummern ~ sale numbers ~ satış numarası
+erstellt ~ created ~ oluşturuldu
+Nr. ~ No. ~ No.
+Preis ~ Price ~ Fiyat
 Export verbessert: „Waren auswählen“ – einzelne Waren selbst anhaken (Filter Verkauft / Im Lager / Alle, Suche nach Nummer, „Alle angezeigten anhaken“) und nur diese mit Karat, Gramm, Gold, Steinen, Kosten, Verkaufspreis und Etikettpreis exportieren; bei „Komplett“ und „Verkaufsnummer“ neue Option „📋 Waren einzeln unter jedem Verkauf aufschreiben“ – im Blatt „Verkäufe“ steht unter jedem Verkauf jede Ware mit Karat, Gramm, Verkaufspreis und Etikettpreis; wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Preis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert; neue Spalte Etikettpreis überall ~ Export improved: “Select items” – tick single items yourself (filter Sold / In stock / All, search by number, “Tick all shown”) and export only these with carat, grams, gold, stones, costs, sale price and label price; for “Complete” and “Sale number” new option “📋 List items individually under each sale” – in the sheet “Sales” every item is listed under its sale with carat, grams, sale price and label price; if several items were sold as a package for one total, the price per item is split proportionally by label price and marked “proportional (package)”; new column label price everywhere ~ Dışa aktarma geliştirildi: „Ürün seç“ – tek tek ürünleri kendin işaretle (filtre Satıldı / Depoda / Hepsi, numaraya göre arama, „Gösterilenlerin hepsini işaretle“) ve sadece bunları karat, gram, altın, taşlar, maliyet, satış fiyatı ve etiket fiyatıyla dışa aktar; „Tamamı“ ve „Satış numarası“nda yeni seçenek „📋 Her satışın altına ürünleri tek tek yaz“ – „Satışlar“ sayfasında her satışın altında her ürün karat, gram, satış fiyatı ve etiket fiyatıyla yer alır; birden fazla ürün paket olarak tek toplam fiyata satıldıysa ürün başına fiyat etiket fiyatına göre orantılı bölünür ve „orantılı (paket)“ olarak işaretlenir; her yerde yeni sütun etiket fiyatı
 Waren auswählen ~ Select items ~ Ürün seç
 Du hakst einzelne Waren an (verkauft oder im Lager) – nur diese werden mit Karat, Gramm, Verkaufspreis und Etikettpreis aufgeschrieben. ~ You tick single items (sold or in stock) – only these are listed with carat, grams, sale price and label price. ~ Tek tek ürünleri işaretlersin (satılmış veya depoda) – sadece bunlar karat, gram, satış fiyatı ve etiket fiyatıyla yazılır.
@@ -4712,7 +4784,6 @@ function exCerts(p){const L=[],why=cardNeed(p),seen=new Set();
  const ok=data.cfok||{};L.forEach(c=>{c.ok=!!ok[c.cert];const d=(data.cfdue||[]).find(x=>x.cert===c.cert);c.since=d?d.date:""});return L}
 const exOrd=p=>data.orders.find(o=>oItems(o).some(it=>Array.isArray(it.pids)&&it.pids.includes(p.id)));
 const exMv=p=>data.moves.find(m=>m.type==="VB"&&mProds(m).some(q=>q.id===p.id))||null;
-function exPick(){const e=ui.ex,A=exSales();if(e.m==="sno")return A.filter(s=>e.sel[s.sno]);const r=perRange(e.per||"all");return A.filter(s=>inR(s.date,r))}
 const exPP=()=>data.prods.filter(p=>ui.ex.ip[p.id]);
 function exStat(){const e=ui.ex;let s=0,n=0,c=0,g=0;const add=p=>{n++;exCerts(p).forEach(x=>{c++;if(x.ok)g++})};
  if(e.m==="items")exPP().forEach(add);else{const S=exPick();s=S.length;S.forEach(x=>exItems(x).forEach(({p})=>add(p)))}return{s,n,c,g,f:c-g}}
@@ -4725,23 +4796,38 @@ function exPList(){const e=ui.ex,q=String(e.iq||"").trim(),L=exPL(),V=L.slice(0,
  return V.map(p=>{const m=p.status==="sold"?exMv(p):null,lp=exLb(p);return `<label class="it" style="cursor:pointer"><div style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-exp="${p.id}"${e.ip[p.id]?" checked":""} style="width:22px;height:22px;flex:none"><div><b>${esc(shortCode(p.code))}</b> · ${esc(p.name||p.grp||"")}<small>${[ST[p.status]||"",mainCt(p)?f2(mainCt(p))+" ct":"",pTW(p)?f2(pTW(p))+" g":"",lp?"🏷️ "+lp+" "+SYM(p.cur||BC()):"",m?m.sno+" · "+pnm(m.pid):""].filter(Boolean).join(" · ")}</small></div></div></label>`}).join("")+(L.length>V.length?`<p class="mu">… ${L.length-V.length} weitere – bitte suchen</p>`:"")||'<p class="mu">Keine Waren gefunden.</p>'}
 function uEx(){const x=$("exl");if(x)x.innerHTML=exList()}
 function uExP(){const x=$("expl");if(x)x.innerHTML=exPList()}
-function rExp(){const e=ui.ex||(ui.ex={m:"all",per:"all",c:true,w:true,sel:{},ip:{},if:"sold",q:"",iq:""});e.ip=e.ip||{};if(e.w===undefined)e.w=true;if(!e.if)e.if="sold";
- const st=exStat(),nSel=Object.keys(e.sel).filter(k=>e.sel[k]).length,nP=Object.keys(e.ip).filter(k=>e.ip[k]).length;
+function rExp(){const e=ui.ex||(ui.ex={m:"all",per:"all",c:true,w:true,sel:{},ip:{},if:"sold",q:"",iq:""});e.ip=e.ip||{};if(e.w===undefined)e.w=true;if(!e.if)e.if="sold";e.f=e.f||"xlsx";e.v=e.v||"int";e.k=e.k||"inv";e.pid=Number(e.pid)||0;
+ const ck=exK(),st=exStat(),nSel=Object.keys(e.sel).filter(k=>e.sel[k]).length,nP=Object.keys(e.ip).filter(k=>e.ip[k]).length;
+ const buyers=[...new Set(exSales().map(s=>s.pid))].map(id=>data.people.find(p=>p.id===id)).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name));
  $("s-exp").innerHTML=`<div class="bar"><span>Export</span><span>📤</span></div>
  <div class="card"><b>1. Was exportieren?</b><div class="tg" style="margin-top:8px">${TG("exm",e.m,[["all","Komplett"],["sno","Verkaufsnummer"],["items","Waren auswählen"]])}</div>
- <p class="mu" style="margin:8px 0 0">${e.m==="all"?"Alle Verkäufe im Zeitraum: Blatt „Verkäufe“ (je Verkaufsnummer mit Summen) und Blatt „Waren“ (jede verkaufte Ware einzeln).":e.m==="sno"?"Nur die unten angehakten Verkaufsnummern – Blatt „Verkäufe“ und alle Waren darin.":"Du hakst einzelne Waren an (verkauft oder im Lager) – nur diese werden mit Karat, Gramm, Verkaufspreis und Etikettpreis aufgeschrieben."}</p></div>
+ <p class="mu" style="margin:8px 0 0">${e.m==="all"?"Alle Verkäufe im Zeitraum (wahlweise nur von einem Kunden).":e.m==="sno"?"Nur die unten angehakten Verkaufsnummern.":"Du hakst einzelne Waren an (verkauft oder im Lager) – nur diese werden aufgeschrieben."}</p></div>
  ${e.m==="sno"?`<div class="card"><b>2. Verkaufsnummern wählen</b><input data-f="ui.ex.q" data-u="uEx" value="${esc(e.q||"")}" placeholder="Suchen (S2612…, Kunde oder Datum)" style="margin:8px 0" autocorrect="off" autocomplete="off" spellcheck="false"><div id="exl">${exList()}</div>${nSel?`<button class="sec sm" data-a="exclr" style="margin-top:6px">Auswahl leeren (${nSel})</button>`:""}</div>`
  :e.m==="items"?`<div class="card"><b>2. Waren wählen</b><div class="chips" style="margin-top:8px">${[["sold","Verkauft"],["done","Im Lager"],["all","Alle"]].map(([v,t])=>`<button class="${e.if===v?"":"sec"}" data-a="exif" data-v="${v}">${t}</button>`).join("")}</div>
   <input data-f="ui.ex.iq" data-u="uExP" value="${esc(e.iq||"")}" placeholder="Suchen (Nummer, z. B. R178, oder Bezeichnung)" style="margin:4px 0 8px" autocorrect="off" autocomplete="off" spellcheck="false">
   <div class="row" style="margin:0 0 6px"><button class="sec sm" data-a="exiall">Alle angezeigten anhaken</button>${nP?`<button class="sec sm" data-a="exiclr">Auswahl leeren (${nP})</button>`:""}</div><div id="expl">${exPList()}</div></div>`
- :`<div class="card"><b>2. Zeitraum</b><div class="chips" style="margin-top:8px">${SPER.map(([v,t])=>`<button class="${(e.per||"all")===v?"":"sec"}" data-a="exper" data-v="${v}">${t}</button>`).join("")}</div></div>`}
- <div class="card"><b>3. Optionen</b>${e.m!=="items"?`<div style="margin-top:8px">${CB("ui.ex.w",e.w,"📋 Waren einzeln unter jedem Verkauf aufschreiben (Karat, Gramm, Verkaufspreis, Etikettpreis)",'data-r="1"')}</div>`:""}
- <div style="margin-top:8px">${CB("ui.ex.c",e.c,"📜 Zertifikate mitschreiben (wie viele abgegeben, wie viele fehlen)",'data-r="1"')}</div>
- ${e.c?`<p class="mu" style="margin:6px 0 0">Je Ware und je Verkauf: Anzahl Zertifikate, davon abgegeben und noch fehlend (aus dem Zertifikat-Finder) – plus eigenes Blatt „Zertifikate“ mit jeder Nummer und Status.</p>`:""}
- ${e.m!=="items"?`<p class="mu" style="margin:6px 0 0">Wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Verkaufspreis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert.</p>`:""}</div>
+ :`<div class="card"><b>2. Zeitraum und Kunde</b><div class="chips" style="margin-top:8px">${SPER.map(([v,t])=>`<button class="${(e.per||"all")===v?"":"sec"}" data-a="exper" data-v="${v}">${t}</button>`).join("")}</div>
+  ${F("Kunde",S("ui.ex.pid",e.pid,[[0,"– alle Kunden –"],...buyers.map(p=>[p.id,p.name+(p.company?" · "+p.company:p.city?" · "+p.city:"")])],'data-n="1" data-r="1"'))}</div>`}
+ <div class="card"><b>3. Format und Ansicht</b>
+ <div class="tg" style="margin-top:8px">${TG("exf",e.f,[["xlsx","📊 Excel"],["pdf","📄 PDF"]])}</div>
+ <div class="tg" style="margin-top:8px">${TG("exv",e.v,[["int","🔒 Unsere Sicht"],["cust","👤 Kundensicht"]])}</div>
+ ${e.v==="cust"?(e.m==="items"?`<p class="mu" style="margin:8px 0 0">Kundensicht bei ausgewählten Waren: <b>Warenübersicht</b> – nur die Waren mit ihren Angaben und ihrem Wert.</p>`:`<div class="tg" style="margin-top:8px">${TG("exk",e.k,[["inv","🧾 Rechnungsübersicht"],["items","💍 Warenübersicht"]])}</div>`):""}
+ <p class="mu" style="margin:8px 0 0">${e.v==="int"?"Alles, was für uns wichtig ist: Kosten, Gewinn, Marge, Etikettpreis, anteilige Paketpreise, Zertifikat-Status.":ck==="inv"?"Für den Kunden: seine Käufe je Verkaufsnummer mit Preisen, Paketpreis und Gesamtsumme – ohne Kosten, Gewinn und interne Notizen.":"Für den Kunden: nur die Waren mit Angaben (Gold, Steine, Karat, Gramm, Zertifikat) und ihrem Wert (Etikettpreis) – ohne Kosten und Verkaufsdaten."}</p>
+ ${e.f==="pdf"?`<div style="margin-top:10px">${F("Firmenzeile im PDF (unter dem Namen, z. B. Adresse · Telefon)",I("data.pdfSub",data.pdfSub||"","z. B. Schmuck & Diamanten · Tel. …",'autocomplete="off"'))}</div>`:""}</div>
+ <div class="card"><b>4. Optionen</b>${e.v==="int"&&e.m!=="items"?`<div style="margin-top:8px">${CB("ui.ex.w",e.w,"📋 Waren einzeln unter jedem Verkauf aufschreiben (Karat, Gramm, Verkaufspreis, Etikettpreis)",'data-r="1"')}</div>`:""}
+ <div style="margin-top:8px">${CB("ui.ex.c",e.c,e.v==="int"?"📜 Zertifikate mitschreiben (wie viele abgegeben, wie viele fehlen)":"📜 Zertifikate mitschreiben (Nummern, übergeben / folgt)",'data-r="1"')}</div>
+ ${e.v==="int"&&e.m!=="items"?`<p class="mu" style="margin:6px 0 0">Wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Verkaufspreis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert. In der Kundensicht steht stattdessen „im Paket“ und der echte Paketpreis.</p>`:""}</div>
  <div class="card"><div class="sum">${e.m!=="items"?`<div><span class="mu">Anzahl Verkäufe</span><b>${st.s}</b></div>`:""}<div><span class="mu">Anzahl Waren</span><b>${st.n}</b></div>${e.c?`<div><span class="mu">Zertifikate abgegeben</span><b>${st.g} / ${st.c}</b></div>`:""}</div>
  ${e.c&&st.c?`<p style="margin:8px 0 0">${st.f?`<b style="color:var(--out)">⚠️ ${st.f} ${st.f===1?"Zertifikat fehlt":"Zertifikate fehlen"} noch</b>`:`<b style="color:var(--in)">✓ Alle Zertifikate abgegeben</b>`}</p>`:""}
- <button data-a="exgo" style="margin-top:10px"${(e.m==="items"?st.n:st.s)?"":" disabled"}>⬇️ Excel exportieren</button></div>`}
+ ${e.v==="cust"&&exCust()===null&&(e.m!=="items"||st.n)?`<p class="mu" style="margin:8px 0 0">ℹ️ Mehrere Kunden enthalten – im Kopf steht dann kein Kundenname. Tipp: oben einen Kunden wählen.</p>`:""}
+ <button data-a="exgo" style="margin-top:10px"${(e.m==="items"?st.n:st.s)?"":" disabled"}>${e.f==="pdf"?"⬇️ PDF erstellen":"⬇️ Excel exportieren"}</button></div>`}
+act.exf=d=>{ui.ex.f=d.v;render()};
+act.exv=d=>{ui.ex.v=d.v;render()};
+act.exk=d=>{ui.ex.k=d.v;render()};
+const exK=()=>{const e=ui.ex;return e.v!=="cust"?"int":e.m==="items"?"items":(e.k||"inv")};
+function exCust(){const e=ui.ex;let ids;if(e.m==="items")ids=exPP().map(p=>p.status==="sold"?(exMv(p)||{}).pid:0);else ids=exPick().map(s=>s.pid);ids=[...new Set(ids.filter(Boolean))];
+ if(ids.length!==1||(e.m==="items"&&exPP().some(p=>p.status!=="sold")))return e.m==="all"&&e.pid?data.people.find(p=>p.id===e.pid)||null:null;return data.people.find(p=>p.id===ids[0])||null}
+function exPick(){const e=ui.ex,A=exSales();if(e.m==="sno")return A.filter(s=>e.sel[s.sno]);const r=perRange(e.per||"all");return A.filter(s=>inR(s.date,r)&&(!Number(e.pid)||s.pid===Number(e.pid)))}
 act.exm=d=>{ui.ex.m=d.v;render()};
 act.exper=d=>{ui.ex.per=d.v;render()};
 act.exif=d=>{ui.ex.if=d.v;render()};
@@ -4777,12 +4863,152 @@ function exBuild(mode,wc,wi){const r2=v=>Math.round((+v||0)*100)/100,r3=v=>Math.
  Object.keys(T.ein).forEach((u,i)=>V.push([i?"":tx("Summe"),"",i?"":S.length+" "+tx("Verkäufe"),...(wi?[""]:[]),i?"":T.sn,i?"":r3(T.ct),i?"":r3(T.d2),i?"":r3(T.tw),i?"":r3(T.gold),r2(T.ein[u]),u,T.cost[u]!=null?r2(T.cost[u]):"",T.cost[u]!=null?r2(T.ein[u]-T.cost[u]):"",i?"":r2(T.lb),...(wc?(i?["","","",""]:[T.c,T.g,T.c-T.g,""]):[]),""]));
  if(W.length>1)W.push([tx("Summe"),"","","","","",T.n+" "+tx("Waren"),"","",r3(T.ct),r3(T.d2),r3(T.tw),r3(T.gold),"","","","","","",r2(T.lb)||"","",...(wc?["",T.c,T.g,T.c-T.g,""]:[])]);
  const SH=[[SN[0],V],[SN[1],W]];if(wc)SH.push([SN[2],Z]);return SH}
-act.exgo=async()=>{const e=ui.ex;if(e.m==="items"?!exPP().length:!exPick().length){toast(e.m==="items"?"Keine Waren gewählt":"Keine Verkäufe gewählt");return}
- const an=ui.anon;ui.anon=false;let SH;try{SH=exBuild(e.m,!!e.c,e.m!=="items"&&!!e.w)}finally{ui.anon=an}
- const S=e.m==="sno"?exPick():[],nP=exPP().length;
- const lab=e.m==="sno"?(S.length===1?S[0].sno:S.length+"_Verkaeufe"):e.m==="items"?(nP===1?exPP()[0].code:nP+"_Waren"):("Verkaeufe_komplett_"+((SPER.find(x=>x[0]===(e.per||"all"))||[,""])[1]).replace(/\s+/g,"_"));
- const name=(data.user||"Export")+"_"+lab+".xlsx";
- try{const blob=xlsx(SH),d=await claude.use("downloads");if(d)await d.save({filename:name,data:blob});else{const f=new File([blob],name),a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;a.click()}toast("Excel bereit")}catch(err){toast("Nicht gespeichert")}};
+/* ---------- 1.81: eigenes PDF (Canvas → JPEG-Seiten → PDF, offline, alle Schriftzeichen) ---------- */
+const PFONT='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+const PC={ac:"#2e1578",ac2:"#5a36c9",tx:"#1d1b2b",mu:"#6b6880",bd:"#e3e0f0",bg:"#faf9ff",ln:"#f0eef7",in:"#13834a",inbg:"#e4f6ec",out:"#c0392b",outbg:"#fdeceb",warn:"#c77700",wbg:"#fff8ee",wbd:"#f3d2a2",na:"#6b6880",nabg:"#f0eef7",ant:"#8a6fd6",ft:"#9a97ad"};
+function pdfDoc(meta){const W=595.28,H=841.89,M=38,S=2.2,BOT=H-48,CW=W-2*M,pages=[];let ctx=null;
+ const d={W,H,M,CW,BOT,y:0,pages,meta};
+ d.f=(sz,wt)=>`${wt||400} ${sz}px ${PFONT}`;
+ d.fit=(t,mw)=>{t=String(t??"");if(!mw||ctx.measureText(t).width<=mw)return t;while(t.length>1&&ctx.measureText(t+"…").width>mw)t=t.slice(0,-1);return t+"…"};
+ d.T=(s,x,y,o={})=>{ctx.font=d.f(o.sz||9,o.wt);ctx.fillStyle=o.c||PC.tx;ctx.textAlign=o.al||"left";ctx.textBaseline="alphabetic";const t=d.fit(tx(String(s??"")),o.mw);ctx.fillText(t,x,y);return ctx.measureText(t).width};
+ d.TW=(s,o={})=>{ctx.font=d.f(o.sz||9,o.wt);return ctx.measureText(tx(String(s??""))).width};
+ d.path=(x,y,w,h,r)=>{const R=typeof r==="number"?[r,r,r,r]:r;ctx.beginPath();ctx.moveTo(x+R[0],y);ctx.lineTo(x+w-R[1],y);ctx.arcTo(x+w,y,x+w,y+R[1],R[1]);ctx.lineTo(x+w,y+h-R[2]);ctx.arcTo(x+w,y+h,x+w-R[2],y+h,R[2]);ctx.lineTo(x+R[3],y+h);ctx.arcTo(x,y+h,x,y+h-R[3],R[3]);ctx.lineTo(x,y+R[0]);ctx.arcTo(x,y,x+R[0],y,R[0]);ctx.closePath()};
+ d.RR=(x,y,w,h,r,fill,stroke,lw)=>{d.path(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||0.8;ctx.stroke()}};
+ d.R=(x,y,w,h,fill)=>{ctx.fillStyle=fill;ctx.fillRect(x,y,w,h)};
+ d.L=(x1,y1,x2,y2,c,lw)=>{ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=c||PC.bd;ctx.lineWidth=lw||0.7;ctx.stroke()};
+ d.pill=(x,y,t,k,al)=>{const bg={ok:PC.inbg,no:PC.outbg,na:PC.nabg}[k]||PC.nabg,fg={ok:PC.in,no:PC.out,na:PC.na}[k]||PC.na;t=tx(t);const w=d.TW(t,{sz:6.8,wt:700})+10;const x0=al==="r"?x-w:al==="c"?x-w/2:x;d.RR(x0,y,w,11,5.5,bg);d.T(t,x0+5,y+8,{sz:6.8,wt:700,c:fg})};
+ d.logo=(x,y,s)=>{const g=ctx.createLinearGradient(x,y,x+s,y+s);g.addColorStop(0,PC.ac);g.addColorStop(1,PC.ac2);d.path(x,y,s,s,s*.24);ctx.fillStyle=g;ctx.fill();
+  const cx=x+s/2,cy=y+s/2,r=s*.32;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle="#fff";ctx.lineWidth=s*.06;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(cx+r*.62,cy-r*.62);ctx.lineTo(cx+r*.18,cy+r*.18);ctx.lineTo(cx-r*.62,cy+r*.62);ctx.lineTo(cx-r*.18,cy-r*.18);ctx.closePath();ctx.fillStyle="#fff";ctx.fill()};
+ d.header=full=>{const y0=M;if(full){d.logo(M,y0,36);d.T(meta.firm,M+46,y0+16,{sz:15,wt:800,mw:CW*.48});if(meta.firmSub)d.T(meta.firmSub,M+46,y0+30,{sz:8.4,c:PC.mu,mw:CW*.48});
+   d.T(meta.title,W-M,y0+17,{sz:18,wt:800,c:PC.ac,al:"right",mw:CW*.48});if(meta.sub)d.T(meta.sub,W-M,y0+31,{sz:8.2,c:PC.mu,al:"right",mw:CW*.5});d.R(M,y0+44,CW,2.2,PC.ac);d.y=y0+60}
+  else{d.logo(M,y0,18);d.T(meta.firm,M+25,y0+13,{sz:10,wt:800});d.T(meta.title,W-M,y0+13,{sz:10,wt:700,c:PC.ac,al:"right"});d.R(M,y0+24,CW,1.2,PC.ac);d.y=y0+36}};
+ d.newPage=()=>{const cv=document.createElement("canvas");cv.width=Math.round(W*S);cv.height=Math.round(H*S);ctx=cv.getContext("2d");ctx.scale(S,S);ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);pages.push(cv);d.header(pages.length===1)};
+ d.need=h=>{if(d.y+h>BOT){d.newPage();return true}return false};
+ d.tiles=A=>{const g=8,w=(CW-g*(A.length-1))/A.length,h=52;d.need(h+10);A.forEach((t,i)=>{const x=M+i*(w+g);d.RR(x,d.y,w,h,7,PC.bg,PC.bd);d.T(String(tx(t.l)).toUpperCase(),x+9,d.y+14,{sz:6.6,c:PC.mu,mw:w-14});d.T(t.v,x+9,d.y+32,{sz:12.5,wt:800,c:t.vc||PC.tx,mw:w-14});if(t.s)d.T(t.s,x+9,d.y+44,{sz:7,c:t.sc||PC.mu,mw:w-14})});d.y+=h+12};
+ d.boxes=B=>{const g=14,w=(CW-g)/2,h=Math.max(...B.map(b=>22+b.lines.length*13))+6;d.need(h+10);B.forEach((b,i)=>{const x=M+i*(w+g);d.RR(x,d.y,w,h,7,PC.bg,PC.bd);d.T(String(tx(b.l)).toUpperCase(),x+10,d.y+15,{sz:6.6,c:PC.mu});
+  b.lines.forEach((ln,k)=>{const yy=d.y+31+k*13;if(Array.isArray(ln)){d.T(ln[0],x+10,yy,{sz:8.4,c:PC.mu});d.T(ln[1],x+w*.42,yy,{sz:8.8,wt:700,mw:w*.56})}else d.T(ln.t,x+10,yy,{sz:ln.b?11:8.6,wt:ln.b?800:400,mw:w-20})})});d.y+=h+12};
+ d.bar=(a,b,r,cont)=>{d.need(cont?22:70);d.RR(M,d.y,CW,22,[7,7,0,0],PC.ac);const wa=d.T(a,M+10,d.y+15,{sz:10.2,wt:800,c:"#fff"});d.T((cont?"(Forts.) ":"")+b,M+16+wa,d.y+15,{sz:8,c:"#d9d2f5",mw:CW-wa-130});if(r)d.T(r,W-M-10,d.y+15,{sz:10.5,wt:800,c:"#fff",al:"right"});d.y+=22};
+ d.cols=C=>{let x=M;const t=C.reduce((a,c)=>a+c.w,0);return C.map(c=>{const w=c.w/t*CW,o={...c,x,w};x+=w;return o})};
+ d.sides=(y,h,c)=>{d.L(M,y,M,y+h,c||PC.bd);d.L(W-M,y,W-M,y+h,c||PC.bd)};
+ d.thead=C=>{d.R(M,d.y,CW,15,PC.bg);d.sides(d.y,15);C.forEach(c=>{const t=String(tx(c.h||"")).toUpperCase(),o={sz:6.4,wt:600,c:PC.mu,mw:c.w-8};if(c.al==="r")d.T(t,c.x+c.w-5,d.y+10.5,{...o,al:"right"});else if(c.al==="c")d.T(t,c.x+c.w/2,d.y+10.5,{...o,al:"center"});else d.T(t,c.x+5,d.y+10.5,o)});d.L(M,d.y+15,W-M,d.y+15);d.y+=15};
+ d.row=(C,cells,o={})=>{const two=cells.some(c=>c&&(c.s||c.p)),h=o.h||(two?25:17);if(d.need(h)&&o.brk)o.brk();if(o.bg)d.R(M,d.y,CW,h,o.bg);d.sides(d.y,h);
+  C.forEach((c,i)=>{const v=cells[i];if(!v)return;const X=c.al==="r"?c.x+c.w-5:c.al==="c"?c.x+c.w/2:c.x+5,al=c.al==="r"?"right":c.al==="c"?"center":"left";
+   if(v.t!==undefined&&v.t!=="")d.T(v.t,X,d.y+11,{sz:v.sz||8.4,wt:v.b||o.b?700:400,c:v.c||PC.tx,al,mw:c.w-9});
+   if(v.p)d.pill(X,d.y+(v.t!==undefined&&v.t!==""?13.5:3),v.p[0],v.p[1],c.al==="r"?"r":c.al==="c"?"c":"l");else if(v.s)d.T(v.s,X,d.y+20.5,{sz:6.9,c:v.sc||PC.mu,al,mw:c.w-9})});
+  d.L(M,d.y+h,W-M,d.y+h,o.last?PC.bd:PC.ln);d.y+=h};
+ d.strip=(l,r)=>{d.need(18);d.R(M,d.y,CW,18,PC.bg);d.sides(d.y,18);d.L(M,d.y+18,W-M,d.y+18);d.T(l,M+10,d.y+12,{sz:7.6,c:"#4a4760",mw:CW*.55});if(r)d.T(r,W-M-10,d.y+12,{sz:7.6,c:"#4a4760",al:"right",mw:CW*.44});d.y+=18};
+ d.gap=h=>{d.y+=h};
+ d.note=(t,o={})=>{ctx.font=d.f(o.sz||7.4);const words=String(tx(t)).split(" ");let ln="";const out=[];words.forEach(w=>{const n=ln?ln+" "+w:w;if(ctx.measureText(n).width>CW&&ln){out.push(ln);ln=w}else ln=n});if(ln)out.push(ln);
+  out.forEach(l=>{d.need(11);d.T(l,M,d.y+8,{sz:o.sz||7.4,c:o.c||PC.mu});d.y+=11})};
+ d.list=(title,rows,o={})=>{const fg=o.fg||PC.warn,bg=o.bg||PC.wbg,bd=o.bd||PC.wbd;d.need(24+17*Math.min(rows.length,2));d.RR(M,d.y,CW,22,[7,7,0,0],bg);d.sides(d.y,22,bd);d.L(M,d.y,W-M,d.y,bd);d.T(title,M+10,d.y+15,{sz:9.4,wt:800,c:fg});d.y+=22;
+  const cw=o.cw||[.12,.26,.26,.36];rows.forEach((r,i)=>{if(d.need(17)){d.L(M,d.y,W-M,d.y,bd)}d.R(M,d.y,CW,17,bg);d.sides(d.y,17,bd);let x=M+10;r.forEach((v,k)=>{const w=cw[k]*(CW-20);d.T(v,k===r.length-1?x+w:x,d.y+12,{sz:k===0?10.5:8.2,wt:k===0?800:400,c:k===r.length-1?PC.mu:PC.tx,al:k===r.length-1?"right":"left",mw:w-6});x+=w});
+   d.L(M+8,d.y+17,W-M-8,d.y+17,i===rows.length-1?bd:"#f6e5cc");d.y+=17});d.L(M,d.y,W-M,d.y,bd);d.y+=12};
+ d.totals=(rows)=>{const w=210,x=W-M-w;d.need(rows.length*17+12);rows.forEach((r,i)=>{const g=r[2];if(g)d.R(x,d.y,w,1.6,PC.ac);d.T(r[0],x+8,d.y+(g?15:12),{sz:g?12:8.6,wt:g?800:400,c:g?PC.ac:PC.tx});d.T(r[1],x+w-8,d.y+(g?15:12),{sz:g?12:8.6,wt:g?800:600,c:g?PC.ac:PC.tx,al:"right"});if(!g)d.L(x,d.y+17,x+w,d.y+17,PC.ln);d.y+=g?22:17});d.y+=8};
+ d.finish=()=>{const n=pages.length;return pages.map((cv,i)=>{const c=cv.getContext("2d");ctx=c;d.L(M,H-34,W-M,H-34,PC.bd);d.T(meta.foot||meta.title,M,H-24,{sz:7,c:PC.ft,mw:CW*.7});d.T("Seite "+(i+1)+" von "+n,W-M,H-24,{sz:7,c:PC.ft,al:"right"});
+  const u=cv.toDataURL("image/jpeg",0.86),b=Uint8Array.from(atob(u.split(",")[1]),ch=>ch.charCodeAt(0));const r={b,w:cv.width,h:cv.height};cv.width=cv.height=1;return r})};
+ d.newPage();return d}
+function pdfBytes(J,title){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=x=>{const u=typeof x==="string"?enc.encode(x):x;parts.push(u);len+=u.length};
+ const n=J.length,obj=(id,f)=>{offs[id]=len;push(id+" 0 obj\n");f();push("\nendobj\n")};
+ push("%PDF-1.4\n%âãÏÓ\n");
+ obj(1,()=>push("<< /Type /Catalog /Pages 2 0 R >>"));
+ obj(2,()=>push("<< /Type /Pages /Kids ["+J.map((_,i)=>(4+3*i)+" 0 R").join(" ")+"] /Count "+n+" >>"));
+ obj(3,()=>push("<< /Producer (Pusula Mobile) /Title <FEFF"+[...String(title||"")].map(c=>c.charCodeAt(0).toString(16).padStart(4,"0")).join("")+"> >>"));
+ J.forEach((j,i)=>{const p=4+3*i,cs="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+  obj(p,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${p+2} 0 R >> >> /Contents ${p+1} 0 R >>`));
+  obj(p+1,()=>push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
+  obj(p+2,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${j.w} /Height ${j.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.b.length} >>\nstream\n`);push(j.b);push("\nendstream")})});
+ const xr=len,tot=4+3*n;push("xref\n0 "+tot+"\n0000000000 65535 f \n");for(let i=1;i<tot;i++)push(String(offs[i]).padStart(10,"0")+" 00000 n \n");
+ push(`trailer\n<< /Size ${tot} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xr}\n%%EOF\n`);return new Blob(parts,{type:"application/pdf"})}
+/* Hilfen für Texte */
+const exMon=(v,c)=>f2(v)+" "+SYM(c||BC());
+const exInt=(v,c)=>Math.round(+v||0).toLocaleString("de-DE")+" "+SYM(c||BC());
+const exKar=p=>{try{return lbFields(p).kar||""}catch(_){return""}};
+const exDesc=p=>[p.name||p.grp||"",exKar(p)?exKar(p)+" Gold":""].filter(Boolean).join(" · ");
+const exStn=(p,nc)=>mainSt(p).map(x=>{const n=parse(x.pcs);return[n>1?n+" ×":"",x.type,x.color,x.clar,nc?"":x.cut].filter(Boolean).join(" ")}).filter(Boolean).join(" + ");
+const exCertTxt=p=>exCerts(p).map(c=>/^KARTE·/.test(c.cert)?tx("Kartenzertifikat"):c.cert).join(", ");
+const exPer=()=>{const e=ui.ex;if(e.m==="sno"){const S=exPick();return S.length===1?S[0].sno:S.length+" "+tx("Verkaufsnummern")}const r=perRange(e.per||"all");return e.per&&e.per!=="all"?dt(r[0])+" – "+dt(new Date(Date.parse(r[1])-864e5).toISOString().slice(0,10)):tx("Gesamt")};
+const exNow=()=>{const d=new Date();return dt(today())+", "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+function exCustLines(p){if(!p)return[];return[{t:p.name,b:1},p.company?{t:p.company}:null,(p.addr||"")?{t:p.addr}:null,[p.city,p.country].filter(Boolean).length?{t:[p.city,p.country].filter(Boolean).join(", ")}:null,p.phone?{t:p.phone}:null].filter(Boolean).slice(0,5)}
+/* Unsere Sicht: Verkaufsbericht */
+function pdfIntSales(d,S,wc,wi){let E={},K={},n=0,ct=0,lb=0,c=0,g=0,ant=0;const miss=[];
+ const SD=S.map(s=>{const u=s.ms[0].unit,it=exItems(s),cv=(v,cu)=>{const x=parse(v);return cu===u?x:(cvC(x,cu,u)||x)};let cost=0;
+  const rows=it.map(({p,m})=>{const pr=exPrice(p,m),C=wc?exCerts(p):[],lp=exLb(p);cost+=cv(p.cost,p.cur==="USD"?"USD":"EUR");ct+=mainCt(p);lb+=lp?cv(lp,p.cur||BC()):0;c+=C.length;C.forEach(x=>{if(x.ok)g++;else miss.push({x,p,s})});if(pr&&pr.a)ant=1;return{p,pr,C,lp}});
+  const ein=s.ms.reduce((a,m)=>a+cv(m.amount,m.unit),0),cnt=it.length||s.ms.reduce((a,m)=>a+(mCnt(m)||0),0);n+=cnt;E[u]=(E[u]||0)+ein;if(it.length)K[u]=(K[u]||0)+cost;return{s,u,rows,ein,cost,cnt}});
+ const us=Object.keys(E),u0=us[0]||BC(),ein=E[u0]||0,ko=K[u0]||0,gw=ein-ko;
+ d.tiles([{l:"Verkäufe",v:String(S.length),s:n+" "+tx("Stück")},{l:"Einnahmen",v:us.map(u=>exMon(E[u],u)).join(" + ")||"–",s:lb?tx("Etikett")+" "+exMon(lb,u0):""},{l:"Kosten",v:exMon(ko,u0),s:tx("Wareneinsatz")},{l:"Gewinn",v:exMon(gw,u0),vc:gw>=0?PC.in:PC.out,s:ein?Math.round(gw/ein*100)+" % "+tx("Marge"):""},...(wc?[{l:"Zertifikate",v:g+" / "+c,s:c-g?(c-g)+" "+tx("fehlen noch"):tx("alle abgegeben"),sc:c-g?PC.warn:PC.in}]:[])]);
+ const C=d.cols([{h:"Ware",w:17},{h:"Steine",w:21},{h:"Karat",w:10,al:"r"},{h:"Gramm",w:10,al:"r"},{h:"Verkaufspreis",w:15,al:"r"},{h:"Etikettpreis",w:13,al:"r"},...(wc?[{h:"Zertifikat",w:15,al:"c"}]:[])]);
+ SD.forEach(({s,u,rows,ein,cost,cnt})=>{const head=[s.sno,dt(s.date)+" · "+pnm(s.pid)+" · "+cnt+" "+tx("Stück")+(rows.length?"":" ("+tx("ohne Barcode")+")"),exMon(ein,u)];
+  d.need(rows.length&&wi?22+15+25*Math.min(rows.length,2)+18:40);d.bar(...head);
+  if(rows.length&&wi){d.thead(C);rows.forEach(({p,pr,C:cc,lp},i)=>{const f=cc.filter(x=>!x.ok);d.row(C,[{t:p.code,b:1,s:exDesc(p)},{t:exStn(p)||"–",s:cc.length?cc.map(x=>/^KARTE·/.test(x.cert)?tx("Kartenzertifikat"):x.cert).join(", "):""},{t:mainCt(p)?f2(mainCt(p))+" ct":""},{t:pTW(p)?f2(pTW(p))+" g":""},{t:pr?exMon(pr.v,pr.c):"–",s:pr&&pr.a?tx("anteilig (Paket)"):"",sc:PC.ant},{t:lp?exInt(lp,p.cur):"–"},...(wc?[cc.length?{p:f.length?[tx("fehlt")+" · "+f.map(x=>st4(x.cert.replace(/^KARTE·/,""))).join(", "),"no"]:["✓ "+tx("abgegeben"),"ok"]}:{t:"–",c:PC.mu}]:[])],{brk:()=>{d.bar(...head,1);d.thead(C)}})})}
+  if(rows.length){const t3=rows.reduce((a,r)=>a+mainCt(r.p),0),tw=rows.reduce((a,r)=>a+(pTW(r.p)||0),0),go=rows.reduce((a,r)=>a+(r.p.w||0),0);d.strip(tx("Kosten")+" "+exMon(cost,u)+" · "+tx("Gewinn")+" "+exMon(ein-cost,u),tx("Gesamt")+" "+f2(t3)+" ct · "+f2(tw)+" g · "+tx("Gold")+" "+f2(go)+" g")}
+  else d.strip(s.ms.map(m=>m.note).filter(Boolean).join(" | ")||"",tx("keine Warendaten"));d.gap(10)});
+ if(wc&&miss.length)d.list("⚠ "+tx("Noch abzugebende Zertifikate")+" ("+miss.length+")",miss.map(({x,p,s})=>[st4(x.cert.replace(/^KARTE·/,"")),/^KARTE·/.test(x.cert)?tx("Kartenzertifikat"):x.cert,p.code+" · "+s.sno+" · "+pnm(s.pid),x.since?tx("offen seit")+" "+dt(x.since):"–"]),{cw:[.12,.24,.42,.22]});
+ if(ant)d.note("„"+tx("anteilig (Paket)")+"“: "+tx("mehrere Waren wurden zu einem Gesamtbetrag verkauft – der Preis je Ware ist nach Etikettpreis aufgeteilt."))}
+/* Unsere Sicht: Warenliste */
+function pdfIntItems(d,P,wc){const R=P.map(p=>{const m=p.status==="sold"?exMv(p):null;return{p,m,pr:exPrice(p,m),C:wc&&p.status==="sold"?exCerts(p):[],lp:exLb(p)}});
+ const sold=R.filter(r=>r.p.status==="sold").length,ct=R.reduce((a,r)=>a+mainCt(r.p),0),tw=R.reduce((a,r)=>a+(pTW(r.p)||0),0),go=R.reduce((a,r)=>a+(r.p.w||0),0),lb=R.reduce((a,r)=>a+r.lp,0),cur=(P[0]||{}).cur||BC();
+ const vk={};R.forEach(r=>{if(r.pr)vk[r.pr.c]=(vk[r.pr.c]||0)+r.pr.v});const c=R.reduce((a,r)=>a+r.C.length,0),g=R.reduce((a,r)=>a+r.C.filter(x=>x.ok).length,0);
+ d.tiles([{l:"Waren",v:String(R.length),s:sold+" "+tx("verkauft")+" · "+(R.length-sold)+" "+tx("im Lager")},{l:"Karat",v:f2(ct)+" ct",s:tx("Hauptsteine")},{l:"Gramm",v:f2(tw)+" g",s:tx("Gold")+" "+f2(go)+" g"},{l:"Etikettpreis",v:exInt(lb,cur),s:Object.keys(vk).length?tx("Verkauft für")+" "+Object.keys(vk).map(k=>exMon(vk[k],k)).join(" + "):""}]);
+ const C=d.cols([{h:"Ware",w:15},{h:"Steine",w:17},{h:"Karat",w:8,al:"r"},{h:"Gramm",w:8,al:"r"},{h:"Verkauf",w:16},{h:"Verkaufspreis",w:13,al:"r"},{h:"Etikettpreis",w:12,al:"r"},...(wc?[{h:"Zertifikat",w:11,al:"c"}]:[])]);
+ d.need(60);d.thead(C);
+ R.forEach(({p,m,pr,C:cc,lp})=>{const f=cc.filter(x=>!x.ok);d.row(C,[{t:p.code,b:1,s:exDesc(p)},{t:exStn(p,1)||"–"},{t:mainCt(p)?f2(mainCt(p)):""},{t:pTW(p)?f2(pTW(p)):""},m?{t:m.sno||"",s:pnm(m.pid)}:{p:[p.status==="prod"?tx("in Fertigung"):tx("im Lager"),"na"]},{t:pr?exMon(pr.v,pr.c):"–",s:pr&&pr.a?tx("anteilig (Paket)"):"",sc:PC.ant},{t:lp?exInt(lp,p.cur):"–"},...(wc?[cc.length?{p:f.length?[tx("fehlt"),"no"]:["✓","ok"]}:{p:["–","na"]}]:[])],{brk:()=>d.thead(C)})});
+ d.row(C,[{t:tx("Summe"),b:1},{t:R.length+" "+tx("Waren"),b:1},{t:f2(ct),b:1},{t:f2(tw),b:1},{},{t:Object.keys(vk).map(k=>exMon(vk[k],k)).join(" + "),b:1},{t:exInt(lb,cur),b:1},...(wc?[{t:g+" / "+c,b:1}]:[])],{bg:PC.bg,last:1,h:19});d.gap(8);
+ d.note(tx("Karat = Hauptsteine (ohne D2) · Gramm = Gesamtgewicht der Ware."))}
+/* Kundensicht: Rechnungsübersicht */
+function pdfCustInv(d,S,wc,cu){const it0=S.map(s=>exItems(s)),n=S.reduce((a,s,i)=>a+(it0[i].length||s.ms.reduce((b,m)=>b+(mCnt(m)||0),0)),0);let c=0,g=0;const fol=[];
+ it0.forEach((it,i)=>it.forEach(({p})=>{if(!wc)return;exCerts(p).forEach(x=>{c++;if(x.ok)g++;else fol.push({x,p,s:S[i]})})}));
+ d.boxes([cu?{l:"Für",lines:exCustLines(cu)}:{l:"Für",lines:[{t:tx("mehrere Kunden"),b:1}]},{l:"Übersicht",lines:[[tx("Zeitraum"),exPer()],[tx("Käufe"),S.length+" · "+n+" "+tx("Stück")],...(wc&&c?[[tx("Zertifikate"),g+" "+tx("übergeben")+" · "+(c-g)+" "+tx("folgen")]]:[])]}]);
+ const C=d.cols([{h:"#",w:4},{h:"Ware",w:14},{h:"Beschreibung",w:wc?24:32},{h:"Karat",w:10,al:"r"},{h:"Gramm",w:10,al:"r"},...(wc?[{h:"Zertifikat",w:19}]:[]),{h:"Preis",w:15,al:"r"}]);
+ const T={};let tct=0,ttw=0;
+ S.forEach((s,i)=>{const u=s.ms[0].unit,it=it0[i],ein=s.ms.reduce((a,m)=>a+(m.unit===u?m.amount:(cvC(m.amount,m.unit,u)||m.amount)),0),pk=it.some(({p,m})=>{const pr=exPrice(p,m);return !pr||pr.a}),cnt=it.length||s.ms.reduce((a,m)=>a+(mCnt(m)||0),0);T[u]=(T[u]||0)+ein;
+  const head=[s.sno,dt(s.date)+" · "+cnt+" "+tx("Stück")+(pk&&it.length>1?" · "+tx("Paketpreis"):""),exMon(ein,u)];d.need(22+15+25+(pk?19:0));d.bar(...head);
+  if(!it.length){d.strip(cnt+" "+tx("Stück")+" · "+tx("Ware ohne Einzelangaben"),"");d.gap(10);return}
+  d.thead(C);it.forEach(({p,m},k)=>{const pr=exPrice(p,m),cc=wc?exCerts(p):[];tct+=mainCt(p);ttw+=pTW(p)||0;
+   d.row(C,[{t:String(k+1),c:PC.mu},{t:p.code,b:1},{t:exDesc(p),s:exStn(p)},{t:mainCt(p)?f2(mainCt(p))+" ct":""},{t:pTW(p)?f2(pTW(p))+" g":""},...(wc?[cc.length?{t:cc.map(x=>/^KARTE·/.test(x.cert)?tx("Kartenzertifikat"):x.cert).join(", "),sz:7.6,p:cc.every(x=>x.ok)?["✓ "+tx("übergeben"),"ok"]:[tx("folgt"),"na"]}:{t:"–",c:PC.mu}]:[]),pk?{t:tx("im Paket"),c:PC.mu,sz:7.6}:{t:exMon(pr.v,pr.c)}],{last:k===it.length-1&&!pk,brk:()=>{d.bar(...head,1);d.thead(C)}})});
+  if(pk){const a=it.reduce((x,r)=>x+mainCt(r.p),0),b=it.reduce((x,r)=>x+(pTW(r.p)||0),0);d.row(C,[{},{},{t:tx("Paketpreis")+" ("+it.length+" "+tx("Stück")+")",b:1},{t:f2(a)+" ct",b:1},{t:f2(b)+" g",b:1},...(wc?[{}]:[]),{t:exMon(ein,u),b:1}],{bg:"#f6f4fd",last:1,h:19})}d.gap(10)});
+ d.totals([[tx("Stück"),String(n)],[tx("Karat gesamt"),f2(tct)+" ct"],[tx("Gramm gesamt"),f2(ttw)+" g"],...Object.keys(T).map(u=>[tx("Gesamtsumme"),exMon(T[u],u),1])]);
+ if(wc&&fol.length)d.list(tx("Zertifikate, die noch folgen")+" ("+fol.length+")",fol.map(({x,p,s})=>[st4(x.cert.replace(/^KARTE·/,"")),/^KARTE·/.test(x.cert)?tx("Kartenzertifikat"):x.cert,p.code+" · "+(p.name||p.grp||""),"aus "+s.sno]),{fg:PC.ac,bg:"#fff",bd:PC.bd});
+ d.gap(4);d.note(tx("Vielen Dank für Ihren Einkauf."),{sz:9,c:"#4a4760"})}
+/* Kundensicht: Warenübersicht */
+function pdfCustItems(d,P,wc,cu){const ct=P.reduce((a,p)=>a+mainCt(p),0),tw=P.reduce((a,p)=>a+(pTW(p)||0),0),lb={};P.forEach(p=>{const v=exLb(p);if(v)lb[p.cur||BC()]=(lb[p.cur||BC()]||0)+v});
+ d.boxes([cu?{l:"Für",lines:exCustLines(cu)}:{l:"Waren",lines:[{t:P.length+" "+tx("Stück"),b:1}]},{l:"Übersicht",lines:[[tx("Waren"),P.length+" "+tx("Stück")],[tx("Karat gesamt"),f2(ct)+" ct"],[tx("Gramm gesamt"),f2(tw)+" g"]]}]);
+ const C=d.cols([{h:"#",w:4},{h:"Ware",w:13},{h:"Beschreibung",w:wc?27:36},{h:"Karat",w:10,al:"r"},{h:"Gramm",w:10,al:"r"},...(wc?[{h:"Zertifikat",w:18}]:[]),{h:"Wert",w:13,al:"r"}]);
+ d.need(60);d.thead(C);
+ P.forEach((p,k)=>{const lp=exLb(p),d2=d2Ct(p);d.row(C,[{t:String(k+1),c:PC.mu},{t:p.code,b:1},{t:exDesc(p),s:[exStn(p),d2?"D2 "+f2(d2)+" ct":""].filter(Boolean).join(" · ")},{t:mainCt(p)?f2(mainCt(p))+" ct":""},{t:pTW(p)?f2(pTW(p))+" g":""},...(wc?[{t:exCertTxt(p)||"–",sz:7.6,c:exCertTxt(p)?PC.tx:PC.mu}]:[]),{t:lp?exInt(lp,p.cur):"–"}],{brk:()=>d.thead(C)})});
+ d.row(C,[{},{t:tx("Summe"),b:1},{t:P.length+" "+tx("Waren"),b:1},{t:f2(ct)+" ct",b:1},{t:f2(tw)+" g",b:1},...(wc?[{}]:[]),{t:Object.keys(lb).map(c=>exInt(lb[c],c)).join(" + ")||"–",b:1}],{bg:PC.bg,last:1,h:19});d.gap(8);
+ d.note(tx("Wert = Etikettpreis. Alle Angaben ohne Gewähr."))}
+/* Kundensicht als Excel */
+function exBuildCust(kind,wc){const r2=v=>Math.round((+v||0)*100)/100,r3=v=>Math.round((+v||0)*1000)/1000,H=a=>a.map(x=>tx(x));
+ if(kind==="items"){const P=ui.ex.m==="items"?exPP():exPick().flatMap(s=>exItems(s).map(x=>x.p));
+  const W=[H(["Nr.","Ware-Nr.","Bezeichnung","Gold","Steine","D2 ct","Karat (Hauptsteine)","Gramm (Gesamtgewicht)",...(wc?["Zertifikat"]:[]),"Wert","Währung"])];
+  P.forEach((p,k)=>{const lp=exLb(p);W.push([k+1,p.code,p.name||p.grp||"",exKar(p),exStn(p),r3(d2Ct(p))||"",r3(mainCt(p))||"",r3(pTW(p))||"",...(wc?[exCertTxt(p)]:[]),lp||"",lp?(p.cur||BC()):""])});
+  W.push(["",tx("Summe"),P.length+" "+tx("Waren"),"","",r3(P.reduce((a,p)=>a+d2Ct(p),0)),r3(P.reduce((a,p)=>a+mainCt(p),0)),r3(P.reduce((a,p)=>a+(pTW(p)||0),0)),...(wc?[""]:[]),P.reduce((a,p)=>a+exLb(p),0),""]);
+  return[[{en:"Item overview",tr:"Ürün listesi"}[lang]||"Warenübersicht",W]]}
+ const S=exPick(),V=[H(["Verkaufsnr.","Datum","Nr.","Ware-Nr.","Beschreibung","Steine","Karat (Hauptsteine)","Gramm (Gesamtgewicht)",...(wc?["Zertifikat","Status"]:[]),"Preis","Währung"])],T={};
+ S.forEach(s=>{const u=s.ms[0].unit,it=exItems(s),ein=s.ms.reduce((a,m)=>a+(m.unit===u?m.amount:(cvC(m.amount,m.unit,u)||m.amount)),0),pk=it.some(({p,m})=>{const pr=exPrice(p,m);return !pr||pr.a});T[u]=(T[u]||0)+ein;
+  if(!it.length)V.push([s.sno,dt(s.date),"","",s.ms.reduce((a,m)=>a+(mCnt(m)||0),0)+" "+tx("Stück"),"","","",...(wc?["",""]:[]),r2(ein),u]);
+  it.forEach(({p,m},k)=>{const pr=exPrice(p,m),cc=wc?exCerts(p):[];V.push([s.sno,dt(s.date),k+1,p.code,exDesc(p),exStn(p),r3(mainCt(p))||"",r3(pTW(p))||"",...(wc?[cc.map(x=>/^KARTE·/.test(x.cert)?tx("Kartenzertifikat"):x.cert).join(", "),cc.length?tx(cc.every(x=>x.ok)?"übergeben":"folgt"):""]:[]),pk?tx("im Paket"):r2(pr.v),pk?"":pr.c])});
+  if(pk&&it.length)V.push([s.sno,"","",tx("Paketpreis"),it.length+" "+tx("Stück"),"",r3(it.reduce((a,r)=>a+mainCt(r.p),0)),r3(it.reduce((a,r)=>a+(pTW(r.p)||0),0)),...(wc?["",""]:[]),r2(ein),u])});
+ Object.keys(T).forEach(u=>V.push([tx("Gesamt"),"","","","","","","",...(wc?["",""]:[]),r2(T[u]),u]));
+ return[[{en:"Invoice overview",tr:"Fatura özeti"}[lang]||"Rechnungsübersicht",V]]}
+act.exgo=async()=>{const e=ui.ex,k=exK();if(e.m==="items"?!exPP().length:!exPick().length){toast(e.m==="items"?"Keine Waren gewählt":"Keine Verkäufe gewählt");return}
+ const an=ui.anon;ui.anon=false;let blob,ext=e.f==="pdf"?"pdf":"xlsx";
+ const S=e.m==="sno"?exPick():[],nP=exPP().length,cu=exCust();
+ const lab0=e.m==="sno"?(S.length===1?S[0].sno:S.length+"_Verkaeufe"):e.m==="items"?(nP===1?exPP()[0].code:nP+"_Waren"):("Verkaeufe_"+((SPER.find(x=>x[0]===(e.per||"all"))||[,""])[1]).replace(/\s+/g,"_"));
+ const lab=(k==="int"?"":k==="inv"?"Rechnung_":"Warenuebersicht_")+(cu&&k!=="int"?cu.name.replace(/[^\p{L}\p{N}]+/gu,"_")+"_":"")+lab0;
+ try{toast(e.f==="pdf"?"PDF wird erstellt …":"Excel wird erstellt …");await new Promise(r=>setTimeout(r,30));
+  if(e.f!=="pdf")blob=xlsx(k==="int"?exBuild(e.m,!!e.c,e.m!=="items"&&!!e.w):exBuildCust(k,!!e.c));
+  else{const firm=data.user||"Pusula",title=tx(k==="int"?(e.m==="items"?"Warenliste":"Verkaufsbericht"):k==="inv"?"Rechnungsübersicht":"Warenübersicht");
+   const sub=(k==="items"||e.m==="items"?((e.m==="items"?nP:exPick().reduce((a,s)=>a+exItems(s).length,0))+" "+tx("Waren")):(tx("Zeitraum")+": "+exPer()))+" · "+tx("erstellt")+" "+exNow();
+   const d=pdfDoc({firm,firmSub:k==="int"?(data.pdfSub||"Pusula Mobile · "+tx("Buchführung")):(data.pdfSub||""),title,sub,foot:firm+" · "+title+(cu&&k!=="int"?" · "+cu.name:"")});
+   if(k==="int"){if(e.m==="items")pdfIntItems(d,exPP(),!!e.c);else pdfIntSales(d,exPick(),!!e.c,!!e.w)}
+   else if(k==="inv")pdfCustInv(d,exPick(),!!e.c,cu);
+   else pdfCustItems(d,e.m==="items"?exPP():exPick().flatMap(s=>exItems(s).map(x=>x.p)),!!e.c,cu);
+   blob=pdfBytes(d.finish(),title)}}
+ catch(err){console.error(err);ui.anon=an;toast("Fehler beim Erstellen");return}finally{ui.anon=an}
+ const name=((data.user||"Export")+"_"+lab).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/İ/g,"I").replace(/ß/g,"ss").replace(/[^A-Za-z0-9_.-]+/g,"_")+"."+ext;
+ try{const dd=await claude.use("downloads");if(dd)await dd.save({filename:name,data:blob});else{const f=new File([blob],name,{type:blob.type}),a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();a.remove()}toast(e.f==="pdf"?"PDF bereit":"Excel bereit")}catch(err){toast("Nicht gespeichert")}};
 const SECQ=["Wie heißt dein Vater?","Wie lautet der Mädchenname deiner Mutter?","In welcher Stadt bist du geboren?","Wie hieß dein erstes Haustier?","Wie hieß deine erste Schule?","Wie heißt dein bester Freund aus der Kindheit?","Was ist dein Lieblingsessen?","In welcher Straße bist du aufgewachsen?"];
 act.p3on=()=>{const f=ui.p3;if(f.a!==pw){toast("Aktuelles Passwort stimmt nicht");return}
  const q=[1,2].map(n=>f["q"+n]==="__own"?String(f["o"+n]||"").trim():f["q"+n]);

@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.80 (Komplettpaket)
+Pusula Mobile – Update 1.81 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.80.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.81.
 
 Änderungen:
+
+1.81 (11.12.2026)
+  - Export: neu „📄 PDF“ neben Excel – von der App selbst erstellt (offline, ohne anderes Programm); neu „Ansicht“: 🔒 Unsere Sicht (Verkaufsbericht bzw. Warenliste mit Kosten, Gewinn, Marge, Etikettpreis, anteiligen Paketpreisen und Zertifikat-Status) oder 👤 Kundensicht mit Auswahl 🧾 Rechnungsübersicht (Käufe je Verkaufsnummer mit Preisen, „im Paket“ + echter Paketpreis, Gesamtsumme, Zertifikate übergeben/folgt – ohne Kosten und Gewinn) oder 💍 Warenübersicht (nur Waren mit Gold, Steinen, Karat, Gramm, Zertifikat und Wert); Kundensicht auch als Excel; bei „Komplett“ jetzt Kunde wählbar; Firmenzeile für das PDF (z. B. Adresse · Telefon) eintragbar
 
 1.80 (11.12.2026)
   - Export verbessert: „Waren auswählen“ – einzelne Waren selbst anhaken (Filter Verkauft / Im Lager / Alle, Suche nach Nummer, „Alle angezeigten anhaken“) und nur diese mit Karat, Gramm, Gold, Steinen, Kosten, Verkaufspreis und Etikettpreis exportieren; bei „Komplett“ und „Verkaufsnummer“ neue Option „📋 Waren einzeln unter jedem Verkauf aufschreiben“ – im Blatt „Verkäufe“ steht unter jedem Verkauf jede Ware mit Karat, Gramm, Verkaufspreis und Etikettpreis; wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Preis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert; neue Spalte Etikettpreis überall
