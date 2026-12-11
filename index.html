@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.79";
+const VER="1.80";
 const HIST=[
+ ["1.80","11.12.2026",["Export verbessert: „Waren auswählen“ – einzelne Waren selbst anhaken (Filter Verkauft / Im Lager / Alle, Suche nach Nummer, „Alle angezeigten anhaken“) und nur diese mit Karat, Gramm, Gold, Steinen, Kosten, Verkaufspreis und Etikettpreis exportieren; bei „Komplett“ und „Verkaufsnummer“ neue Option „📋 Waren einzeln unter jedem Verkauf aufschreiben“ – im Blatt „Verkäufe“ steht unter jedem Verkauf jede Ware mit Karat, Gramm, Verkaufspreis und Etikettpreis; wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Preis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert; neue Spalte Etikettpreis überall"]],
  ["1.79","11.12.2026",["Neu unter Mehr: 📤 Export – Verkäufe als Excel-Tabelle: „Komplett“ (alle Verkäufe im gewählten Zeitraum: Blatt „Verkäufe“ je Verkaufsnummer mit Einnahme, Kosten, Gewinn, Gold, Karat und Summen + Blatt „Waren“), „Verkaufsnummer“ (nur angehakte Verkaufsnummern) oder „Einzelne Waren“ (jede verkaufte Ware eine Zeile mit Verkaufsnummer, Kunde, Gewicht, Karat, Steinen, Kosten und Verkaufspreis); Auswahl „📜 Zertifikate mitschreiben“: je Ware und je Verkauf Anzahl Zertifikate, wie viele abgegeben und wie viele noch fehlen (mit den fehlenden Nummern) plus eigenes Blatt „Zertifikate“ mit Status je Nummer"]],
  ["1.78","06.12.2026",["Lager: neue Prüfung für Einzelsteine – passen Karat der Lagerkarte und Karat in der Ware nicht zusammen (z. B. Karte 2,02 ct, Ware 2,03 ct → Bestand −0,01 ct) oder steckt derselbe Stein in mehreren Waren, erscheint „⚠️ Bitte prüfen“ (Übersicht, Lager-Liste mit Filter „Nur diese zeigen“, Lagerkarte und in der Fertigung direkt beim Stein); es wird nichts automatisch gelöscht oder geändert – auf der Lagerkarte kannst du per Tipp die Karte oder die Ware angleichen oder die Ware öffnen"]],
  ["1.77","05.12.2026",["Gold-Paket: Feingold wird jetzt je Teil gerundet/abgeschnitten (wie beim Händler) und dann addiert – die Summe passt damit zur eigenen Rechnung; je Teil gibt es das Feld „Feingold g (änderbar)“ zum direkten Eintragen (leer machen = wieder rechnen); darunter steht die Rechnung mit allen 4 Stellen"]],
@@ -925,6 +926,27 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Export verbessert: „Waren auswählen“ – einzelne Waren selbst anhaken (Filter Verkauft / Im Lager / Alle, Suche nach Nummer, „Alle angezeigten anhaken“) und nur diese mit Karat, Gramm, Gold, Steinen, Kosten, Verkaufspreis und Etikettpreis exportieren; bei „Komplett“ und „Verkaufsnummer“ neue Option „📋 Waren einzeln unter jedem Verkauf aufschreiben“ – im Blatt „Verkäufe“ steht unter jedem Verkauf jede Ware mit Karat, Gramm, Verkaufspreis und Etikettpreis; wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Preis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert; neue Spalte Etikettpreis überall ~ Export improved: “Select items” – tick single items yourself (filter Sold / In stock / All, search by number, “Tick all shown”) and export only these with carat, grams, gold, stones, costs, sale price and label price; for “Complete” and “Sale number” new option “📋 List items individually under each sale” – in the sheet “Sales” every item is listed under its sale with carat, grams, sale price and label price; if several items were sold as a package for one total, the price per item is split proportionally by label price and marked “proportional (package)”; new column label price everywhere ~ Dışa aktarma geliştirildi: „Ürün seç“ – tek tek ürünleri kendin işaretle (filtre Satıldı / Depoda / Hepsi, numaraya göre arama, „Gösterilenlerin hepsini işaretle“) ve sadece bunları karat, gram, altın, taşlar, maliyet, satış fiyatı ve etiket fiyatıyla dışa aktar; „Tamamı“ ve „Satış numarası“nda yeni seçenek „📋 Her satışın altına ürünleri tek tek yaz“ – „Satışlar“ sayfasında her satışın altında her ürün karat, gram, satış fiyatı ve etiket fiyatıyla yer alır; birden fazla ürün paket olarak tek toplam fiyata satıldıysa ürün başına fiyat etiket fiyatına göre orantılı bölünür ve „orantılı (paket)“ olarak işaretlenir; her yerde yeni sütun etiket fiyatı
+Waren auswählen ~ Select items ~ Ürün seç
+Du hakst einzelne Waren an (verkauft oder im Lager) – nur diese werden mit Karat, Gramm, Verkaufspreis und Etikettpreis aufgeschrieben. ~ You tick single items (sold or in stock) – only these are listed with carat, grams, sale price and label price. ~ Tek tek ürünleri işaretlersin (satılmış veya depoda) – sadece bunlar karat, gram, satış fiyatı ve etiket fiyatıyla yazılır.
+Alle Verkäufe im Zeitraum: Blatt „Verkäufe“ (je Verkaufsnummer mit Summen) und Blatt „Waren“ (jede verkaufte Ware einzeln). ~ All sales in the period: sheet “Sales” (per sale number with totals) and sheet “Items” (every sold item separately). ~ Dönemdeki tüm satışlar: „Satışlar“ sayfası (satış numarası başına toplamlarla) ve „Ürünler“ sayfası (satılan her ürün ayrı).
+2. Waren wählen ~ 2. Choose items ~ 2. Ürünleri seç
+Im Lager ~ In stock ~ Depoda
+Suchen (Nummer, z. B. R178, oder Bezeichnung) ~ Search (number, e.g. R178, or description) ~ Ara (numara, ör. R178, veya tanım)
+Alle angezeigten anhaken ~ Tick all shown ~ Gösterilenlerin hepsini işaretle
+… # weitere – bitte suchen ~ … # more – please search ~ … # tane daha – lütfen ara
+Keine Waren gefunden. ~ No items found. ~ Ürün bulunamadı.
+Keine Waren gewählt ~ No items selected ~ Ürün seçilmedi
+3. Optionen ~ 3. Options ~ 3. Seçenekler
+📋 Waren einzeln unter jedem Verkauf aufschreiben (Karat, Gramm, Verkaufspreis, Etikettpreis) ~ 📋 List items individually under each sale (carat, grams, sale price, label price) ~ 📋 Her satışın altına ürünleri tek tek yaz (karat, gram, satış fiyatı, etiket fiyatı)
+Wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Verkaufspreis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert. ~ If several items were sold as a package for one total, the sale price per item is split proportionally by label price and marked “proportional (package)”. ~ Birden fazla ürün paket olarak tek toplam fiyata satıldıysa, ürün başına satış fiyatı etiket fiyatına göre orantılı bölünür ve „orantılı (paket)“ olarak işaretlenir.
+Gramm (Gesamtgewicht) ~ Grams (total weight) ~ Gram (toplam ağırlık)
+Preis-Art ~ Price type ~ Fiyat türü
+Einzelpreis ~ Single price ~ Tek fiyat
+anteilig (Paket) ~ proportional (package) ~ orantılı (paket)
+Etikettpreis ~ Label price ~ Etiket fiyatı
+Währung Etikett ~ Label currency ~ Etiket para birimi
+Einnahme / Verkaufspreis ~ Income / sale price ~ Gelir / satış fiyatı
 Neu unter Mehr: 📤 Export – Verkäufe als Excel-Tabelle: „Komplett“ (alle Verkäufe im gewählten Zeitraum: Blatt „Verkäufe“ je Verkaufsnummer mit Einnahme, Kosten, Gewinn, Gold, Karat und Summen + Blatt „Waren“), „Verkaufsnummer“ (nur angehakte Verkaufsnummern) oder „Einzelne Waren“ (jede verkaufte Ware eine Zeile mit Verkaufsnummer, Kunde, Gewicht, Karat, Steinen, Kosten und Verkaufspreis); Auswahl „📜 Zertifikate mitschreiben“: je Ware und je Verkauf Anzahl Zertifikate, wie viele abgegeben und wie viele noch fehlen (mit den fehlenden Nummern) plus eigenes Blatt „Zertifikate“ mit Status je Nummer ~ New under More: 📤 Export – sales as an Excel table: “Complete” (all sales in the chosen period: sheet “Sales” per sale number with revenue, costs, profit, gold, carat and totals + sheet “Items”), “Sale number” (only ticked sale numbers) or “Single items” (every sold item in its own row with sale number, customer, weight, carat, stones, costs and sale price); option “📜 Include certificates”: per item and per sale the number of certificates, how many handed over and how many are still missing (with the missing numbers) plus a separate sheet “Certificates” with the status of each number ~ Mehr altında yeni: 📤 Dışa aktar – satışlar Excel tablosu olarak: „Tamamı“ (seçilen dönemdeki tüm satışlar: satış numarası başına gelir, maliyet, kâr, altın, karat ve toplamlarla „Satışlar“ sayfası + „Ürünler“ sayfası), „Satış numarası“ (sadece işaretlenen satış numaraları) veya „Tek tek ürünler“ (satılan her ürün satış numarası, müşteri, ağırlık, karat, taşlar, maliyet ve satış fiyatıyla ayrı satırda); „📜 Sertifikaları ekle“ seçeneği: ürün ve satış başına sertifika sayısı, kaçının verildiği ve kaçının hâlâ eksik olduğu (eksik numaralarla) ve her numaranın durumunu gösteren ayrı „Sertifikalar“ sayfası
 Export ~ Export ~ Dışa aktar
 Verkäufe und Waren als Excel – auf Wunsch mit Zertifikaten ~ Sales and items as Excel – with certificates if you like ~ Satışlar ve ürünler Excel olarak – istersen sertifikalarla
@@ -4676,59 +4698,89 @@ async function xSave2(kind){
   else{const f=new File([blob],name),a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;a.click()}
   toast("Excel bereit")}catch(e){toast("Nicht gespeichert")}}
 act.xl=d=>xSave(d.v);
-/* ---------- 1.79: Export (Verkäufe / Verkaufsnummer / einzelne Waren, optional mit Zertifikaten) ---------- */
+/* ---------- 1.79/1.80: Export (Verkäufe / Verkaufsnummer / ausgewählte Waren, optional Waren einzeln + Zertifikate) ---------- */
 function exSales(){const g={};data.moves.filter(m=>(m.type==="VB"||m.type==="VO")&&m.sno).forEach(m=>{(g[m.sno]=g[m.sno]||{sno:m.sno,date:m.date,pid:m.pid,ms:[]}).ms.push(m);if(String(m.date)<String(g[m.sno].date))g[m.sno].date=m.date});
  return Object.values(g).sort((a,b)=>String(a.date).localeCompare(String(b.date))||a.sno.localeCompare(b.sno,"de",{numeric:true}))}
 function exItems(s){const L=[],seen=new Set();s.ms.filter(m=>m.type==="VB").forEach(m=>mProds(m).forEach(p=>{if(seen.has(p.id))return;seen.add(p.id);L.push({p,m})}));return L}
-function exPrice(p,m){if(m.saleId){const s=data.sales.find(x=>x.id===m.saleId),l=s&&s.lines.find(l=>l.prod===p.id&&l.k==="VB");if(l)return{v:l.amount,c:s.cur}}
- return mProds(m).length===1?{v:m.amount,c:m.unit}:null}
+const exLb=p=>{try{return Number(lbFields(p).pr)||0}catch(_){return 0}};
+function exPrice(p,m){if(!m)return null;if(m.saleId){const s=data.sales.find(x=>x.id===m.saleId),l=s&&s.lines.find(l=>l.prod===p.id&&l.k==="VB");if(l)return{v:l.amount,c:s.cur}}
+ const ps=mProds(m);if(ps.length===1)return{v:m.amount,c:m.unit};if(!ps.some(q=>q.id===p.id))return null;
+ const wt=q=>exLb(q)||parse(q.cost)||1,sum=ps.reduce((a,q)=>a+wt(q),0);return{v:m.amount*wt(p)/sum,c:m.unit,a:1}}
 function exCerts(p){const L=[],why=cardNeed(p),seen=new Set();
  if(why)L.push({cert:"KARTE·"+p.code,type:"Kartenzertifikat ("+why+")",ct:(p.stones||[]).reduce((a,x)=>a+(parse(x.qty)||0),0)});
  (p.stones||[]).filter(x=>!x.d2&&x.sid).forEach(x=>{const st=data.stock.find(y=>y.id===x.sid);if(st&&st.name&&!seen.has(st.name)){seen.add(st.name);L.push({cert:st.name,type:x.type||st.type||"",ct:parse(x.qty)||parse(st.ct)})}});
  const ok=data.cfok||{};L.forEach(c=>{c.ok=!!ok[c.cert];const d=(data.cfdue||[]).find(x=>x.cert===c.cert);c.since=d?d.date:""});return L}
 const exOrd=p=>data.orders.find(o=>oItems(o).some(it=>Array.isArray(it.pids)&&it.pids.includes(p.id)));
+const exMv=p=>data.moves.find(m=>m.type==="VB"&&mProds(m).some(q=>q.id===p.id))||null;
 function exPick(){const e=ui.ex,A=exSales();if(e.m==="sno")return A.filter(s=>e.sel[s.sno]);const r=perRange(e.per||"all");return A.filter(s=>inR(s.date,r))}
-function exStat(S){let n=0,c=0,g=0;S.forEach(s=>exItems(s).forEach(({p})=>{n++;exCerts(p).forEach(x=>{c++;if(x.ok)g++})}));return{s:S.length,n,c,g,f:c-g}}
+const exPP=()=>data.prods.filter(p=>ui.ex.ip[p.id]);
+function exStat(){const e=ui.ex;let s=0,n=0,c=0,g=0;const add=p=>{n++;exCerts(p).forEach(x=>{c++;if(x.ok)g++})};
+ if(e.m==="items")exPP().forEach(add);else{const S=exPick();s=S.length;S.forEach(x=>exItems(x).forEach(({p})=>add(p)))}return{s,n,c,g,f:c-g}}
 function exList(){const e=ui.ex,q=String(e.q||"").trim().toLowerCase();const L=exSales().reverse().filter(s=>!q||(s.sno+" "+pnm(s.pid)+" "+dt(s.date)).toLowerCase().includes(q)).slice(0,q?200:60);
  return L.map(s=>{const it=exItems(s),k=it.length||s.ms.reduce((a,m)=>a+(mCnt(m)||0),0),C=it.reduce((a,{p})=>a.concat(exCerts(p)),[]),f=C.filter(x=>!x.ok).length;
   return `<label class="it" style="cursor:pointer"><div style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-exs="${esc(s.sno)}"${e.sel[s.sno]?" checked":""} style="width:22px;height:22px;flex:none"><div><b>${esc(s.sno)}</b> · ${esc(pnm(s.pid))}<small>${dt(s.date)} · ${k} Stück${C.length?" · 📜 "+(C.length-f)+"/"+C.length+(f?" · "+f+" fehlen":" ✓"):""}</small></div></div></label>`}).join("")||'<p class="mu">Keine Verkäufe gefunden.</p>'}
+function exPL(){const e=ui.ex,q=String(e.iq||"").trim().toLowerCase(),fl=e.if||"sold";
+ return data.prods.filter(p=>(fl==="all"||p.status===fl)&&(!q||pMatch(p,q)||(p.name||"").toLowerCase().includes(q))).sort((a,b)=>String(b.code).localeCompare(String(a.code),"de",{numeric:true}))}
+function exPList(){const e=ui.ex,q=String(e.iq||"").trim(),L=exPL(),V=L.slice(0,q?300:80);
+ return V.map(p=>{const m=p.status==="sold"?exMv(p):null,lp=exLb(p);return `<label class="it" style="cursor:pointer"><div style="display:flex;gap:10px;align-items:center"><input type="checkbox" data-exp="${p.id}"${e.ip[p.id]?" checked":""} style="width:22px;height:22px;flex:none"><div><b>${esc(shortCode(p.code))}</b> · ${esc(p.name||p.grp||"")}<small>${[ST[p.status]||"",mainCt(p)?f2(mainCt(p))+" ct":"",pTW(p)?f2(pTW(p))+" g":"",lp?"🏷️ "+lp+" "+SYM(p.cur||BC()):"",m?m.sno+" · "+pnm(m.pid):""].filter(Boolean).join(" · ")}</small></div></div></label>`}).join("")+(L.length>V.length?`<p class="mu">… ${L.length-V.length} weitere – bitte suchen</p>`:"")||'<p class="mu">Keine Waren gefunden.</p>'}
 function uEx(){const x=$("exl");if(x)x.innerHTML=exList()}
-function rExp(){const e=ui.ex||(ui.ex={m:"all",per:"all",c:true,sel:{},q:""}),S=exPick(),st=exStat(S),nSel=Object.keys(e.sel).filter(k=>e.sel[k]).length;
+function uExP(){const x=$("expl");if(x)x.innerHTML=exPList()}
+function rExp(){const e=ui.ex||(ui.ex={m:"all",per:"all",c:true,w:true,sel:{},ip:{},if:"sold",q:"",iq:""});e.ip=e.ip||{};if(e.w===undefined)e.w=true;if(!e.if)e.if="sold";
+ const st=exStat(),nSel=Object.keys(e.sel).filter(k=>e.sel[k]).length,nP=Object.keys(e.ip).filter(k=>e.ip[k]).length;
  $("s-exp").innerHTML=`<div class="bar"><span>Export</span><span>📤</span></div>
- <div class="card"><b>1. Was exportieren?</b><div class="tg" style="margin-top:8px">${TG("exm",e.m,[["all","Komplett"],["sno","Verkaufsnummer"],["items","Einzelne Waren"]])}</div>
- <p class="mu" style="margin:8px 0 0">${e.m==="all"?"Alle Verkäufe: Blatt „Verkäufe“ (je Verkaufsnummer eine Zeile mit Summen) und Blatt „Waren“ (jede verkaufte Ware einzeln).":e.m==="sno"?"Nur die unten angehakten Verkaufsnummern – Blatt „Verkäufe“ und alle Waren darin.":"Jede verkaufte Ware in einer eigenen Zeile – mit Verkaufsnummer, Kunde, Gewicht, Karat, Kosten und Verkaufspreis."}</p></div>
+ <div class="card"><b>1. Was exportieren?</b><div class="tg" style="margin-top:8px">${TG("exm",e.m,[["all","Komplett"],["sno","Verkaufsnummer"],["items","Waren auswählen"]])}</div>
+ <p class="mu" style="margin:8px 0 0">${e.m==="all"?"Alle Verkäufe im Zeitraum: Blatt „Verkäufe“ (je Verkaufsnummer mit Summen) und Blatt „Waren“ (jede verkaufte Ware einzeln).":e.m==="sno"?"Nur die unten angehakten Verkaufsnummern – Blatt „Verkäufe“ und alle Waren darin.":"Du hakst einzelne Waren an (verkauft oder im Lager) – nur diese werden mit Karat, Gramm, Verkaufspreis und Etikettpreis aufgeschrieben."}</p></div>
  ${e.m==="sno"?`<div class="card"><b>2. Verkaufsnummern wählen</b><input data-f="ui.ex.q" data-u="uEx" value="${esc(e.q||"")}" placeholder="Suchen (S2612…, Kunde oder Datum)" style="margin:8px 0" autocorrect="off" autocomplete="off" spellcheck="false"><div id="exl">${exList()}</div>${nSel?`<button class="sec sm" data-a="exclr" style="margin-top:6px">Auswahl leeren (${nSel})</button>`:""}</div>`
+ :e.m==="items"?`<div class="card"><b>2. Waren wählen</b><div class="chips" style="margin-top:8px">${[["sold","Verkauft"],["done","Im Lager"],["all","Alle"]].map(([v,t])=>`<button class="${e.if===v?"":"sec"}" data-a="exif" data-v="${v}">${t}</button>`).join("")}</div>
+  <input data-f="ui.ex.iq" data-u="uExP" value="${esc(e.iq||"")}" placeholder="Suchen (Nummer, z. B. R178, oder Bezeichnung)" style="margin:4px 0 8px" autocorrect="off" autocomplete="off" spellcheck="false">
+  <div class="row" style="margin:0 0 6px"><button class="sec sm" data-a="exiall">Alle angezeigten anhaken</button>${nP?`<button class="sec sm" data-a="exiclr">Auswahl leeren (${nP})</button>`:""}</div><div id="expl">${exPList()}</div></div>`
  :`<div class="card"><b>2. Zeitraum</b><div class="chips" style="margin-top:8px">${SPER.map(([v,t])=>`<button class="${(e.per||"all")===v?"":"sec"}" data-a="exper" data-v="${v}">${t}</button>`).join("")}</div></div>`}
- <div class="card"><b>3. Zertifikate</b><div style="margin-top:8px">${CB("ui.ex.c",e.c,"📜 Zertifikate mitschreiben (wie viele abgegeben, wie viele fehlen)",'data-r="1"')}</div>
- ${e.c?`<p class="mu" style="margin:6px 0 0">Je Ware und je Verkauf: Anzahl Zertifikate, davon abgegeben und noch fehlend (aus dem Zertifikat-Finder) – plus eigenes Blatt „Zertifikate“ mit jeder Nummer und Status.</p>`:""}</div>
- <div class="card"><div class="sum"><div><span class="mu">Anzahl Verkäufe</span><b>${st.s}</b></div><div><span class="mu">Anzahl Waren</span><b>${st.n}</b></div>${e.c?`<div><span class="mu">Zertifikate abgegeben</span><b>${st.g} / ${st.c}</b></div>`:""}</div>
+ <div class="card"><b>3. Optionen</b>${e.m!=="items"?`<div style="margin-top:8px">${CB("ui.ex.w",e.w,"📋 Waren einzeln unter jedem Verkauf aufschreiben (Karat, Gramm, Verkaufspreis, Etikettpreis)",'data-r="1"')}</div>`:""}
+ <div style="margin-top:8px">${CB("ui.ex.c",e.c,"📜 Zertifikate mitschreiben (wie viele abgegeben, wie viele fehlen)",'data-r="1"')}</div>
+ ${e.c?`<p class="mu" style="margin:6px 0 0">Je Ware und je Verkauf: Anzahl Zertifikate, davon abgegeben und noch fehlend (aus dem Zertifikat-Finder) – plus eigenes Blatt „Zertifikate“ mit jeder Nummer und Status.</p>`:""}
+ ${e.m!=="items"?`<p class="mu" style="margin:6px 0 0">Wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Verkaufspreis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert.</p>`:""}</div>
+ <div class="card"><div class="sum">${e.m!=="items"?`<div><span class="mu">Anzahl Verkäufe</span><b>${st.s}</b></div>`:""}<div><span class="mu">Anzahl Waren</span><b>${st.n}</b></div>${e.c?`<div><span class="mu">Zertifikate abgegeben</span><b>${st.g} / ${st.c}</b></div>`:""}</div>
  ${e.c&&st.c?`<p style="margin:8px 0 0">${st.f?`<b style="color:var(--out)">⚠️ ${st.f} ${st.f===1?"Zertifikat fehlt":"Zertifikate fehlen"} noch</b>`:`<b style="color:var(--in)">✓ Alle Zertifikate abgegeben</b>`}</p>`:""}
- <button data-a="exgo" style="margin-top:10px"${st.s?"":" disabled"}>⬇️ Excel exportieren</button></div>`}
+ <button data-a="exgo" style="margin-top:10px"${(e.m==="items"?st.n:st.s)?"":" disabled"}>⬇️ Excel exportieren</button></div>`}
 act.exm=d=>{ui.ex.m=d.v;render()};
 act.exper=d=>{ui.ex.per=d.v;render()};
+act.exif=d=>{ui.ex.if=d.v;render()};
 act.exclr=()=>{ui.ex.sel={};render()};
-document.addEventListener("change",e=>{const el=e.target;if(!el||!el.dataset||el.dataset.exs===undefined||!ui.ex)return;ui.ex.sel[el.dataset.exs]=el.checked;rExp()});
-function exBuild(S,mode,wc){const r2=v=>Math.round((+v||0)*100)/100,r3=v=>Math.round((+v||0)*1000)/1000,H=a=>a.map(x=>tx(x)),cv=(v,c,u)=>{const n=parse(v);return c===u?n:(cvC(n,c,u)||n)};
- const SH=[],W=[H(["Verkaufsnr.","Datum","Kunde","Für (Bestellung)","Bestellnr.","Ware-Nr.","Gruppe","Bezeichnung","Status","Gesamtgewicht g","Gold g","Karat (Hauptsteine)","D2 ct","Steine","Kosten","Währung Kosten","Verkaufspreis","Währung",...(wc?["Zertifikate","Anzahl Zertifikate","Abgegeben","Fehlen","Fehlende Zertifikate"]:[])])],
-  V=[H(["Verkaufsnr.","Datum","Kunde","Stück","Einnahme","Währung","Kosten (Wareneinsatz)","Gewinn","Gold g","Gesamtgewicht g","Karat (Hauptsteine)","D2 ct",...(wc?["Zertifikate","Abgegeben","Fehlen","Fehlende Zertifikate"]:[]),"Notiz"])],
-  Z=[H(["Verkaufsnr.","Datum","Kunde","Für (Bestellung)","Ware-Nr.","Zertifikat","Letzte 4","Art","ct","Status","Offen seit"])];
- const T={n:0,ein:{},cost:{},gold:0,tw:0,ct:0,d2:0,c:0,g:0};
- S.forEach(s=>{const u=s.ms[0].unit,buyer=pnm(s.pid),it=exItems(s);let cost=0,gold=0,tw=0,ct=0,d2=0,c=0,g=0;const miss=[];
-  it.forEach(({p,m})=>{const pr=exPrice(p,m),C=wc?exCerts(p):[],o=exOrd(p),fo=o&&o.pid!==s.pid?pnm(o.pid):"",f=C.filter(x=>!x.ok);
-   cost+=cv(p.cost,p.cur==="USD"?"USD":"EUR",u);gold+=p.w||0;tw+=pTW(p)||0;ct+=mainCt(p);d2+=d2Ct(p);c+=C.length;g+=C.length-f.length;f.forEach(x=>miss.push(x.cert));
-   W.push([s.sno,dt(s.date),buyer,fo,o?o.no||"":"",p.code,p.grp||"",p.name||"",tx(ST[p.status]||p.status||""),r3(pTW(p))||"",r3(p.w)||"",r3(mainCt(p))||"",r3(d2Ct(p))||"",mainSt(p).map(x=>[x.type,parse(x.qty)?f3(parse(x.qty))+" ct":"",x.color,x.clar].filter(Boolean).join(" ")).join(" + "),r2(p.cost)||"",p.cost?(p.cur||"EUR"):"",pr?r2(pr.v):"",pr?pr.c:"",
-    ...(wc?[C.map(x=>x.cert).join(", "),C.length,C.length-f.length,f.length,f.map(x=>x.cert).join(", ")]:[])]);
-   if(wc)C.forEach(x=>Z.push([s.sno,dt(s.date),buyer,fo,p.code,x.cert,st4(x.cert.replace(/^KARTE·/,"")),tx(x.type),x.ct?r3(x.ct):"",tx(x.ok?"Abgegeben":"Fehlt"),x.since?dt(x.since):""]))});
-  const ein=s.ms.reduce((a,m)=>a+cv(m.amount,m.unit,u),0),n=it.length||s.ms.reduce((a,m)=>a+(mCnt(m)||0),0);
-  V.push([s.sno,dt(s.date),buyer,n,r2(ein),u,it.length?r2(cost):"",it.length?r2(ein-cost):"",r3(gold)||"",r3(tw)||"",r3(ct)||"",r3(d2)||"",...(wc?[c,g,c-g,miss.join(", ")]:[]),[...new Set(s.ms.map(m=>m.note).filter(Boolean))].join(" | ")]);
-  T.n+=n;T.ein[u]=(T.ein[u]||0)+ein;if(it.length)T.cost[u]=(T.cost[u]||0)+cost;T.gold+=gold;T.tw+=tw;T.ct+=ct;T.d2+=d2;T.c+=c;T.g+=g});
- Object.keys(T.ein).forEach((u,i)=>V.push([i?"":tx("Summe"),"",i?"":S.length+" "+tx("Verkäufe"),i?"":T.n,r2(T.ein[u]),u,T.cost[u]!=null?r2(T.cost[u]):"",T.cost[u]!=null?r2(T.ein[u]-T.cost[u]):"",i?"":r3(T.gold),i?"":r3(T.tw),i?"":r3(T.ct),i?"":r3(T.d2),...(wc?(i?["","","",""]:[T.c,T.g,T.c-T.g,""]):[]),""]));
- if(W.length>1)W.push([tx("Summe"),"","","","","",W.length-1+" "+tx("Waren"),"","",r3(T.tw),r3(T.gold),r3(T.ct),r3(T.d2),"","","","","",...(wc?["",T.c,T.g,T.c-T.g,""]:[])]);
+act.exiclr=()=>{ui.ex.ip={};render()};
+act.exiall=()=>{exPL().slice(0,String(ui.ex.iq||"").trim()?300:80).forEach(p=>ui.ex.ip[p.id]=true);render()};
+document.addEventListener("change",e=>{const el=e.target;if(!el||!el.dataset||!ui.ex)return;
+ if(el.dataset.exs!==undefined){ui.ex.sel[el.dataset.exs]=el.checked;rExp()}else if(el.dataset.exp!==undefined){ui.ex.ip[el.dataset.exp]=el.checked;rExp()}});
+function exBuild(mode,wc,wi){const r2=v=>Math.round((+v||0)*100)/100,r3=v=>Math.round((+v||0)*1000)/1000,H=a=>a.map(x=>tx(x)),cv=(v,c,u)=>{const n=parse(v);return c===u?n:(cvC(n,c,u)||n)};
  const SN={en:["Sales","Items","Certificates"],tr:["Satışlar","Ürünler","Sertifikalar"]}[lang]||["Verkäufe","Waren","Zertifikate"];
- if(mode!=="items")SH.push([SN[0],V]);SH.push([SN[1],W]);if(wc)SH.push([SN[2],Z]);return SH}
-act.exgo=async()=>{const e=ui.ex,S=exPick();if(!S.length){toast("Keine Verkäufe gewählt");return}
- const an=ui.anon;ui.anon=false;let SH;try{SH=exBuild(S,e.m,!!e.c)}finally{ui.anon=an}
- const lab=e.m==="sno"?(S.length===1?S[0].sno:S.length+"_Verkaeufe"):((e.m==="items"?"Waren_einzeln":"Verkaeufe_komplett")+"_"+((SPER.find(x=>x[0]===(e.per||"all"))||[,""])[1]).replace(/\s+/g,"_"));
+ const CW=wc?["Zertifikate","Anzahl Zertifikate","Abgegeben","Fehlen","Fehlende Zertifikate"]:[];
+ const W=[H(["Verkaufsnr.","Datum","Kunde","Für (Bestellung)","Bestellnr.","Ware-Nr.","Gruppe","Bezeichnung","Status","Karat (Hauptsteine)","D2 ct","Gramm (Gesamtgewicht)","Gold g","Steine","Kosten","Währung Kosten","Verkaufspreis","Währung","Preis-Art","Etikettpreis","Währung Etikett",...CW])],
+  V=[H(["Verkaufsnr.","Datum","Kunde",...(wi?["Ware-Nr."]:[]),"Stück","Karat (Hauptsteine)","D2 ct","Gramm (Gesamtgewicht)","Gold g","Einnahme / Verkaufspreis","Währung","Kosten (Wareneinsatz)","Gewinn","Etikettpreis",...(wc?["Zertifikate","Abgegeben","Fehlen","Fehlende Zertifikate"]:[]),"Notiz"])],
+  Z=[H(["Verkaufsnr.","Datum","Kunde","Für (Bestellung)","Ware-Nr.","Zertifikat","Letzte 4","Art","ct","Status","Offen seit"])];
+ const T={n:0,ct:0,d2:0,tw:0,gold:0,c:0,g:0,lb:0,ein:{},cost:{}};
+ const wRow=(p,m,sno,date,buyer,bpid)=>{const pr=exPrice(p,m),C=wc?exCerts(p):[],o=exOrd(p),fo=o&&o.pid!==bpid?pnm(o.pid):"",f=C.filter(x=>!x.ok),lp=exLb(p);
+  W.push([sno,date?dt(date):"",buyer,fo,o?o.no||"":"",p.code,p.grp||"",p.name||"",tx(ST[p.status]||p.status||""),r3(mainCt(p))||"",r3(d2Ct(p))||"",r3(pTW(p))||"",r3(p.w)||"",mainSt(p).map(x=>[x.type,parse(x.qty)?f3(parse(x.qty))+" ct":"",x.color,x.clar].filter(Boolean).join(" ")).join(" + "),r2(p.cost)||"",p.cost?(p.cur||"EUR"):"",pr?r2(pr.v):"",pr?pr.c:"",pr?tx(pr.a?"anteilig (Paket)":"Einzelpreis"):"",lp||"",lp?(p.cur||BC()):"",
+   ...(wc?[C.map(x=>x.cert).join(", "),C.length,C.length-f.length,f.length,f.map(x=>x.cert).join(", ")]:[])]);
+  if(wc)C.forEach(x=>Z.push([sno,date?dt(date):"",buyer,fo,p.code,x.cert,st4(x.cert.replace(/^KARTE·/,"")),tx(x.type),x.ct?r3(x.ct):"",tx(x.ok?"Abgegeben":"Fehlt"),x.since?dt(x.since):""]));
+  T.n++;T.ct+=mainCt(p);T.d2+=d2Ct(p);T.tw+=pTW(p)||0;T.gold+=p.w||0;T.c+=C.length;T.g+=C.length-f.length;return{pr,C,f,lp}};
+ if(mode==="items"){exPP().sort((a,b)=>String(a.code).localeCompare(String(b.code),"de",{numeric:true})).forEach(p=>{const m=p.status==="sold"?exMv(p):null;const r=wRow(p,m,m?m.sno||"":"",m?m.date:"",m?pnm(m.pid):"",m?m.pid:0);T.lb+=r.lp;if(r.pr)T.ein[r.pr.c]=(T.ein[r.pr.c]||0)+r.pr.v});
+  W.push([tx("Summe"),"","","","","",T.n+" "+tx("Waren"),"","",r3(T.ct),r3(T.d2),r3(T.tw),r3(T.gold),"","","",...((k=>k.length===1?[r2(T.ein[k[0]]),k[0]]:[k.map(c=>f2(T.ein[c])+" "+c).join(" + "),""])(Object.keys(T.ein))),"",r2(T.lb)||"","",...(wc?["",T.c,T.g,T.c-T.g,""]:[])]);
+  const SH=[[SN[1],W]];if(wc)SH.push([SN[2],Z]);return SH}
+ const S=exPick();
+ S.forEach(s=>{const u=s.ms[0].unit,buyer=pnm(s.pid),it=exItems(s);let cost=0,gold=0,tw=0,ct=0,d2=0,c=0,g=0,lb=0;const miss=[],sub=[];
+  it.forEach(({p,m})=>{const r=wRow(p,m,s.sno,s.date,buyer,s.pid),pc=cv(p.cost,p.cur==="USD"?"USD":"EUR",u),pv=r.pr?cv(r.pr.v,r.pr.c,u):null;
+   cost+=pc;gold+=p.w||0;tw+=pTW(p)||0;ct+=mainCt(p);d2+=d2Ct(p);c+=r.C.length;g+=r.C.length-r.f.length;lb+=r.lp;r.f.forEach(x=>miss.push(x.cert));
+   if(wi)sub.push([s.sno,"","  ↳",p.code,1,r3(mainCt(p))||"",r3(d2Ct(p))||"",r3(pTW(p))||"",r3(p.w)||"",pv!=null?r2(pv):"",pv!=null?u+(r.pr.a?" · "+tx("anteilig (Paket)"):""):"",r2(pc)||"",pv!=null?r2(pv-pc):"",r.lp||"",...(wc?[r.C.length,r.C.length-r.f.length,r.f.length,r.f.map(x=>x.cert).join(", ")]:[]),[p.name,mainSt(p).map(x=>[x.type,x.color,x.clar].filter(Boolean).join(" ")).join(" + ")].filter(Boolean).join(" · ")])});
+  const ein=s.ms.reduce((a,m)=>a+cv(m.amount,m.unit,u),0),n=it.length||s.ms.reduce((a,m)=>a+(mCnt(m)||0),0);
+  V.push([s.sno,dt(s.date),buyer,...(wi?[""]:[]),n,r3(ct)||"",r3(d2)||"",r3(tw)||"",r3(gold)||"",r2(ein),u,it.length?r2(cost):"",it.length?r2(ein-cost):"",r2(lb)||"",...(wc?[c,g,c-g,miss.join(", ")]:[]),[...new Set(s.ms.map(m=>m.note).filter(Boolean))].join(" | ")]);
+  sub.forEach(x=>V.push(x));
+  T.ein[u]=(T.ein[u]||0)+ein;if(it.length)T.cost[u]=(T.cost[u]||0)+cost;T.lb+=lb;T.sn=(T.sn||0)+n});
+ Object.keys(T.ein).forEach((u,i)=>V.push([i?"":tx("Summe"),"",i?"":S.length+" "+tx("Verkäufe"),...(wi?[""]:[]),i?"":T.sn,i?"":r3(T.ct),i?"":r3(T.d2),i?"":r3(T.tw),i?"":r3(T.gold),r2(T.ein[u]),u,T.cost[u]!=null?r2(T.cost[u]):"",T.cost[u]!=null?r2(T.ein[u]-T.cost[u]):"",i?"":r2(T.lb),...(wc?(i?["","","",""]:[T.c,T.g,T.c-T.g,""]):[]),""]));
+ if(W.length>1)W.push([tx("Summe"),"","","","","",T.n+" "+tx("Waren"),"","",r3(T.ct),r3(T.d2),r3(T.tw),r3(T.gold),"","","","","","",r2(T.lb)||"","",...(wc?["",T.c,T.g,T.c-T.g,""]:[])]);
+ const SH=[[SN[0],V],[SN[1],W]];if(wc)SH.push([SN[2],Z]);return SH}
+act.exgo=async()=>{const e=ui.ex;if(e.m==="items"?!exPP().length:!exPick().length){toast(e.m==="items"?"Keine Waren gewählt":"Keine Verkäufe gewählt");return}
+ const an=ui.anon;ui.anon=false;let SH;try{SH=exBuild(e.m,!!e.c,e.m!=="items"&&!!e.w)}finally{ui.anon=an}
+ const S=e.m==="sno"?exPick():[],nP=exPP().length;
+ const lab=e.m==="sno"?(S.length===1?S[0].sno:S.length+"_Verkaeufe"):e.m==="items"?(nP===1?exPP()[0].code:nP+"_Waren"):("Verkaeufe_komplett_"+((SPER.find(x=>x[0]===(e.per||"all"))||[,""])[1]).replace(/\s+/g,"_"));
  const name=(data.user||"Export")+"_"+lab+".xlsx";
  try{const blob=xlsx(SH),d=await claude.use("downloads");if(d)await d.save({filename:name,data:blob});else{const f=new File([blob],name),a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;a.click()}toast("Excel bereit")}catch(err){toast("Nicht gespeichert")}};
 const SECQ=["Wie heißt dein Vater?","Wie lautet der Mädchenname deiner Mutter?","In welcher Stadt bist du geboren?","Wie hieß dein erstes Haustier?","Wie hieß deine erste Schule?","Wie heißt dein bester Freund aus der Kindheit?","Was ist dein Lieblingsessen?","In welcher Straße bist du aufgewachsen?"];

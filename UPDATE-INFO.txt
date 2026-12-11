@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.79 (Komplettpaket)
+Pusula Mobile – Update 1.80 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.79.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.80.
 
 Änderungen:
+
+1.80 (11.12.2026)
+  - Export verbessert: „Waren auswählen“ – einzelne Waren selbst anhaken (Filter Verkauft / Im Lager / Alle, Suche nach Nummer, „Alle angezeigten anhaken“) und nur diese mit Karat, Gramm, Gold, Steinen, Kosten, Verkaufspreis und Etikettpreis exportieren; bei „Komplett“ und „Verkaufsnummer“ neue Option „📋 Waren einzeln unter jedem Verkauf aufschreiben“ – im Blatt „Verkäufe“ steht unter jedem Verkauf jede Ware mit Karat, Gramm, Verkaufspreis und Etikettpreis; wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Preis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert; neue Spalte Etikettpreis überall
 
 1.79 (11.12.2026)
   - Neu unter Mehr: 📤 Export – Verkäufe als Excel-Tabelle: „Komplett“ (alle Verkäufe im gewählten Zeitraum: Blatt „Verkäufe“ je Verkaufsnummer mit Einnahme, Kosten, Gewinn, Gold, Karat und Summen + Blatt „Waren“), „Verkaufsnummer“ (nur angehakte Verkaufsnummern) oder „Einzelne Waren“ (jede verkaufte Ware eine Zeile mit Verkaufsnummer, Kunde, Gewicht, Karat, Steinen, Kosten und Verkaufspreis); Auswahl „📜 Zertifikate mitschreiben“: je Ware und je Verkauf Anzahl Zertifikate, wie viele abgegeben und wie viele noch fehlen (mit den fehlenden Nummern) plus eigenes Blatt „Zertifikate“ mit Status je Nummer
