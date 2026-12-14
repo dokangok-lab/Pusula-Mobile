@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.84 (Komplettpaket)
+Pusula Mobile – Update 1.85 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.84.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.85.
 
 Änderungen:
+
+1.85 (14.12.2026)
+  - Steine sortieren: getrennt nach Version – 1 ct Oval, 1 ct Radiant, CVD/Echt usw. stehen jeweils einzeln (unter der Größe gruppiert), dazu „Summe je Form“; der Lager-Abgleich zählt nur Einzelsteine mit gleicher Form (und Herkunft) als passend; in der Bestellung Hinweis, wenn keine Steinform gewählt ist; je Bestellung und im WhatsApp-Text Steine je Version
 
 1.84 (14.12.2026)
   - Bestellungen: Karat-Menge – wählt man bei einer Position die Steingröße (z. B. 1 ct) und die Anzahl, zeigt die App sofort, wie viel Karat Steine sortiert werden müssen (z. B. 20 × 1,00 ct = 20,00 ct), je Position, je Bestellung („💎 Steine gesamt“, bei Teil-Lieferung „noch … ct zu sortieren“) und auch im WhatsApp-/Teilen-Text; unter Bestellungen neue Übersicht „💎 Steine sortieren“: alle noch offenen Steine aus aktiven Bestellungen nach Steingröße (mit Form, Herkunft und Bestellnummern) samt Summe – und wie viele passende Einzelsteine im Lager sind (Toleranz ± 0,02 / 0,05 / 0,10 ct wählbar)

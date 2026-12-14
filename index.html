@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.84";
+const VER="1.85";
 const HIST=[
+ ["1.85","14.12.2026",["Steine sortieren: getrennt nach Version – 1 ct Oval, 1 ct Radiant, CVD/Echt usw. stehen jeweils einzeln (unter der Größe gruppiert), dazu „Summe je Form“; der Lager-Abgleich zählt nur Einzelsteine mit gleicher Form (und Herkunft) als passend; in der Bestellung Hinweis, wenn keine Steinform gewählt ist; je Bestellung und im WhatsApp-Text Steine je Version"]],
  ["1.84","14.12.2026",["Bestellungen: Karat-Menge – wählt man bei einer Position die Steingröße (z. B. 1 ct) und die Anzahl, zeigt die App sofort, wie viel Karat Steine sortiert werden müssen (z. B. 20 × 1,00 ct = 20,00 ct), je Position, je Bestellung („💎 Steine gesamt“, bei Teil-Lieferung „noch … ct zu sortieren“) und auch im WhatsApp-/Teilen-Text; unter Bestellungen neue Übersicht „💎 Steine sortieren“: alle noch offenen Steine aus aktiven Bestellungen nach Steingröße (mit Form, Herkunft und Bestellnummern) samt Summe – und wie viele passende Einzelsteine im Lager sind (Toleranz ± 0,02 / 0,05 / 0,10 ct wählbar)"]],
  ["1.83","14.12.2026",["Lager: der Kasten „⚠️ Bitte prüfen“ steht auf der Lagerkarte jetzt ganz oben über den Daten, damit man ihn sofort sieht"]],
  ["1.82","11.12.2026",["Export verbessert: 👤 Kundensicht – eigenen Namen und Anschrift nur für dieses Dokument eintragen (der gespeicherte Name bleibt unverändert); Firmenname im PDF änderbar; Warenübersicht zeigt jetzt den Verkaufspreis (nicht verkaufte Waren: Etikettpreis, mit Hinweis; wählbar auch Etikettpreis oder ohne Preis); in unserer Sicht steht der Verkaufspreis groß, der Etikettpreis nur klein darunter; PDF/Excel wird nicht mehr in einer eigenen Seite geöffnet: am iPhone öffnet sich direkt „Teilen“ (In Dateien sichern, WhatsApp, Mail, AirDrop …), am Laptop wird die Datei heruntergeladen – zusätzlich Knöpfe „📤 Teilen“ und „⬇️ Herunterladen“"]],
@@ -930,6 +931,15 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Steine sortieren: getrennt nach Version – 1 ct Oval, 1 ct Radiant, CVD/Echt usw. stehen jeweils einzeln (unter der Größe gruppiert), dazu „Summe je Form“; der Lager-Abgleich zählt nur Einzelsteine mit gleicher Form (und Herkunft) als passend; in der Bestellung Hinweis, wenn keine Steinform gewählt ist; je Bestellung und im WhatsApp-Text Steine je Version ~ Sort stones: split by version – 1 ct oval, 1 ct radiant, CVD/natural etc. each listed separately (grouped under the size), plus “Total per shape”; the stock check only counts single stones with the same shape (and origin) as matching; in the order a hint if no stone shape is chosen; per order and in the WhatsApp text stones per version ~ Taş ayır: versiyona göre ayrı – 1 ct oval, 1 ct radiant, CVD/doğal vb. her biri ayrı listelenir (boyuta göre gruplu), ayrıca „Şekle göre toplam“; depo karşılaştırması sadece aynı şekildeki (ve menşedeki) tek taşları uygun sayar; siparişte taş şekli seçilmemişse uyarı; sipariş başına ve WhatsApp metninde versiyona göre taşlar
+Noch offene Positionen aller aktiven Bestellungen – getrennt nach Größe, Form und Herkunft ~ Still open positions of all active orders – split by size, shape and origin ~ Tüm aktif siparişlerin açık pozisyonları – boyut, şekil ve menşeye göre ayrı
+⚠️ ohne Form – in der Bestellung Steinform wählen ~ ⚠️ no shape – choose stone shape in the order ~ ⚠️ şekilsiz – siparişte taş şeklini seç
+ohne Form – in der Bestellung Steinform wählen ~ no shape – choose stone shape in the order ~ şekilsiz – siparişte taş şeklini seç
+⚠️ Steinform wählen (z. B. Oval, Radiant), damit beim Sortieren getrennt wird ~ ⚠️ Choose stone shape (e.g. oval, radiant) so sorting is split ~ ⚠️ Taş şeklini seç (ör. oval, radiant), ayırırken ayrı tutulsun
+Steinform wählen (z. B. Oval, Radiant), damit beim Sortieren getrennt wird ~ Choose stone shape (e.g. oval, radiant) so sorting is split ~ Taş şeklini seç (ör. oval, radiant), ayırırken ayrı tutulsun
+Summe je Form ~ Total per shape ~ Şekle göre toplam
+ohne Form ~ no shape ~ şekilsiz
+# ohne Formangabe ~ # without shape ~ # şekil bilgisi yok
 Bestellungen: Karat-Menge – wählt man bei einer Position die Steingröße (z. B. 1 ct) und die Anzahl, zeigt die App sofort, wie viel Karat Steine sortiert werden müssen (z. B. 20 × 1,00 ct = 20,00 ct), je Position, je Bestellung („💎 Steine gesamt“, bei Teil-Lieferung „noch … ct zu sortieren“) und auch im WhatsApp-/Teilen-Text; unter Bestellungen neue Übersicht „💎 Steine sortieren“: alle noch offenen Steine aus aktiven Bestellungen nach Steingröße (mit Form, Herkunft und Bestellnummern) samt Summe – und wie viele passende Einzelsteine im Lager sind (Toleranz ± 0,02 / 0,05 / 0,10 ct wählbar) ~ Orders: carat quantity – if you choose the stone size (e.g. 1 ct) and the quantity for a position, the app shows right away how many carats of stones have to be sorted (e.g. 20 × 1.00 ct = 20.00 ct), per position, per order (“💎 Stones total”, with partial delivery “still … ct to sort”) and in the WhatsApp/share text; under Orders new overview “💎 Sort stones”: all still open stones from active orders by stone size (with shape, origin and order numbers) with total – and how many matching single stones are in stock (tolerance ± 0.02 / 0.05 / 0.10 ct selectable) ~ Siparişler: karat miktarı – bir pozisyonda taş boyutunu (ör. 1 ct) ve adedi seçince uygulama hemen kaç karat taş ayrılması gerektiğini gösterir (ör. 20 × 1,00 ct = 20,00 ct), pozisyon başına, sipariş başına („💎 Toplam taş“, kısmi teslimde „hâlâ … ct ayrılacak“) ve WhatsApp/paylaş metninde; Siparişler altında yeni özet „💎 Taş ayır“: aktif siparişlerdeki tüm açık taşlar taş boyutuna göre (şekil, menşe ve sipariş numaralarıyla) toplamıyla – ve depoda kaç uygun tek taş olduğu (tolerans ± 0,02 / 0,05 / 0,10 ct seçilebilir)
 Zu sortieren ~ To sort ~ Ayrılacak
 💎 Steine gesamt ~ 💎 Stones total ~ 💎 Toplam taş
@@ -942,6 +952,7 @@ Noch offene Positionen aller aktiven Bestellungen, nach Steingröße ~ Still ope
 📦 Lager: # passend ~ 📦 Stock: # matching ~ 📦 Depo: # uygun
 Lager: # passend ~ Stock: # matching ~ Depo: # uygun
 fehlen # ~ # missing ~ # eksik
+Lager passend = Größe ~ Stock matching = size ~ Depo uygun = boyut
 Toleranz Lager: ~ Stock tolerance: ~ Depo toleransı:
 z. B. 1,25 ~ e.g. 1.25 ~ ör. 1,25
 Lager: der Kasten „⚠️ Bitte prüfen“ steht auf der Lagerkarte jetzt ganz oben über den Daten, damit man ihn sofort sieht ~ Stock: the “⚠️ Please check” box on the stock card is now at the very top above the data so you see it immediately ~ Depo: depo kartındaki „⚠️ Lütfen kontrol edin“ kutusu artık en üstte, verilerin üzerinde – hemen görünür
@@ -2973,17 +2984,26 @@ const ordTxt=o=>oItems(o).map(x=>x.qty+"× "+itemTxt(x)+(x.pnote?" ("+x.pnote+")
 /* 1.84: Karat-Menge – wie viel Karat Steine sortiert werden müssen */
 const itCt=x=>x?(parse(x.ct==="x"?x.ctc:x.ct)||0):0;
 const stSort=(n,c)=>n+" × "+f2(c)+" ct = "+f2(n*c)+" ct";
+function oVer(o){const G={};oItems(o).forEach(x=>{const c=itCt(x),q=Number(x.qty)||0;if(!(c>0&&q>0))return;const k=stVer({c,form:x.form||"",nat:x.nat||""});const g=G[k]||(G[k]={k,n:0,t:0,c});g.n+=q;g.t+=q*c});return Object.values(G).sort((a,b)=>a.c-b.c||a.k.localeCompare(b.k))}
 function oStones(o,open){let n=0,t=0;oItems(o).forEach(x=>{const c=itCt(x),q=open?itOpen(x):(Number(x.qty)||0);if(c>0&&q>0){n+=q;t+=q*c}});return{n,t}}
-function uOfSt(){const e=$("ofst"),c=ui.of&&ui.of.cur;if(!e||!c)return;const k=itCt(c),q=Math.round(parse(c.qty))||0;e.innerHTML=k>0&&q>0?"💎 Zu sortieren: <b>"+esc(stSort(q,k))+"</b>":"";e.style.display=k>0&&q>0?"":"none"}
+const ofStH=c=>{const k=itCt(c),q=Math.round(parse(c.qty))||0;if(!(k>0&&q>0))return"";return "💎 Zu sortieren: <b>"+esc(stSort(q,k))+"</b>"+(c.form||c.nat?" · "+esc([c.form,c.nat].filter(Boolean).join(" · ")):"")+(c.form?"":"<br><small style=\"color:#f0a020\">⚠️ Steinform wählen (z. B. Oval, Radiant), damit beim Sortieren getrennt wird</small>")};
+function uOfSt(){const e=$("ofst"),c=ui.of&&ui.of.cur;if(!e||!c)return;const t=ofStH(c);e.innerHTML=t;e.style.display=t?"":"none"}
 const OTOL=[["0.02","± 0,02"],["0.05","± 0,05"],["0.1","± 0,10"]];
+const fNorm=s=>String(s||"").toLowerCase().replace(/\(.*?\)/g,"").replace(/[^a-zäöüß]/g,"");
+const fSame=(a,b)=>{const x=fNorm(a),y=fNorm(b);return !!x&&!!y&&(x===y||x.startsWith(y)||y.startsWith(x))};
+const stVer=g=>[f2(g.c)+" ct",g.form||"",g.nat||""].filter(Boolean).join(" · ");
 function oSortBox(){const G={};data.orders.filter(o=>!o.done).forEach(o=>oItems(o).forEach(x=>{const c=itCt(x),q=itOpen(x);if(!(c>0&&q>0))return;const k=[f2(c),x.form||"",x.nat||""].join("|");const g=G[k]||(G[k]={c,form:x.form||"",nat:x.nat||"",n:0,os:[]});g.n+=q;if(!g.os.includes(o.no))g.os.push(o.no)}));
- const L=Object.values(G).sort((a,b)=>a.c-b.c||a.form.localeCompare(b.form));if(!L.length)return"";
+ const L=Object.values(G).sort((a,b)=>a.c-b.c||(a.form||"~").localeCompare(b.form||"~")||a.nat.localeCompare(b.nat));if(!L.length)return"";
  const tol=Number(ui.otol||0.05),ST=data.stock.filter(s=>s.group==="Stein"&&s.active!==false&&isSingle(s)&&qtyOf(s.id)>1e-6);
  const tn=L.reduce((a,g)=>a+g.n,0),tt=L.reduce((a,g)=>a+g.n*g.c,0);
- return `<div class="card"><div class="it" style="border:0;padding-top:0"><div><b>💎 Steine sortieren</b><small>Noch offene Positionen aller aktiven Bestellungen, nach Steingröße</small></div><div class="r" style="white-space:nowrap"><b>${tn} Stück</b><small>${f2(tt)} ct</small></div></div>
- ${L.map(g=>{const m=ST.filter(s=>Math.abs(parse(s.ct)-g.c)<=tol+1e-9),mt=m.reduce((a,s)=>a+parse(s.ct),0);
-  return `<div class="it"><div><b>${esc(stSort(g.n,g.c))}</b><small>${[g.form,g.nat].filter(Boolean).map(esc).join(" · ")}${g.form||g.nat?" · ":""}${esc(g.os.join(", "))}</small>${ST.length?`<small class="${m.length>=g.n?"in":m.length?"":"out"}">📦 Lager: ${m.length} passend (${f2(Math.max(0,g.c-tol))}–${f2(g.c+tol)} ct${m.length?" · "+f2(mt)+" ct":""})${m.length<g.n?" – fehlen "+(g.n-m.length):" ✓"}</small>`:""}</div><div class="r" style="white-space:nowrap"><b>${f2(g.n*g.c)} ct</b></div></div>`}).join("")}
- ${ST.length?`<div class="chips" style="margin-top:8px"><span class="mu" style="align-self:center">Toleranz Lager:</span>${OTOL.map(([v,t])=>`<button class="${String(ui.otol||"0.05")===v?"":"sec"}" data-a="otol" data-v="${v}">${t} ct</button>`).join("")}</div>`:""}</div>`}
+ const F2={};L.forEach(g=>{const k=g.form||"ohne Form";const f=F2[k]||(F2[k]={n:0,t:0});f.n+=g.n;f.t+=g.n*g.c});
+ let last=null;
+ return `<div class="card"><div class="it" style="border:0;padding-top:0"><div><b>💎 Steine sortieren</b><small>Noch offene Positionen aller aktiven Bestellungen – getrennt nach Größe, Form und Herkunft</small></div><div class="r" style="white-space:nowrap"><b>${tn} Stück</b><small>${f2(tt)} ct</small></div></div>
+ ${L.map(g=>{const near=ST.filter(s=>Math.abs(parse(s.ct)-g.c)<=tol+1e-9),m=near.filter(s=>(!g.form||fSame(s.type,g.form))&&(!g.nat||!s.nat||s.nat===g.nat)&&(!g.nat||s.nat===g.nat)),uk=g.form?near.filter(s=>!s.type).length:0,mt=m.reduce((a,s)=>a+parse(s.ct),0);
+  const head=last!==f2(g.c)?`<div class="lbl" style="margin:10px 0 2px"><b>${f2(g.c)} ct</b></div>`:"";last=f2(g.c);
+  return `${head}<div class="it"><div><b>${esc([g.form||"ohne Form",g.nat].filter(Boolean).join(" · "))}</b>${g.form?"":`<small style="color:#f0a020">⚠️ ohne Form – in der Bestellung Steinform wählen</small>`}<small>${esc(stSort(g.n,g.c))} · ${esc(g.os.join(", "))}</small>${ST.length?`<small class="${m.length>=g.n?"in":m.length?"":"out"}">📦 Lager: ${m.length} passend${m.length?" ("+f2(mt)+" ct)":""}${m.length<g.n?" – fehlen "+(g.n-m.length):" ✓"}${uk?" · "+uk+" ohne Formangabe":""}</small>`:""}</div><div class="r" style="white-space:nowrap"><b>${g.n} Stück</b><small>${f2(g.n*g.c)} ct</small></div></div>`}).join("")}
+ ${Object.keys(F2).length>1?`<div class="lbl" style="margin:12px 0 4px"><b>Summe je Form</b></div><div class="chips">${Object.entries(F2).map(([k,v])=>`<span class="pill">${esc(k)}: ${v.n} Stück · ${f2(v.t)} ct</span>`).join("")}</div>`:""}
+ ${ST.length?`<div class="chips" style="margin-top:8px"><span class="mu" style="align-self:center">Lager passend = Größe</span>${OTOL.map(([v,t])=>`<button class="${String(ui.otol||"0.05")===v?"":"sec"}" data-a="otol" data-v="${v}">${t} ct</button>`).join("")}</div>`:""}</div>`}
 act.otol=d=>{ui.otol=d.v;render()};
 /* Ware ↔ Bestellung */
 const itPids=x=>(x.pids||[]).filter(id=>data.prods.some(p=>p.id===id));
@@ -3019,10 +3039,10 @@ function ordForm(){const f=ui.of=(ui.of&&ui.of.cur)?ui.of:newOf(),c=f.cur,n=f.it
  ${c.model==="__new"?`<div class="row" style="margin:-4px 0 10px"><input id="mNew" placeholder="z. B. Tiffany Style" autocorrect="off"><button class="sec" data-a="madd" style="flex:0 0 34%">Hinzufügen</button></div>`:""}
  ${c.art==="Anderes (selbst eingeben)"?F("Bezeichnung",I("ui.of.cur.own",c.own,"z. B. Collier",'autocorrect="off"')):""}
  <div class="g2">${F("Metall",S("ui.of.cur.met",c.met,OMET,'data-r="1"'))}${F("Feingehalt",S("ui.of.cur.fein",c.fein,OFEIN))}</div>
- <div class="g2">${F("Steinart / Herkunft",S("ui.of.cur.nat",c.nat||"",SNAT))}${F("Steinform",S("ui.of.cur.form",c.form||"",[["","– wählen –"],...L_FORM]))}</div>
+ <div class="g2">${F("Steinart / Herkunft",S("ui.of.cur.nat",c.nat||"",SNAT))}${F("Steinform",S("ui.of.cur.form",c.form||"",[["","– wählen –"],...L_FORM],'data-r="1"'))}</div>
  <div class="g2">${F("Steingröße (ct)",S("ui.of.cur.ct",c.ct,OCT,'data-r="1"'))}${F("Anzahl",I("ui.of.cur.qty",c.qty,"",'inputmode="decimal" data-u="uOf"'))}</div>
  ${c.ct==="x"?F("Steingröße selbst (ct)",I("ui.of.cur.ctc",c.ctc,"z. B. 1,25",'inputmode="decimal" data-u="uOf"')):""}
- ${(k=>{const q=Math.round(parse(c.qty))||0;return `<p id="ofst" style="margin:-4px 0 10px;color:var(--ac,#5a36c9)${k>0&&q>0?"":";display:none"}">${k>0&&q>0?"💎 Zu sortieren: <b>"+esc(stSort(q,k))+"</b>":""}</p>`})(itCt(c))}
+ ${(t=>`<p id="ofst" style="margin:-4px 0 10px;color:var(--ac,#5a36c9)${t?"":";display:none"}">${t}</p>`)(ofStH(c))}
  ${c.met==="Gold"?F("Goldfarbe",S("ui.of.cur.col",c.col,OCOL,'data-r="1"'))+(c.col==="c"?F("Davon Gelb (Rest ist Weiß)",I("ui.of.cur.cy",c.cy,"",'inputmode="decimal" data-u="uOf"')):"")+'<p class="mu" id="ofw" style="margin:0 0 8px"></p>':""}
  ${F("Notiz zu dieser Position",I("ui.of.cur.pnote",c.pnote||"","z. B. Ringgröße 54, Gravur „A & M“"))}
  <button class="sec" data-a="oadd">+ Position hinzufügen</button>
@@ -3061,7 +3081,7 @@ function ordShareTxt(o){const p=data.people.find(x=>x.id===o.pid),L=[];
  L.push("");oItems(o).forEach((x,i)=>{
   L.push((i+1)+") "+x.qty+"× "+itemTxt(x));if(x.pnote)L.push("   📝 "+x.pnote);if(itCt(x)>0)L.push("   💎 "+stSort(Number(x.qty)||0,itCt(x)));
   const op=itOpen(x);if(itGot(x))L.push("   "+(op?"noch "+op+" offen":"✓ geliefert"))});
- L.push("","Menge gesamt: "+oQty(o)+" Stück");{const s=oStones(o);if(s.n)L.push("Steine gesamt: "+s.n+" Stück · "+f2(s.t)+" ct")}if(o.note)L.push("Notiz: "+o.note);
+ L.push("","Menge gesamt: "+oQty(o)+" Stück");{const s=oStones(o);if(s.n){L.push("Steine gesamt: "+s.n+" Stück · "+f2(s.t)+" ct");const V=oVer(o);if(V.length>1)V.forEach(v=>L.push("   "+v.k+": "+v.n+" Stück · "+f2(v.t)+" ct"))}}if(o.note)L.push("Notiz: "+o.note);
  const n=(o.att||[]).length;if(n)L.push("📎 "+n+" Anhang"+(n===1?"":"e"));
  return L.join("\n")}
 act.oshare=async d=>{const o=data.orders.find(x=>x.id===Number(d.id));if(!o)return;const t=ordShareTxt(o);
@@ -3084,7 +3104,7 @@ function ordRow(o,showP){const p=data.people.find(x=>x.id===o.pid),it=oItems(o),
   ${op?`<div style="margin:6px 0 0"><select id="oas-${o.id}-${i}"><option value="0">✍️ Ohne Barcode / manuell eintragen</option>${cand.map(p=>`<option value="${p.id}">${esc(pLbl(p)+(p.status==="sold"?" · verkauft":""))}</option>`).join("")}</select>
    <div class="row" style="margin:6px 0 0"><input id="oaq-${o.id}-${i}" inputmode="numeric" value="1" style="flex:0 0 22%" aria-label="Stück"><input id="oan-${o.id}-${i}" placeholder="Notiz, z. B. Ring 2,8 g übergeben" autocorrect="off"><button class="sec" data-a="oas" data-o="${o.id}" data-i="${i}" style="flex:0 0 28%">Eintragen</button></div>
    <small class="mu">${cand.length?"Fertige Ware wählen oder ohne Barcode mit Stückzahl eintragen.":"Keine fertige Ware im Lager – mit Stückzahl und Notiz eintragen."}</small></div>`:""}</div>`}).join("")}
- <div class="it" style="padding:6px 0"><b>Menge gesamt</b><b>${n} Stück</b></div>${(s=>s.n?`<div class="it" style="padding:6px 0"><b>💎 Steine gesamt</b><b>${s.n} Stück · ${f2(s.t)} ct</b></div>`:"")(oStones(o))}<button class="sec" data-a="oedit" data-id="${o.id}" style="margin:6px 0">✏️ Bestellung bearbeiten</button>
+ <div class="it" style="padding:6px 0"><b>Menge gesamt</b><b>${n} Stück</b></div>${(s=>s.n?`<div class="it" style="padding:6px 0"><b>💎 Steine gesamt</b><b>${s.n} Stück · ${f2(s.t)} ct</b></div>${oVer(o).length>1?oVer(o).map(v=>`<div class="it" style="padding:2px 0 2px 12px;border:0"><small>${esc(v.k)}</small><small>${v.n} Stück · ${f2(v.t)} ct</small></div>`).join(""):""}`:"")(oStones(o))}<button class="sec" data-a="oedit" data-id="${o.id}" style="margin:6px 0">✏️ Bestellung bearbeiten</button>
  <div class="row" style="margin:0 0 4px"><a class="sec navb" href="https://wa.me/?text=${encodeURIComponent(ordShareTxt(o))}" target="_blank" rel="noopener">💬 WhatsApp</a><button class="sec" data-a="oshare" data-id="${o.id}">📤 Teilen${(o.att||[]).some(a=>a.type.startsWith("image/"))?" + Fotos":""}</button></div>
  ${(p=>p&&p.phone?`<a class="sec navb" style="display:block;margin:0 0 4px" href="https://wa.me/${String(p.phone).replace(/[^\d]/g,"").replace(/^00/,"")}?text=${encodeURIComponent(ordShareTxt(o))}" target="_blank" rel="noopener">💬 WhatsApp an ${esc(p.name)}</a>`:"")(ui.oanon?null:data.people.find(x=>x.id===o.pid))}
  ${CB("ui.oanon",!!ui.oanon,"Nur Chiffre statt Kundendaten senden (z. B. an die Werkstatt)",'data-r="1"')}<div class="lbl" style="margin-top:6px"><b>Anhänge</b></div>${attHTML(o.att||[],String(o.id))}${o.note?`<p class="mu" style="margin:4px 0 0">📝 ${esc(o.note)}</p>`:""}${o.done&&o.doneDate?`<p class="mu" style="margin:4px 0 0">Erledigt am ${dt(o.doneDate)}</p>`:""}</div>`:""}</div>`}
