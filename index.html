@@ -231,8 +231,10 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.82";
+const VER="1.84";
 const HIST=[
+ ["1.84","14.12.2026",["Bestellungen: Karat-Menge – wählt man bei einer Position die Steingröße (z. B. 1 ct) und die Anzahl, zeigt die App sofort, wie viel Karat Steine sortiert werden müssen (z. B. 20 × 1,00 ct = 20,00 ct), je Position, je Bestellung („💎 Steine gesamt“, bei Teil-Lieferung „noch … ct zu sortieren“) und auch im WhatsApp-/Teilen-Text; unter Bestellungen neue Übersicht „💎 Steine sortieren“: alle noch offenen Steine aus aktiven Bestellungen nach Steingröße (mit Form, Herkunft und Bestellnummern) samt Summe – und wie viele passende Einzelsteine im Lager sind (Toleranz ± 0,02 / 0,05 / 0,10 ct wählbar)"]],
+ ["1.83","14.12.2026",["Lager: der Kasten „⚠️ Bitte prüfen“ steht auf der Lagerkarte jetzt ganz oben über den Daten, damit man ihn sofort sieht"]],
  ["1.82","11.12.2026",["Export verbessert: 👤 Kundensicht – eigenen Namen und Anschrift nur für dieses Dokument eintragen (der gespeicherte Name bleibt unverändert); Firmenname im PDF änderbar; Warenübersicht zeigt jetzt den Verkaufspreis (nicht verkaufte Waren: Etikettpreis, mit Hinweis; wählbar auch Etikettpreis oder ohne Preis); in unserer Sicht steht der Verkaufspreis groß, der Etikettpreis nur klein darunter; PDF/Excel wird nicht mehr in einer eigenen Seite geöffnet: am iPhone öffnet sich direkt „Teilen“ (In Dateien sichern, WhatsApp, Mail, AirDrop …), am Laptop wird die Datei heruntergeladen – zusätzlich Knöpfe „📤 Teilen“ und „⬇️ Herunterladen“"]],
  ["1.81","11.12.2026",["Export: neu „📄 PDF“ neben Excel – von der App selbst erstellt (offline, ohne anderes Programm); neu „Ansicht“: 🔒 Unsere Sicht (Verkaufsbericht bzw. Warenliste mit Kosten, Gewinn, Marge, Etikettpreis, anteiligen Paketpreisen und Zertifikat-Status) oder 👤 Kundensicht mit Auswahl 🧾 Rechnungsübersicht (Käufe je Verkaufsnummer mit Preisen, „im Paket“ + echter Paketpreis, Gesamtsumme, Zertifikate übergeben/folgt – ohne Kosten und Gewinn) oder 💍 Warenübersicht (nur Waren mit Gold, Steinen, Karat, Gramm, Zertifikat und Wert); Kundensicht auch als Excel; bei „Komplett“ jetzt Kunde wählbar; Firmenzeile für das PDF (z. B. Adresse · Telefon) eintragbar"]],
  ["1.80","11.12.2026",["Export verbessert: „Waren auswählen“ – einzelne Waren selbst anhaken (Filter Verkauft / Im Lager / Alle, Suche nach Nummer, „Alle angezeigten anhaken“) und nur diese mit Karat, Gramm, Gold, Steinen, Kosten, Verkaufspreis und Etikettpreis exportieren; bei „Komplett“ und „Verkaufsnummer“ neue Option „📋 Waren einzeln unter jedem Verkauf aufschreiben“ – im Blatt „Verkäufe“ steht unter jedem Verkauf jede Ware mit Karat, Gramm, Verkaufspreis und Etikettpreis; wurden mehrere Waren als Paket zu einem Gesamtbetrag verkauft, wird der Preis je Ware anteilig nach Etikettpreis aufgeteilt und als „anteilig (Paket)“ markiert; neue Spalte Etikettpreis überall"]],
@@ -928,6 +930,21 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Bestellungen: Karat-Menge – wählt man bei einer Position die Steingröße (z. B. 1 ct) und die Anzahl, zeigt die App sofort, wie viel Karat Steine sortiert werden müssen (z. B. 20 × 1,00 ct = 20,00 ct), je Position, je Bestellung („💎 Steine gesamt“, bei Teil-Lieferung „noch … ct zu sortieren“) und auch im WhatsApp-/Teilen-Text; unter Bestellungen neue Übersicht „💎 Steine sortieren“: alle noch offenen Steine aus aktiven Bestellungen nach Steingröße (mit Form, Herkunft und Bestellnummern) samt Summe – und wie viele passende Einzelsteine im Lager sind (Toleranz ± 0,02 / 0,05 / 0,10 ct wählbar) ~ Orders: carat quantity – if you choose the stone size (e.g. 1 ct) and the quantity for a position, the app shows right away how many carats of stones have to be sorted (e.g. 20 × 1.00 ct = 20.00 ct), per position, per order (“💎 Stones total”, with partial delivery “still … ct to sort”) and in the WhatsApp/share text; under Orders new overview “💎 Sort stones”: all still open stones from active orders by stone size (with shape, origin and order numbers) with total – and how many matching single stones are in stock (tolerance ± 0.02 / 0.05 / 0.10 ct selectable) ~ Siparişler: karat miktarı – bir pozisyonda taş boyutunu (ör. 1 ct) ve adedi seçince uygulama hemen kaç karat taş ayrılması gerektiğini gösterir (ör. 20 × 1,00 ct = 20,00 ct), pozisyon başına, sipariş başına („💎 Toplam taş“, kısmi teslimde „hâlâ … ct ayrılacak“) ve WhatsApp/paylaş metninde; Siparişler altında yeni özet „💎 Taş ayır“: aktif siparişlerdeki tüm açık taşlar taş boyutuna göre (şekil, menşe ve sipariş numaralarıyla) toplamıyla – ve depoda kaç uygun tek taş olduğu (tolerans ± 0,02 / 0,05 / 0,10 ct seçilebilir)
+Zu sortieren ~ To sort ~ Ayrılacak
+💎 Steine gesamt ~ 💎 Stones total ~ 💎 Toplam taş
+Steine gesamt ~ Stones total ~ Toplam taş
+# Steine ~ # stones ~ # taş
+noch # ct zu sortieren ~ still # ct to sort ~ hâlâ # ct ayrılacak
+Steine ~ Stones ~ Taşlar
+💎 Steine sortieren ~ 💎 Sort stones ~ 💎 Taş ayır
+Noch offene Positionen aller aktiven Bestellungen, nach Steingröße ~ Still open positions of all active orders, by stone size ~ Tüm aktif siparişlerin açık pozisyonları, taş boyutuna göre
+📦 Lager: # passend ~ 📦 Stock: # matching ~ 📦 Depo: # uygun
+Lager: # passend ~ Stock: # matching ~ Depo: # uygun
+fehlen # ~ # missing ~ # eksik
+Toleranz Lager: ~ Stock tolerance: ~ Depo toleransı:
+z. B. 1,25 ~ e.g. 1.25 ~ ör. 1,25
+Lager: der Kasten „⚠️ Bitte prüfen“ steht auf der Lagerkarte jetzt ganz oben über den Daten, damit man ihn sofort sieht ~ Stock: the “⚠️ Please check” box on the stock card is now at the very top above the data so you see it immediately ~ Depo: depo kartındaki „⚠️ Lütfen kontrol edin“ kutusu artık en üstte, verilerin üzerinde – hemen görünür
 anteilig ~ proportional ~ orantılı
 Export verbessert: 👤 Kundensicht – eigenen Namen und Anschrift nur für dieses Dokument eintragen (der gespeicherte Name bleibt unverändert); Firmenname im PDF änderbar; Warenübersicht zeigt jetzt den Verkaufspreis (nicht verkaufte Waren: Etikettpreis, mit Hinweis; wählbar auch Etikettpreis oder ohne Preis); in unserer Sicht steht der Verkaufspreis groß, der Etikettpreis nur klein darunter; PDF/Excel wird nicht mehr in einer eigenen Seite geöffnet: am iPhone öffnet sich direkt „Teilen“ (In Dateien sichern, WhatsApp, Mail, AirDrop …), am Laptop wird die Datei heruntergeladen – zusätzlich Knöpfe „📤 Teilen“ und „⬇️ Herunterladen“ ~ Export improved: 👤 customer view – enter your own name and address just for this document (the saved name stays unchanged); company name in the PDF can be changed; item overview now shows the sale price (unsold items: label price, with note; label price or no price also selectable); in our view the sale price is shown large, the label price only small below it; PDF/Excel no longer opens in a separate page: on the iPhone “Share” opens directly (Save to Files, WhatsApp, Mail, AirDrop …), on the laptop the file is downloaded – plus buttons “📤 Share” and “⬇️ Download” ~ Dışa aktarma geliştirildi: 👤 müşteri görünümü – sadece bu belge için kendi isim ve adresini gir (kayıtlı isim değişmez); PDF’teki firma adı değiştirilebilir; ürün listesi artık satış fiyatını gösterir (satılmamış ürünler: etiket fiyatı, notla; etiket fiyatı veya fiyatsız da seçilebilir); bizim görünümde satış fiyatı büyük, etiket fiyatı sadece küçük altında; PDF/Excel artık ayrı bir sayfada açılmaz: iPhone’da doğrudan „Paylaş“ açılır (Dosyalara kaydet, WhatsApp, Mail, AirDrop …), dizüstünde dosya indirilir – ayrıca „📤 Paylaş“ ve „⬇️ İndir“ düğmeleri
 Firmenname im PDF ~ Company name in the PDF ~ PDF’te firma adı
@@ -2949,10 +2966,25 @@ function colSplit(o){const q=Number(parse(o.qty))||0,c=o.col||"y";let y=q;
  if(c==="w")y=0;else if(c==="h")y=Math.ceil(q/2);else if(c==="c")y=Math.min(q,Math.max(0,Math.round(parse(o.cy))));return[y,q-y]}
 function colTxt(o){if(o.met!=="Gold"||!o.col)return o.met;const[y,w]=colSplit(o);
  if(!w)return"Gelbgold";if(!y)return"Weißgold";return y+"× Gelb + "+w+"× Weiß"}
-function uOf(){const e=$("ofw");if(e&&ui.of&&ui.of.cur){const[y,w]=colSplit(ui.of.cur);e.textContent="Gelb: "+y+" · Weiß: "+w}}
+function uOf(){const e=$("ofw");if(e&&ui.of&&ui.of.cur){const[y,w]=colSplit(ui.of.cur);e.textContent="Gelb: "+y+" · Weiß: "+w}uOfSt()}
 function itemTxt(o){const ct=o.ct==="x"?o.ctc:o.ct,fe=o.fein?(OFEIN.find(x=>x[0]===o.fein)||[0,o.fein])[1].split(" ")[0]:"";
  return [o.art==="Anderes (selbst eingeben)"?(o.own||"Artikel"):o.art,o.model||"",colTxt(o),fe,ct?ct+" ct":"",o.form||"",o.nat||""].filter(Boolean).join(" · ")}
 const ordTxt=o=>oItems(o).map(x=>x.qty+"× "+itemTxt(x)+(x.pnote?" ("+x.pnote+")":"")).join(" | ");
+/* 1.84: Karat-Menge – wie viel Karat Steine sortiert werden müssen */
+const itCt=x=>x?(parse(x.ct==="x"?x.ctc:x.ct)||0):0;
+const stSort=(n,c)=>n+" × "+f2(c)+" ct = "+f2(n*c)+" ct";
+function oStones(o,open){let n=0,t=0;oItems(o).forEach(x=>{const c=itCt(x),q=open?itOpen(x):(Number(x.qty)||0);if(c>0&&q>0){n+=q;t+=q*c}});return{n,t}}
+function uOfSt(){const e=$("ofst"),c=ui.of&&ui.of.cur;if(!e||!c)return;const k=itCt(c),q=Math.round(parse(c.qty))||0;e.innerHTML=k>0&&q>0?"💎 Zu sortieren: <b>"+esc(stSort(q,k))+"</b>":"";e.style.display=k>0&&q>0?"":"none"}
+const OTOL=[["0.02","± 0,02"],["0.05","± 0,05"],["0.1","± 0,10"]];
+function oSortBox(){const G={};data.orders.filter(o=>!o.done).forEach(o=>oItems(o).forEach(x=>{const c=itCt(x),q=itOpen(x);if(!(c>0&&q>0))return;const k=[f2(c),x.form||"",x.nat||""].join("|");const g=G[k]||(G[k]={c,form:x.form||"",nat:x.nat||"",n:0,os:[]});g.n+=q;if(!g.os.includes(o.no))g.os.push(o.no)}));
+ const L=Object.values(G).sort((a,b)=>a.c-b.c||a.form.localeCompare(b.form));if(!L.length)return"";
+ const tol=Number(ui.otol||0.05),ST=data.stock.filter(s=>s.group==="Stein"&&s.active!==false&&isSingle(s)&&qtyOf(s.id)>1e-6);
+ const tn=L.reduce((a,g)=>a+g.n,0),tt=L.reduce((a,g)=>a+g.n*g.c,0);
+ return `<div class="card"><div class="it" style="border:0;padding-top:0"><div><b>💎 Steine sortieren</b><small>Noch offene Positionen aller aktiven Bestellungen, nach Steingröße</small></div><div class="r" style="white-space:nowrap"><b>${tn} Stück</b><small>${f2(tt)} ct</small></div></div>
+ ${L.map(g=>{const m=ST.filter(s=>Math.abs(parse(s.ct)-g.c)<=tol+1e-9),mt=m.reduce((a,s)=>a+parse(s.ct),0);
+  return `<div class="it"><div><b>${esc(stSort(g.n,g.c))}</b><small>${[g.form,g.nat].filter(Boolean).map(esc).join(" · ")}${g.form||g.nat?" · ":""}${esc(g.os.join(", "))}</small>${ST.length?`<small class="${m.length>=g.n?"in":m.length?"":"out"}">📦 Lager: ${m.length} passend (${f2(Math.max(0,g.c-tol))}–${f2(g.c+tol)} ct${m.length?" · "+f2(mt)+" ct":""})${m.length<g.n?" – fehlen "+(g.n-m.length):" ✓"}</small>`:""}</div><div class="r" style="white-space:nowrap"><b>${f2(g.n*g.c)} ct</b></div></div>`}).join("")}
+ ${ST.length?`<div class="chips" style="margin-top:8px"><span class="mu" style="align-self:center">Toleranz Lager:</span>${OTOL.map(([v,t])=>`<button class="${String(ui.otol||"0.05")===v?"":"sec"}" data-a="otol" data-v="${v}">${t} ct</button>`).join("")}</div>`:""}</div>`}
+act.otol=d=>{ui.otol=d.v;render()};
 /* Ware ↔ Bestellung */
 const itPids=x=>(x.pids||[]).filter(id=>data.prods.some(p=>p.id===id));
 const itDel=x=>x.del||[];
@@ -2980,7 +3012,7 @@ function ordForm(){const f=ui.of=(ui.of&&ui.of.cur)?ui.of:newOf(),c=f.cur,n=f.it
  return `<div class="bar">${f.eid?"✏️ Bestellung bearbeiten":"Neue Bestellung"}</div>
  <div class="g2">${F("Bestellnummer",`<input data-f="ui.of.no" value="${esc(f.no)}"${f.ov?"":" readonly"} autocapitalize="characters" autocorrect="off" spellcheck="false">`)}${F("Kürzel",I("data.prefix.Bestellung",pfxO(),"B",'data-up="1" maxlength="5" autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false"'))}</div>
  ${CB("ui.of.ov",f.ov,"Nummer überschreiben",'data-r="1"')}
- ${f.items.length?`<div class="card" style="margin:6px 0 10px"><b>Positionen</b>${f.items.map((x,i)=>`<div class="it"><div><b>${x.qty}×</b> ${esc(itemTxt(x))}${x.pnote?`<small>📝 ${esc(x.pnote)}</small>`:""}</div><div class="r" style="white-space:nowrap"><button class="sec sm" data-a="oposedit" data-i="${i}">Ändern</button> <button class="sec sm" data-a="oposdel" data-i="${i}">Entfernen</button></div></div>`).join("")}<div class="it"><b>Menge gesamt</b><b>${n} Stück</b></div></div>`:""}
+ ${f.items.length?`<div class="card" style="margin:6px 0 10px"><b>Positionen</b>${f.items.map((x,i)=>`<div class="it"><div><b>${x.qty}×</b> ${esc(itemTxt(x))}${itCt(x)>0?`<small>💎 ${esc(stSort(x.qty,itCt(x)))}</small>`:""}${x.pnote?`<small>📝 ${esc(x.pnote)}</small>`:""}</div><div class="r" style="white-space:nowrap"><button class="sec sm" data-a="oposedit" data-i="${i}">Ändern</button> <button class="sec sm" data-a="oposdel" data-i="${i}">Entfernen</button></div></div>`).join("")}<div class="it"><b>Menge gesamt</b><b>${n} Stück</b></div>${(s=>s.n?`<div class="it"><b>💎 Steine gesamt</b><b>${s.n} Stück · ${f2(s.t)} ct</b></div>`:"")(oStones({items:f.items}))}</div>`:""}
  <div class="lbl" style="margin:4px 0 6px"><b>${f.items.length?"Weitere Position":"Position"}</b></div>
  ${F("Artikel",S("ui.of.cur.art",c.art,OART,'data-r="1"'))}
  ${F("Modell",S("ui.of.cur.model",c.model||"",[["","– kein Modell –"],...data.models,...(c.model&&c.model!=="__new"&&!data.models.includes(c.model)?[c.model]:[]),["__new","➕ Neues Modell …"]],'data-r="1"'))}
@@ -2989,7 +3021,8 @@ function ordForm(){const f=ui.of=(ui.of&&ui.of.cur)?ui.of:newOf(),c=f.cur,n=f.it
  <div class="g2">${F("Metall",S("ui.of.cur.met",c.met,OMET,'data-r="1"'))}${F("Feingehalt",S("ui.of.cur.fein",c.fein,OFEIN))}</div>
  <div class="g2">${F("Steinart / Herkunft",S("ui.of.cur.nat",c.nat||"",SNAT))}${F("Steinform",S("ui.of.cur.form",c.form||"",[["","– wählen –"],...L_FORM]))}</div>
  <div class="g2">${F("Steingröße (ct)",S("ui.of.cur.ct",c.ct,OCT,'data-r="1"'))}${F("Anzahl",I("ui.of.cur.qty",c.qty,"",'inputmode="decimal" data-u="uOf"'))}</div>
- ${c.ct==="x"?F("Steingröße selbst (ct)",N("ui.of.cur.ctc",c.ctc)):""}
+ ${c.ct==="x"?F("Steingröße selbst (ct)",I("ui.of.cur.ctc",c.ctc,"z. B. 1,25",'inputmode="decimal" data-u="uOf"')):""}
+ ${(k=>{const q=Math.round(parse(c.qty))||0;return `<p id="ofst" style="margin:-4px 0 10px;color:var(--ac,#5a36c9)${k>0&&q>0?"":";display:none"}">${k>0&&q>0?"💎 Zu sortieren: <b>"+esc(stSort(q,k))+"</b>":""}</p>`})(itCt(c))}
  ${c.met==="Gold"?F("Goldfarbe",S("ui.of.cur.col",c.col,OCOL,'data-r="1"'))+(c.col==="c"?F("Davon Gelb (Rest ist Weiß)",I("ui.of.cur.cy",c.cy,"",'inputmode="decimal" data-u="uOf"')):"")+'<p class="mu" id="ofw" style="margin:0 0 8px"></p>':""}
  ${F("Notiz zu dieser Position",I("ui.of.cur.pnote",c.pnote||"","z. B. Ringgröße 54, Gravur „A & M“"))}
  <button class="sec" data-a="oadd">+ Position hinzufügen</button>
@@ -3026,9 +3059,9 @@ function ordShareTxt(o){const p=data.people.find(x=>x.id===o.pid),L=[];
  if(p)L.push("Kunde: "+(ui.oanon?(p.cc||"–"):p.name+(p.cc?" ("+p.cc+")":"")+((x=>x?" · "+x:"")(String(p.company||"").trim()))));
  if(o.due)L.push("Frist: "+dt(o.due));
  L.push("");oItems(o).forEach((x,i)=>{
-  L.push((i+1)+") "+x.qty+"× "+itemTxt(x));if(x.pnote)L.push("   📝 "+x.pnote);
+  L.push((i+1)+") "+x.qty+"× "+itemTxt(x));if(x.pnote)L.push("   📝 "+x.pnote);if(itCt(x)>0)L.push("   💎 "+stSort(Number(x.qty)||0,itCt(x)));
   const op=itOpen(x);if(itGot(x))L.push("   "+(op?"noch "+op+" offen":"✓ geliefert"))});
- L.push("","Menge gesamt: "+oQty(o)+" Stück");if(o.note)L.push("Notiz: "+o.note);
+ L.push("","Menge gesamt: "+oQty(o)+" Stück");{const s=oStones(o);if(s.n)L.push("Steine gesamt: "+s.n+" Stück · "+f2(s.t)+" ct")}if(o.note)L.push("Notiz: "+o.note);
  const n=(o.att||[]).length;if(n)L.push("📎 "+n+" Anhang"+(n===1?"":"e"));
  return L.join("\n")}
 act.oshare=async d=>{const o=data.orders.find(x=>x.id===Number(d.id));if(!o)return;const t=ordShareTxt(o);
@@ -3041,17 +3074,17 @@ act.oshare=async d=>{const o=data.orders.find(x=>x.id===Number(d.id));if(!o)retu
 function ordRow(o,showP){const p=data.people.find(x=>x.id===o.pid),it=oItems(o),n=oQty(o),open=ui.oex===o.id;
  const sub=it.length===1?it[0].qty+"× "+itemTxt(it[0]):it.length+" Positionen";
  return `<div style="border-left:4px solid ${o.done?"var(--out)":"var(--in)"};padding-left:10px;border-bottom:1px solid var(--bd)"><div class="it" style="border:0">
- <div data-a="oex" data-id="${o.id}" style="flex:1;min-width:0"><b>${esc(o.no||"")} · ${n} Stück${(op=>op<n?(op?" · noch "+op+" offen":" · ✓ zugeordnet"):"")(oOpen(o))}${(o.att||[]).length?" · 📎 "+o.att.length:""} ${open?"▴":"▾"}</b><small>${esc(sub)}</small><small>${showP&&p?esc(plabel(p))+" · ":""}${dt(o.date)}</small>${o.due?`<small>${dueTag(o.due,o.done)}</small>`:""}</div>
+ <div data-a="oex" data-id="${o.id}" style="flex:1;min-width:0"><b>${esc(o.no||"")} · ${n} Stück${(op=>op<n?(op?" · noch "+op+" offen":" · ✓ zugeordnet"):"")(oOpen(o))}${(o.att||[]).length?" · 📎 "+o.att.length:""} ${open?"▴":"▾"}</b><small>${esc(sub)}</small>${(s=>s.n?`<small>💎 ${s.n} Steine · <b>${f2(s.t)} ct</b>${(so=>so.t<s.t-1e-9?" · noch "+f2(so.t)+" ct zu sortieren":"")(oStones(o,true))}</small>`:"")(oStones(o))}<small>${showP&&p?esc(plabel(p))+" · ":""}${dt(o.date)}</small>${o.due?`<small>${dueTag(o.due,o.done)}</small>`:""}</div>
  <div class="r"><span class="${o.done?"out":"in"}"><b>${o.done?"Erledigt":"Aktiv"}</b></span><br><button class="sec sm" data-a="odone" data-id="${o.id}">${o.done?"Wieder aktiv":"Erledigt"}</button> <button class="sec sm" data-a="odel" data-id="${o.id}">${dl("od"+o.id,"Löschen")}</button></div></div>
  ${open?`<div style="padding:0 0 10px">${it.map((x,i)=>{const[y,w]=x.met==="Gold"&&x.col?colSplit(x):[0,0],pl=itPids(x),op=itOpen(x),cand=oCand(o);
-  return `<div style="padding:6px 0;border-bottom:1px dashed var(--bd)"><div><b>${x.qty}×</b> ${esc(itemTxt(x))}${y&&w?`<small>Gelb ${y} · Weiß ${w}</small>`:""}</div>
+  return `<div style="padding:6px 0;border-bottom:1px dashed var(--bd)"><div><b>${x.qty}×</b> ${esc(itemTxt(x))}${y&&w?`<small>Gelb ${y} · Weiß ${w}</small>`:""}${itCt(x)>0?`<small>💎 Steine: <b>${esc(stSort(Number(x.qty)||0,itCt(x)))}</b>${op&&op<x.qty?" · noch "+esc(stSort(op,itCt(x))):""}</small>`:""}</div>
   ${x.pnote?`<small>📝 ${esc(x.pnote)}</small>`:""}
   <small class="${op?"":"in"}">${itGot(x)?"Geliefert "+itGot(x)+" von "+x.qty+" · ":""}${op?"noch <b>"+op+" Stück</b> offen":"✓ vollständig"}</small>
   ${pl.length||itDel(x).length?`<div class="chips" style="margin:6px 0 0">${pl.map(id=>{const p=data.prods.find(z=>z.id===id);return `<button class="sec" data-a="ounas" data-o="${o.id}" data-i="${i}" data-p="${id}">${esc(shortCode(p.code))} ✕</button>`}).join("")}${itDel(x).map(v=>`<button class="sec" data-a="odelv" data-o="${o.id}" data-i="${i}" data-id="${v.id}">${v.qty}× ${esc(v.note||"ohne Barcode")} · ${dt(v.date)} ✕</button>`).join("")}</div>`:""}
   ${op?`<div style="margin:6px 0 0"><select id="oas-${o.id}-${i}"><option value="0">✍️ Ohne Barcode / manuell eintragen</option>${cand.map(p=>`<option value="${p.id}">${esc(pLbl(p)+(p.status==="sold"?" · verkauft":""))}</option>`).join("")}</select>
    <div class="row" style="margin:6px 0 0"><input id="oaq-${o.id}-${i}" inputmode="numeric" value="1" style="flex:0 0 22%" aria-label="Stück"><input id="oan-${o.id}-${i}" placeholder="Notiz, z. B. Ring 2,8 g übergeben" autocorrect="off"><button class="sec" data-a="oas" data-o="${o.id}" data-i="${i}" style="flex:0 0 28%">Eintragen</button></div>
    <small class="mu">${cand.length?"Fertige Ware wählen oder ohne Barcode mit Stückzahl eintragen.":"Keine fertige Ware im Lager – mit Stückzahl und Notiz eintragen."}</small></div>`:""}</div>`}).join("")}
- <div class="it" style="padding:6px 0"><b>Menge gesamt</b><b>${n} Stück</b></div><button class="sec" data-a="oedit" data-id="${o.id}" style="margin:6px 0">✏️ Bestellung bearbeiten</button>
+ <div class="it" style="padding:6px 0"><b>Menge gesamt</b><b>${n} Stück</b></div>${(s=>s.n?`<div class="it" style="padding:6px 0"><b>💎 Steine gesamt</b><b>${s.n} Stück · ${f2(s.t)} ct</b></div>`:"")(oStones(o))}<button class="sec" data-a="oedit" data-id="${o.id}" style="margin:6px 0">✏️ Bestellung bearbeiten</button>
  <div class="row" style="margin:0 0 4px"><a class="sec navb" href="https://wa.me/?text=${encodeURIComponent(ordShareTxt(o))}" target="_blank" rel="noopener">💬 WhatsApp</a><button class="sec" data-a="oshare" data-id="${o.id}">📤 Teilen${(o.att||[]).some(a=>a.type.startsWith("image/"))?" + Fotos":""}</button></div>
  ${(p=>p&&p.phone?`<a class="sec navb" style="display:block;margin:0 0 4px" href="https://wa.me/${String(p.phone).replace(/[^\d]/g,"").replace(/^00/,"")}?text=${encodeURIComponent(ordShareTxt(o))}" target="_blank" rel="noopener">💬 WhatsApp an ${esc(p.name)}</a>`:"")(ui.oanon?null:data.people.find(x=>x.id===o.pid))}
  ${CB("ui.oanon",!!ui.oanon,"Nur Chiffre statt Kundendaten senden (z. B. an die Werkstatt)",'data-r="1"')}<div class="lbl" style="margin-top:6px"><b>Anhänge</b></div>${attHTML(o.att||[],String(o.id))}${o.note?`<p class="mu" style="margin:4px 0 0">📝 ${esc(o.note)}</p>`:""}${o.done&&o.doneDate?`<p class="mu" style="margin:4px 0 0">Erledigt am ${dt(o.doneDate)}</p>`:""}</div>`:""}</div>`}
@@ -3067,6 +3100,7 @@ function rOrd(){const n=data.orders.filter(o=>!o.done).length,q=String(ui.oq||""
  $("s-orders").innerHTML=`<div class="bar"><span>Bestellungen</span><span>📋</span></div>
  <div class="card"><div class="tg">${TG("of2",ui.of2,[["act","Aktiv ("+n+")"],["done","Erledigt"],["all","Alle"]])}</div>
  ${F("Suchen",I("ui.oq",ui.oq,"Name, Artikel …",'data-u="uOq" autocorrect="off" autocomplete="off"'))}</div>
+ ${ui.of2==="done"?"":oSortBox()}
  <div class="card" id="orows">${ordRowsHTML(l)}</div>`}
 const ordRowsHTML=l=>ordSort(l).map(o=>ordRow(o,true)).join("")||'<p class="mu">Keine Bestellungen.</p>';
 function uOq(){const q=String(ui.oq||"").trim().toLowerCase();let l=data.orders.filter(o=>ui.of2==="all"||(ui.of2==="act"?!o.done:o.done));
@@ -4234,6 +4268,7 @@ function syncInit(s){if(!isSingle(s))return;const c=parse(s.ct),m=data.smoves.fi
  if(c>0){if(m)m.qty=c;else data.smoves.push({id:uid(),sid:s.id,qty:c,date:today(),note:"Einzelstein",ref:"init"})}else if(m)data.smoves=data.smoves.filter(x=>x!==m)}
 function rLE(){const s=ui.se,isNew=!data.stock.some(x=>x.id===s.id);
  let h=`<div class="nav"><b>${isNew?"Neue Lagerkarte":"Lagerkarte"}</b><button class="sec sm" data-a="sback">Zurück</button></div>
+ ${isNew?"":stChkCard(data.stock.find(x=>x.id===s.id))}
  <div class="card">${F("Name",I("ui.se.name",s.name,"z. B. 14K oder Steinnummer"))}
  <div class="g2">${F("Gruppe",S("ui.se.group",s.group,SG,'data-r="1"'))}${F("Einheit",S("ui.se.unit",s.unit,[["GR","Gramm"],["CT","Karat (ct)"],["AD","Stück"]]))}</div>
  <div class="g2">${F("Feingehalt ‰ (z. B. 585)",N("ui.se.fine",s.fine))}${F("Nummer / Barcode",I("ui.se.code",s.code))}</div>
@@ -4256,7 +4291,6 @@ function rLE(){const s=ui.se,isNew=!data.stock.some(x=>x.id===s.id);
  ${F("Notiz",I("ui.se.note",s.note))}
  <div class="row"><button data-a="ssave">Speichern</button>${isNew&&s.apk&&s.group==="Stein"?`<button class="sec" data-a="ssnext">Speichern &amp; nächster Stein</button>`:""}${isNew?"":`<button class="sec" data-a="sdel">${dl("sdel","Löschen")}</button>`}</div></div>`;
  if(!isNew){
-  h+=stChkCard(data.stock.find(x=>x.id===s.id));
   h+=isSingle(s)?`<div class="card"><div class="lbl">Einzelstein: <b>${esc(singleTxt(s))}</b></div><p class="mu" style="margin:6px 0 0">Der Bestand ergibt sich aus „Karat je Stein“. Wird der Stein in einer Ware verbaut, ist er nicht mehr im Lager.</p></div>`:`<div class="card"><div class="lbl">Bestand: <b>${f3(qtyOf(s.id))} ${UL[s.unit]}</b></div>
   <div class="g2">${F("Menge",N("ui.sb.qty",ui.sb.qty))}${F("Notiz",I("ui.sb.note",ui.sb.note))}</div>${APK().length?F("📥 Zugang gehört zu Ankommenspaket (optional)",S("ui.sb.apk",ui.sb.apk||0,[[0,"– keins –"],...APK().map(g=>[g.id,g.no+(g.pid?" · "+pnm(g.pid):"")])],'data-n="1"')):""}
   <div class="row" style="margin:0"><button data-a="sin">+ Zugang</button><button class="sec" data-a="sout">− Abgang</button></div></div>`;
