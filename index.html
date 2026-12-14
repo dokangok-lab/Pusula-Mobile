@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.86";
+const VER="1.87";
 const HIST=[
+ ["1.87","14.12.2026",["Lager: eine neue Lagerkarte übernimmt automatisch die Werte der zuletzt angelegten Karte (Gruppe, Einheit, Einzelstein, Feingehalt, Form z. B. Radiant, Farbe, Reinheit, Schliff, Herkunft, Währung, Lieferant) – oben steht „↺ Vom letzten Eintrag übernommen“ mit Knopf „Leeren“; Name und Karat bleiben leer; gilt auch für „+ Stein“ im Ankommenspaket"]],
  ["1.86","14.12.2026",["Steine: die Übersicht „Steine sortieren“ ist wieder aus dem Hauptbereich und ohne Lager-Abgleich entfernt – stattdessen steht beim Aufklappen einer Bestellung unten „💎 Benötigte Steine für diese Bestellung“: je Größe, Form und Herkunft (z. B. 1,00 ct · Oval · CVD und 1,00 ct · Radiant · CVD getrennt) Stück und Karat, bei Teil-Lieferung was noch offen ist, und die Gesamtsumme"]],
  ["1.85","14.12.2026",["Steine sortieren: getrennt nach Version – 1 ct Oval, 1 ct Radiant, CVD/Echt usw. stehen jeweils einzeln (unter der Größe gruppiert), dazu „Summe je Form“; der Lager-Abgleich zählt nur Einzelsteine mit gleicher Form (und Herkunft) als passend; in der Bestellung Hinweis, wenn keine Steinform gewählt ist; je Bestellung und im WhatsApp-Text Steine je Version"]],
  ["1.84","14.12.2026",["Bestellungen: Karat-Menge – wählt man bei einer Position die Steingröße (z. B. 1 ct) und die Anzahl, zeigt die App sofort, wie viel Karat Steine sortiert werden müssen (z. B. 20 × 1,00 ct = 20,00 ct), je Position, je Bestellung („💎 Steine gesamt“, bei Teil-Lieferung „noch … ct zu sortieren“) und auch im WhatsApp-/Teilen-Text; unter Bestellungen neue Übersicht „💎 Steine sortieren“: alle noch offenen Steine aus aktiven Bestellungen nach Steingröße (mit Form, Herkunft und Bestellnummern) samt Summe – und wie viele passende Einzelsteine im Lager sind (Toleranz ± 0,02 / 0,05 / 0,10 ct wählbar)"]],
@@ -932,6 +933,12 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Lager: eine neue Lagerkarte übernimmt automatisch die Werte der zuletzt angelegten Karte (Gruppe, Einheit, Einzelstein, Feingehalt, Form z. B. Radiant, Farbe, Reinheit, Schliff, Herkunft, Währung, Lieferant) – oben steht „↺ Vom letzten Eintrag übernommen“ mit Knopf „Leeren“; Name und Karat bleiben leer; gilt auch für „+ Stein“ im Ankommenspaket ~ Stock: a new stock card automatically takes the values of the last created card (group, unit, single stone, fineness, shape e.g. radiant, colour, clarity, cut, origin, currency, supplier) – at the top it says “↺ Taken from last entry” with a “Clear” button; name and carat stay empty; also applies to “+ Stone” in an incoming package ~ Depo: yeni depo kartı son oluşturulan kartın değerlerini otomatik alır (grup, birim, tek taş, ayar, şekil ör. radiant, renk, berraklık, kesim, menşe, para birimi, tedarikçi) – üstte „↺ Son girişten alındı“ ve „Temizle“ düğmesi; isim ve karat boş kalır; gelen pakette „+ Taş“ için de geçerli
+↺ Vom letzten Eintrag übernommen ~ ↺ Taken from last entry ~ ↺ Son girişten alındı
+Vom letzten Eintrag übernommen ~ Taken from last entry ~ Son girişten alındı
+Name und Karat neu eingeben – den Rest nur ändern, wenn nötig. ~ Enter name and carat – change the rest only if needed. ~ İsim ve karatı gir – gerisini sadece gerekirse değiştir.
+Leeren ~ Clear ~ Temizle
+Felder geleert ~ Fields cleared ~ Alanlar temizlendi
 Steine: die Übersicht „Steine sortieren“ ist wieder aus dem Hauptbereich und ohne Lager-Abgleich entfernt – stattdessen steht beim Aufklappen einer Bestellung unten „💎 Benötigte Steine für diese Bestellung“: je Größe, Form und Herkunft (z. B. 1,00 ct · Oval · CVD und 1,00 ct · Radiant · CVD getrennt) Stück und Karat, bei Teil-Lieferung was noch offen ist, und die Gesamtsumme ~ Stones: the “Sort stones” overview was removed from the main area and has no stock check anymore – instead, when you expand an order, “💎 Stones needed for this order” is shown below: per size, shape and origin (e.g. 1.00 ct · oval · CVD and 1.00 ct · radiant · CVD separately) pieces and carat, with partial delivery what is still open, and the total ~ Taşlar: „Taş ayır“ özeti ana bölümden ve depo karşılaştırmasından kaldırıldı – bunun yerine bir sipariş açıldığında altta „💎 Bu sipariş için gereken taşlar“ görünür: boyut, şekil ve menşeye göre (ör. 1,00 ct · Oval · CVD ve 1,00 ct · Radiant · CVD ayrı) adet ve karat, kısmi teslimde hâlâ açık olan ve genel toplam
 💎 Benötigte Steine für diese Bestellung ~ 💎 Stones needed for this order ~ 💎 Bu sipariş için gereken taşlar
 Benötigte Steine für diese Bestellung ~ Stones needed for this order ~ Bu sipariş için gereken taşlar
@@ -4282,6 +4289,7 @@ function syncInit(s){if(!isSingle(s))return;const c=parse(s.ct),m=data.smoves.fi
 function rLE(){const s=ui.se,isNew=!data.stock.some(x=>x.id===s.id);
  let h=`<div class="nav"><b>${isNew?"Neue Lagerkarte":"Lagerkarte"}</b><button class="sec sm" data-a="sback">Zurück</button></div>
  ${isNew?"":stChkCard(data.stock.find(x=>x.id===s.id))}
+ ${isNew&&s._pre?`<div class="card" style="border:2px solid var(--ac,#5a36c9)"><div class="it" style="border:0;padding:0"><div><b>↺ Vom letzten Eintrag übernommen</b><small>${esc(seLastTxt(s))}</small><small class="mu">Name und Karat neu eingeben – den Rest nur ändern, wenn nötig.</small></div><div class="r"><button class="sec sm" data-a="seclr">Leeren</button></div></div></div>`:""}
  <div class="card">${F("Name",I("ui.se.name",s.name,"z. B. 14K oder Steinnummer"))}
  <div class="g2">${F("Gruppe",S("ui.se.group",s.group,SG,'data-r="1"'))}${F("Einheit",S("ui.se.unit",s.unit,[["GR","Gramm"],["CT","Karat (ct)"],["AD","Stück"]]))}</div>
  <div class="g2">${F("Feingehalt ‰ (z. B. 585)",N("ui.se.fine",s.fine))}${F("Nummer / Barcode",I("ui.se.code",s.code))}</div>
@@ -4312,12 +4320,19 @@ function rLE(){const s=ui.se,isNew=!data.stock.some(x=>x.id===s.id);
    `<div class="it"><div>${m.qty>=0?"Zugang":"Abgang"}<small>${dt(m.date)}${m.note?" · "+esc(m.note):""}</small></div><div class="r"><b class="${m.qty<0?"out":"in"}">${m.qty>0?"+":""}${f3(m.qty)} ${UL[s.unit]}</b>${m.ref?"":`<br><button class="sec sm" data-a="smdel" data-id="${m.id}">Löschen</button>`}</div></div>`).join("")||'<p class="mu">Noch keine Bewegungen.</p>'}</div>`}
  return h}
 act.lg=d=>{ui.lg=d.v;render()};
-act.snew=()=>{ui.se={id:uid(),name:"",group:"Gold",unit:"GR",fine:"",code:"",active:true,note:""};ui.sb={qty:"",note:""};render()};
+/* 1.87: neue Lagerkarte übernimmt die Werte der zuletzt angelegten Karte */
+const SE_KEEP=["group","unit","single","fine","type","color","clar","cut","nat","pcur","sup"],SE_STONE=["type","color","clar","cut","nat","pcur"];
+function seLast(base,stoneOnly){const L=data.lastSE;ui.seBase={...base};if(!L)return base;if(stoneOnly&&L.group!=="Stein")return base;const o={...base};let n=0;
+ (stoneOnly?SE_STONE:SE_KEEP).forEach(k=>{const v=L[k];if(v===undefined||v===null||v==="")return;if(k==="sup"&&base.sup)return;o[k]=v;n++});if(n)o._pre=1;return o}
+function seLastTxt(s){return [s.group,s.group==="Stein"?(s.single===false?"Paket":"Einzelstein"):"",s.type,s.color,s.clar,s.cut,s.nat,s.fine?s.fine+" ‰":"",s.sup?pnm(s.sup):""].filter(Boolean).join(" · ")}
+act.seclr=()=>{const b=ui.seBase||{id:uid(),name:"",group:"Gold",unit:"GR",fine:"",code:"",active:true,note:""};ui.se={...b,id:ui.se.id,name:ui.se.name||"",ct:ui.se.ct||""};render();toast("Felder geleert")};
+act.snew=()=>{ui.se=seLast({id:uid(),name:"",group:"Gold",unit:"GR",fine:"",code:"",active:true,note:""});ui.sb={qty:"",note:""};render()};
 act.sedit=d=>{const s=data.stock.find(x=>x.id===Number(d.id));ui.se={...s,fine:s.fine?String(s.fine):"",code:s.code||"",note:s.note||""};ui.sb={qty:"",note:""};render()};
 act.sback=()=>{ui.se=null;render()};
 act.sact=d=>{ui.se.active=d.v==="a";render()};
 act.ssave=()=>{const s=ui.se;if(!s.name.trim()){toast("Name fehlt");return}
- const o={...s,name:s.name.trim(),fine:parse(s.fine),code:s.code.trim()},i=data.stock.findIndex(x=>x.id===s.id);delete o.ptot;
+ const o={...s,name:s.name.trim(),fine:parse(s.fine),code:s.code.trim()},i=data.stock.findIndex(x=>x.id===s.id);delete o.ptot;delete o._pre;
+ if(i<0){const L={};SE_KEEP.forEach(k=>{if(s[k]!==undefined)L[k]=k==="fine"?String(s.fine||""):s[k]});data.lastSE=L}
  if(i<0)data.stock.push(o);else data.stock[i]=o;syncInit(o);
  const nP=ppPush(o);if(!o.apk)delete o.apk;
  ui.se=null;render();toast(nP?"Gespeichert – Preis in "+nP+(nP===1?" Ware":" Waren")+" übernommen":"Gespeichert")};
@@ -4363,7 +4378,7 @@ act.apnew=()=>{const g={id:uid(),no:apNo(),date:today(),pid:0,price:"",cur:BC(),
 act.apopen=d=>{ui.ap=Number(d.id);ui.se=null;ui.apz=null;render();toTop()};
 act.apback=()=>{ui.ap=0;ui.apz=null;render()};
 act.apall=()=>{ui.apAll=!ui.apAll;render()};
-act.apst=()=>{const g=apkOf(ui.ap);if(!g)return;ui.se={id:uid(),name:"",group:"Stein",unit:"CT",single:true,fine:"",code:"",active:true,note:"",nat:data.apNat||"CVD",apk:g.id,...(g.pid?{sup:g.pid}:{})};ui.sb={qty:"",note:""};render();toTop()};
+act.apst=()=>{const g=apkOf(ui.ap);if(!g)return;ui.se=seLast({id:uid(),name:"",group:"Stein",unit:"CT",single:true,fine:"",code:"",active:true,note:"",nat:data.apNat||"CVD",apk:g.id,...(g.pid?{sup:g.pid}:{})},true);ui.sb={qty:"",note:""};render();toTop()};
 act.apz=()=>{ui.apz={sid:0,qty:""};render()};act.apzx=()=>{ui.apz=null;render()};
 act.apzok=()=>{const g=apkOf(ui.ap),z=ui.apz;if(!g||!z)return;const s=data.stock.find(x=>x.id===Number(z.sid)),q=parse(z.qty);if(!s){toast("Bitte Lagerkarte wählen");return}if(!(q>0)){toast("Menge eingeben");return}
  data.smoves.push({id:uid(),sid:s.id,qty:q,date:g.date||today(),note:"📥 "+g.no+(g.pid?" · "+pnm(g.pid):""),apk:g.id});ui.apz=null;render();toast("Gebucht")};

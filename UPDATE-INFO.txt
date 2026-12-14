@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.86 (Komplettpaket)
+Pusula Mobile – Update 1.87 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.86.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.87.
 
 Änderungen:
+
+1.87 (14.12.2026)
+  - Lager: eine neue Lagerkarte übernimmt automatisch die Werte der zuletzt angelegten Karte (Gruppe, Einheit, Einzelstein, Feingehalt, Form z. B. Radiant, Farbe, Reinheit, Schliff, Herkunft, Währung, Lieferant) – oben steht „↺ Vom letzten Eintrag übernommen“ mit Knopf „Leeren“; Name und Karat bleiben leer; gilt auch für „+ Stein“ im Ankommenspaket
 
 1.86 (14.12.2026)
   - Steine: die Übersicht „Steine sortieren“ ist wieder aus dem Hauptbereich und ohne Lager-Abgleich entfernt – stattdessen steht beim Aufklappen einer Bestellung unten „💎 Benötigte Steine für diese Bestellung“: je Größe, Form und Herkunft (z. B. 1,00 ct · Oval · CVD und 1,00 ct · Radiant · CVD getrennt) Stück und Karat, bei Teil-Lieferung was noch offen ist, und die Gesamtsumme
