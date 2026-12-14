@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.88";
+const VER="1.89";
 const HIST=[
+ ["1.89","14.12.2026",["Lager: doppelte Namen werden erkannt – steht derselbe Name (z. B. LG… , auch mit/ohne Leerzeichen) zweimal im Lager, erscheint „⚠️ Bitte prüfen: Name doppelt“ (Übersicht, Lager-Liste mit Filter „Nur diese zeigen“ und oben auf der Lagerkarte mit Knopf „Andere Karte öffnen“); schon beim Eintippen des Namens kommt ein Hinweis, und beim Speichern eine Warnung; es wird nichts automatisch gelöscht"]],
  ["1.88","14.12.2026",["Lager: der Preis je ct wird bei Einzelsteinen jetzt – wie in der Fertigung – automatisch aus der Tabelle „Preis pro ct“ (Einstellungen, von–bis ct, auch getrennt nach Echt/CVD/HPHT) eingetragen, sobald Karat und Herkunft eingegeben sind; ändert sich das Karat, passt sich der Preis an; eine eigene Eingabe (Preis je ct oder Gesamtpreis) hat Vorrang und wird nicht überschrieben"]],
  ["1.87","14.12.2026",["Lager: eine neue Lagerkarte übernimmt automatisch die Werte der zuletzt angelegten Karte (Gruppe, Einheit, Einzelstein, Feingehalt, Form z. B. Radiant, Farbe, Reinheit, Schliff, Herkunft, Währung, Lieferant) – oben steht „↺ Vom letzten Eintrag übernommen“ mit Knopf „Leeren“; Name und Karat bleiben leer; gilt auch für „+ Stein“ im Ankommenspaket"]],
  ["1.86","14.12.2026",["Steine: die Übersicht „Steine sortieren“ ist wieder aus dem Hauptbereich und ohne Lager-Abgleich entfernt – stattdessen steht beim Aufklappen einer Bestellung unten „💎 Benötigte Steine für diese Bestellung“: je Größe, Form und Herkunft (z. B. 1,00 ct · Oval · CVD und 1,00 ct · Radiant · CVD getrennt) Stück und Karat, bei Teil-Lieferung was noch offen ist, und die Gesamtsumme"]],
@@ -934,6 +935,17 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Lager: doppelte Namen werden erkannt – steht derselbe Name (z. B. LG… , auch mit/ohne Leerzeichen) zweimal im Lager, erscheint „⚠️ Bitte prüfen: Name doppelt“ (Übersicht, Lager-Liste mit Filter „Nur diese zeigen“ und oben auf der Lagerkarte mit Knopf „Andere Karte öffnen“); schon beim Eintippen des Namens kommt ein Hinweis, und beim Speichern eine Warnung; es wird nichts automatisch gelöscht ~ Stock: duplicate names are detected – if the same name (e.g. LG…, also with/without spaces) is in stock twice, “⚠️ Please check: duplicate name” appears (Overview, stock list with filter “Show only these” and at the top of the stock card with button “Open other card”); a hint already appears while typing the name and a warning when saving; nothing is deleted automatically ~ Depo: çift isimler algılanır – aynı isim (ör. LG…, boşluklu/boşluksuz) depoda iki kez varsa „⚠️ Lütfen kontrol edin: isim çift“ görünür (Genel bakış, „Sadece bunları göster“ filtreli depo listesi ve depo kartının en üstünde „Diğer kartı aç“ düğmesiyle); ismi yazarken uyarı, kaydederken ikaz gelir; hiçbir şey otomatik silinmez
+Name doppelt ~ Duplicate name ~ İsim çift
+„#“ gibt es #× im Lager ~ “#” exists #× in stock ~ „#“ depoda #× var
+# Lagerkarte ~ # stock card ~ # depo kartı
+# Lagerkarten ~ # stock cards ~ # depo kartı
+Karat, Bestand oder doppelter Name ~ Carat, stock or duplicate name ~ Karat, stok veya çift isim
+Karat, Bestand oder doppelter Name. Es wird nichts automatisch geändert. ~ Carat, stock or duplicate name. Nothing is changed automatically. ~ Karat, stok veya çift isim. Hiçbir şey otomatik değiştirilmez.
+Derselbe Name steht mehrmals im Lager – vermutlich doppelt eingetragen. Es wird nichts automatisch gelöscht oder geändert. ~ The same name is in stock several times – probably entered twice. Nothing is deleted or changed automatically. ~ Aynı isim depoda birkaç kez var – muhtemelen iki kez girilmiş. Hiçbir şey otomatik silinmez veya değiştirilmez.
+Andere Karte öffnen ~ Open other card ~ Diğer kartı aç
+⚠️ Diesen Namen gibt es schon im Lager – bitte prüfen ~ ⚠️ This name already exists in stock – please check ~ ⚠️ Bu isim depoda zaten var – lütfen kontrol et
+Diesen Namen gibt es schon im Lager – bitte prüfen ~ This name already exists in stock – please check ~ Bu isim depoda zaten var – lütfen kontrol et
 Lager: der Preis je ct wird bei Einzelsteinen jetzt – wie in der Fertigung – automatisch aus der Tabelle „Preis pro ct“ (Einstellungen, von–bis ct, auch getrennt nach Echt/CVD/HPHT) eingetragen, sobald Karat und Herkunft eingegeben sind; ändert sich das Karat, passt sich der Preis an; eine eigene Eingabe (Preis je ct oder Gesamtpreis) hat Vorrang und wird nicht überschrieben ~ Stock: for single stones the price per ct is now – as in production – filled in automatically from the “Price per ct” table (settings, from–to ct, also separate for natural/CVD/HPHT) as soon as carat and origin are entered; if the carat changes, the price adapts; your own entry (price per ct or total price) has priority and is not overwritten ~ Depo: tek taşlarda ct başı fiyat artık – üretimdeki gibi – karat ve menşe girilir girilmez „ct başı fiyat“ tablosundan (ayarlar, şu ct’den şu ct’ye, doğal/CVD/HPHT ayrı da) otomatik girilir; karat değişince fiyat uyum sağlar; kendi girişin (ct başı fiyat veya toplam fiyat) önceliklidir ve üzerine yazılmaz
 ⚙️ Automatisch aus „Preis pro ct“ (Einstellungen) – eigene Eingabe hat Vorrang ~ ⚙️ Automatically from “Price per ct” (settings) – your own entry has priority ~ ⚙️ „ct başı fiyat“tan otomatik (ayarlar) – kendi girişin önceliklidir
 Automatisch aus „Preis pro ct“ (Einstellungen) – eigene Eingabe hat Vorrang ~ Automatically from “Price per ct” (settings) – your own entry has priority ~ „ct başı fiyat“tan otomatik (ayarlar) – kendi girişin önceliklidir
@@ -4128,7 +4140,7 @@ function rL(){
  let fine=0;data.stock.forEach(s=>{if(s.group==="Gold"||s.group==="Altgold")fine+=qtyOf(s.id)*s.fine/1000});
  const fw=data.prods.filter(p=>p.status==="done"),nb=stBadN();if(!nb)ui.lchk=0;
  el.innerHTML=`<div class="card"><div class="sum"><div><span class="mu">Feingold gesamt</span><b>${f3(fine)} g</b></div><div><span class="mu">Fertige Ware</span><b>${fw.length} Stk · ${f3(fw.reduce((a,p)=>a+pTW(p),0))} g</b></div></div></div>
- ${nb?`<div class="card" style="border:2px solid #f0a020"><div class="it click" data-a="lchk"><div><b>⚠️ ${nb} ${nb===1?"Einzelstein":"Einzelsteine"} – bitte prüfen</b><small>Karat oder Bestand passt nicht zusammen. Es wird nichts automatisch geändert.</small></div><div class="r"><span class="pill" style="white-space:nowrap">${ui.lchk?"Alle zeigen":"Nur diese zeigen"}</span></div></div></div>`:""}
+ ${nb?`<div class="card" style="border:2px solid #f0a020"><div class="it click" data-a="lchk"><div><b>⚠️ ${nb} ${nb===1?"Lagerkarte":"Lagerkarten"} – bitte prüfen</b><small>Karat, Bestand oder doppelter Name. Es wird nichts automatisch geändert.</small></div><div class="r"><span class="pill" style="white-space:nowrap">${ui.lchk?"Alle zeigen":"Nur diese zeigen"}</span></div></div></div>`:""}
  ${apBox()}
  <div class="row"><button data-a="snew">+ Neue Lagerkarte</button>${data.stock.length?"":'<button class="sec" data-a="sstd">Standard-Karten anlegen</button>'}</div>
  <div class="chips">${[["","Alle"],...SG.map(g=>[g,g])].map(([v,l])=>`<button class="${ui.lg===v?"":"sec"}" data-a="lg" data-v="${v}">${l}</button>`).join("")}</div>
@@ -4250,21 +4262,25 @@ function singleUse(s){const m=data.smoves.find(x=>x.sid===s.id&&x.qty<0&&x.ref&&
 const stoneIn=(sid,ex)=>data.prods.find(p=>p.id!==ex&&(p.stones||[]).some(x=>x.sid===sid))||null;
 function singleTxt(s){const ip=stoneIn(s.id);if(ip&&ip.status==="prod")return"Reserviert in Fertigung: "+shortCode(ip.code)+" ("+ip.code+")";if(qtyOf(s.id)>1e-9)return"Im Lager ("+f3(qtyOf(s.id))+" ct)";const p=singleUse(s);return p?"Verbaut in "+shortCode(p.code)+" ("+p.code+")"+(p.status==="sold"?" · verkauft":""):"Nicht im Lager"}
 /* ---------- 1.78: Einzelstein-Prüfung (nur Hinweis – ändert nichts von selbst) ---------- */
-function stIx(){const Q={},U={};data.smoves.forEach(m=>{Q[m.sid]=(Q[m.sid]||0)+m.qty});data.prods.forEach(p=>(p.stones||[]).forEach((x,i)=>{if(x.sid)(U[x.sid]=U[x.sid]||[]).push({p,x,i})}));return{Q,U}}
-function stIssues(s,ix){if(!isSingle(s))return[];ix=ix||stIx();const ct=parse(s.ct),q=ix.Q[s.id]||0,rows=ix.U[s.id]||[],R=[];
+const stNm=n=>String(n||"").toUpperCase().replace(/\s+/g,"");
+const stDups=(s,N)=>{const k=stNm(s.name);if(!k)return[];return (N?N[k]||[]:data.stock.filter(x=>stNm(x.name)===k)).filter(x=>x.id!==s.id)};
+function stIx(){const Q={},U={},N={};data.smoves.forEach(m=>{Q[m.sid]=(Q[m.sid]||0)+m.qty});data.prods.forEach(p=>(p.stones||[]).forEach((x,i)=>{if(x.sid)(U[x.sid]=U[x.sid]||[]).push({p,x,i})}));data.stock.forEach(s=>{const k=stNm(s.name);if(k)(N[k]=N[k]||[]).push(s)});return{Q,U,N}}
+function stIssues(s,ix){ix=ix||stIx();const R=[],D=stDups(s,ix.N);if(D.length)R.push({t:"Name doppelt: „"+s.name.trim()+"“ gibt es "+(D.length+1)+"× im Lager",dup:D.map(x=>x.id)});if(!isSingle(s))return R;const ct=parse(s.ct),q=ix.Q[s.id]||0,rows=ix.U[s.id]||[];
  const ps=[...new Set(rows.map(r=>r.p))];
  if(rows.length>1)R.push({t:"Derselbe Stein ist mehrfach eingetragen: "+ps.map(p=>p.code).join(", "),ps:ps.map(p=>p.id)});
  rows.forEach(({p,x,i})=>{const c=parse(x.qty);if(ct>0&&c>0&&Math.abs(c-ct)>5e-4)R.push({t:"Karat passt nicht: Lagerkarte "+f3(ct)+" ct · Ware "+p.code+" "+f3(c)+" ct",pid:p.id,code:p.code,i,c,ct})});
  if(!R.some(r=>r.pid)){if(q<-5e-4)R.push({t:"Bestand ist negativ ("+f3(q)+" ct)",ps:ps.map(p=>p.id)});else if(q>5e-4&&ct>0&&Math.abs(q-ct)>5e-4)R.push({t:"Bestand "+f3(q)+" ct passt nicht zu Karat je Stein "+f3(ct)+" ct"})}
  return R}
+const snDupTxt=s=>{const D=stDups(s);return D.length?"⚠️ Diesen Namen gibt es schon im Lager – bitte prüfen":""};
+function uSeName(){const e=$("sndup");if(!e||!ui.se)return;const t=snDupTxt(ui.se);e.textContent=t;e.style.display=t?"":"none"}
 function stBadAll(){const ix=stIx(),M={};data.stock.forEach(s=>{const r=stIssues(s,ix);if(r.length)M[s.id]=r});return M}
 const stBadN=()=>Object.keys(stBadAll()).length;
 function swTxt(x){const st=x&&x.sid&&data.stock.find(y=>y.id===x.sid);if(!st||!isSingle(st))return"";const ct=parse(st.ct),c=parse(x.qty);return ct>0&&c>0&&Math.abs(c-ct)>5e-4?"⚠️ Lagerkarte: "+f3(ct)+" ct – bitte prüfen (Einzelstein)":""}
 function swUpd(i){const e=$("sw_"+i),x=ui.pd&&ui.pd.stones[i];if(!e)return;const t=swTxt(x);e.textContent=t;e.style.display=t?"":"none"}
-function stChkHome(){const n=stBadN();return n?box("Lager bitte prüfen","⚠️",`<div class="it click" data-a="lchkgo"><div><b>${n} ${n===1?"Einzelstein":"Einzelsteine"}: Karat oder Bestand passt nicht</b><small>Antippen zum Prüfen – es wird nichts automatisch geändert</small></div><div class="r"><small>›</small></div></div>`):""}
+function stChkHome(){const n=stBadN();return n?box("Lager bitte prüfen","⚠️",`<div class="it click" data-a="lchkgo"><div><b>${n} ${n===1?"Lagerkarte":"Lagerkarten"}: bitte prüfen</b><small>Karat, Bestand oder doppelter Name</small><small>Antippen zum Prüfen – es wird nichts automatisch geändert</small></div><div class="r"><small>›</small></div></div>`):""}
 function stChkCard(s){const iss=stIssues(s);if(!iss.length)return"";const fk=(k,l)=>armed(k)?"Wirklich ändern?":l;
- return `<div class="card" style="border:2px solid #f0a020"><div class="lbl"><b>⚠️ Bitte prüfen</b></div><p class="mu" style="margin:4px 0 8px">Ein Einzelstein ist nur ein Stein – Karat und Bestand müssen überall gleich sein. Es wird nichts automatisch gelöscht oder geändert. Wenn du willst, kannst du es hier angleichen.</p>
- ${iss.map(r=>`<div class="rowc"><b style="display:block">${esc(r.t)}</b>${r.pid?`<div style="display:grid;gap:8px;margin-top:8px"><button class="sec sm" data-a="stfixs" data-id="${s.id}" data-v="${r.c}">${esc(fk("stfs"+s.id+"_"+r.c,"Lagerkarte auf "+f3(r.c)+" ct setzen"))}</button><button class="sec sm" data-a="stfixp" data-id="${r.pid}" data-i="${r.i}" data-v="${r.ct}">${esc(fk("stfp"+r.pid+"_"+r.i,"Ware auf "+f3(r.ct)+" ct setzen"))}</button><button class="sec sm" data-a="stpgo" data-id="${r.pid}">Ware öffnen</button></div>`:(r.ps||[]).length?`<div style="display:grid;gap:8px;margin-top:8px">${r.ps.map(id=>{const p=data.prods.find(y=>y.id===id);return p?`<button class="sec sm" data-a="stpgo" data-id="${id}">Ware öffnen: ${esc(p.code)}</button>`:""}).join("")}</div>`:""}</div>`).join("")}</div>`}
+ return `<div class="card" style="border:2px solid #f0a020"><div class="lbl"><b>⚠️ Bitte prüfen</b></div><p class="mu" style="margin:4px 0 8px">${iss.every(r=>r.dup)?"Derselbe Name steht mehrmals im Lager – vermutlich doppelt eingetragen. Es wird nichts automatisch gelöscht oder geändert.":"Ein Einzelstein ist nur ein Stein – Karat und Bestand müssen überall gleich sein. Es wird nichts automatisch gelöscht oder geändert. Wenn du willst, kannst du es hier angleichen."}</p>
+ ${iss.map(r=>`<div class="rowc"><b style="display:block">${esc(r.t)}</b>${r.pid?`<div style="display:grid;gap:8px;margin-top:8px"><button class="sec sm" data-a="stfixs" data-id="${s.id}" data-v="${r.c}">${esc(fk("stfs"+s.id+"_"+r.c,"Lagerkarte auf "+f3(r.c)+" ct setzen"))}</button><button class="sec sm" data-a="stfixp" data-id="${r.pid}" data-i="${r.i}" data-v="${r.ct}">${esc(fk("stfp"+r.pid+"_"+r.i,"Ware auf "+f3(r.ct)+" ct setzen"))}</button><button class="sec sm" data-a="stpgo" data-id="${r.pid}">Ware öffnen</button></div>`:r.dup?`<div style="display:grid;gap:8px;margin-top:8px">${r.dup.map(id=>{const o=data.stock.find(y=>y.id===id);return o?`<button class="sec sm" data-a="sedit" data-id="${id}">Andere Karte öffnen: ${esc(o.name)}${o.ct?" · "+esc(f3(parse(o.ct)))+" ct":""}${o.type?" · "+esc(o.type):""}</button>`:""}).join("")}</div>`:(r.ps||[]).length?`<div style="display:grid;gap:8px;margin-top:8px">${r.ps.map(id=>{const p=data.prods.find(y=>y.id===id);return p?`<button class="sec sm" data-a="stpgo" data-id="${id}">Ware öffnen: ${esc(p.code)}</button>`:""}).join("")}</div>`:""}</div>`).join("")}</div>`}
 act.lchk=()=>{ui.lchk=!ui.lchk;render()};
 act.lchkgo=()=>{ui.lchk=1;ui.se=null;ui.ap=0;go("lager")};
 act.stfixs=d=>{if(!confirmTap("stfs"+d.id+"_"+d.v))return;const s=data.stock.find(x=>x.id===Number(d.id));if(!s)return;const v=String(Number(d.v)).replace(".",",");s.ct=v;if(ui.se&&ui.se.id===s.id)ui.se.ct=v;syncInit(s);render();toast("Lagerkarte geändert")};
@@ -4302,7 +4318,7 @@ function rLE(){const s=ui.se,isNew=!data.stock.some(x=>x.id===s.id);seAuto();
  let h=`<div class="nav"><b>${isNew?"Neue Lagerkarte":"Lagerkarte"}</b><button class="sec sm" data-a="sback">Zurück</button></div>
  ${isNew?"":stChkCard(data.stock.find(x=>x.id===s.id))}
  ${isNew&&s._pre?`<div class="card" style="border:2px solid var(--ac,#5a36c9)"><div class="it" style="border:0;padding:0"><div><b>↺ Vom letzten Eintrag übernommen</b><small>${esc(seLastTxt(s))}</small><small class="mu">Name und Karat neu eingeben – den Rest nur ändern, wenn nötig.</small></div><div class="r"><button class="sec sm" data-a="seclr">Leeren</button></div></div></div>`:""}
- <div class="card">${F("Name",I("ui.se.name",s.name,"z. B. 14K oder Steinnummer"))}
+ <div class="card">${F("Name",I("ui.se.name",s.name,"z. B. 14K oder Steinnummer",'data-u="uSeName"'))}<p class="mu" id="sndup" style="margin:-4px 0 10px;color:#f0a020;font-weight:600${stDups(s).length?"":";display:none"}">${esc(snDupTxt(s))}</p>
  <div class="g2">${F("Gruppe",S("ui.se.group",s.group,SG,'data-r="1"'))}${F("Einheit",S("ui.se.unit",s.unit,[["GR","Gramm"],["CT","Karat (ct)"],["AD","Stück"]]))}</div>
  <div class="g2">${F("Feingehalt ‰ (z. B. 585)",N("ui.se.fine",s.fine))}${F("Nummer / Barcode",I("ui.se.code",s.code))}</div>
  <div class="f"><span>Status</span><div class="tg">${TG("sact",s.active===false?"p":"a",[["p","Passiv"],["a","Aktiv"]])}</div></div>
@@ -4349,7 +4365,7 @@ act.ssave=()=>{const s=ui.se;if(!s.name.trim()){toast("Name fehlt");return}
  if(i<0){const L={};SE_KEEP.forEach(k=>{if(s[k]!==undefined)L[k]=k==="fine"?String(s.fine||""):s[k]});data.lastSE=L}
  if(i<0)data.stock.push(o);else data.stock[i]=o;syncInit(o);
  const nP=ppPush(o);if(!o.apk)delete o.apk;
- ui.se=null;render();toast(nP?"Gespeichert – Preis in "+nP+(nP===1?" Ware":" Waren")+" übernommen":"Gespeichert")};
+ ui.se=null;render();toast(nP?"Gespeichert – Preis in "+nP+(nP===1?" Ware":" Waren")+" übernommen":"Gespeichert");if(stDups(o).length)setTimeout(()=>toast("⚠️ Name „"+o.name+"“ gibt es "+(stDups(o).length+1)+"× im Lager – bitte prüfen"),1600)};
 act.sdel=()=>{if(!confirmTap("sdel"))return;const id=ui.se.id;data.stock=data.stock.filter(x=>x.id!==id);data.smoves=data.smoves.filter(m=>m.sid!==id);ui.se=null;render()};
 function sBook(sign){const q=parse(ui.sb.qty);if(!(q>0)){toast("Menge eingeben");return}
  data.smoves.push({id:uid(),sid:ui.se.id,qty:sign*q,date:today(),note:ui.sb.note.trim(),...(sign>0&&Number(ui.sb.apk)?{apk:Number(ui.sb.apk)}:{})});ui.sb={qty:"",note:""};render();toast("Gebucht")}
