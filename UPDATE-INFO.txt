@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.87 (Komplettpaket)
+Pusula Mobile – Update 1.88 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.87.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.88.
 
 Änderungen:
+
+1.88 (14.12.2026)
+  - Lager: der Preis je ct wird bei Einzelsteinen jetzt – wie in der Fertigung – automatisch aus der Tabelle „Preis pro ct“ (Einstellungen, von–bis ct, auch getrennt nach Echt/CVD/HPHT) eingetragen, sobald Karat und Herkunft eingegeben sind; ändert sich das Karat, passt sich der Preis an; eine eigene Eingabe (Preis je ct oder Gesamtpreis) hat Vorrang und wird nicht überschrieben
 
 1.87 (14.12.2026)
   - Lager: eine neue Lagerkarte übernimmt automatisch die Werte der zuletzt angelegten Karte (Gruppe, Einheit, Einzelstein, Feingehalt, Form z. B. Radiant, Farbe, Reinheit, Schliff, Herkunft, Währung, Lieferant) – oben steht „↺ Vom letzten Eintrag übernommen“ mit Knopf „Leeren“; Name und Karat bleiben leer; gilt auch für „+ Stein“ im Ankommenspaket

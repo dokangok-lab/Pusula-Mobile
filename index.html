@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.87";
+const VER="1.88";
 const HIST=[
+ ["1.88","14.12.2026",["Lager: der Preis je ct wird bei Einzelsteinen jetzt – wie in der Fertigung – automatisch aus der Tabelle „Preis pro ct“ (Einstellungen, von–bis ct, auch getrennt nach Echt/CVD/HPHT) eingetragen, sobald Karat und Herkunft eingegeben sind; ändert sich das Karat, passt sich der Preis an; eine eigene Eingabe (Preis je ct oder Gesamtpreis) hat Vorrang und wird nicht überschrieben"]],
  ["1.87","14.12.2026",["Lager: eine neue Lagerkarte übernimmt automatisch die Werte der zuletzt angelegten Karte (Gruppe, Einheit, Einzelstein, Feingehalt, Form z. B. Radiant, Farbe, Reinheit, Schliff, Herkunft, Währung, Lieferant) – oben steht „↺ Vom letzten Eintrag übernommen“ mit Knopf „Leeren“; Name und Karat bleiben leer; gilt auch für „+ Stein“ im Ankommenspaket"]],
  ["1.86","14.12.2026",["Steine: die Übersicht „Steine sortieren“ ist wieder aus dem Hauptbereich und ohne Lager-Abgleich entfernt – stattdessen steht beim Aufklappen einer Bestellung unten „💎 Benötigte Steine für diese Bestellung“: je Größe, Form und Herkunft (z. B. 1,00 ct · Oval · CVD und 1,00 ct · Radiant · CVD getrennt) Stück und Karat, bei Teil-Lieferung was noch offen ist, und die Gesamtsumme"]],
  ["1.85","14.12.2026",["Steine sortieren: getrennt nach Version – 1 ct Oval, 1 ct Radiant, CVD/Echt usw. stehen jeweils einzeln (unter der Größe gruppiert), dazu „Summe je Form“; der Lager-Abgleich zählt nur Einzelsteine mit gleicher Form (und Herkunft) als passend; in der Bestellung Hinweis, wenn keine Steinform gewählt ist; je Bestellung und im WhatsApp-Text Steine je Version"]],
@@ -933,6 +934,10 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Lager: der Preis je ct wird bei Einzelsteinen jetzt – wie in der Fertigung – automatisch aus der Tabelle „Preis pro ct“ (Einstellungen, von–bis ct, auch getrennt nach Echt/CVD/HPHT) eingetragen, sobald Karat und Herkunft eingegeben sind; ändert sich das Karat, passt sich der Preis an; eine eigene Eingabe (Preis je ct oder Gesamtpreis) hat Vorrang und wird nicht überschrieben ~ Stock: for single stones the price per ct is now – as in production – filled in automatically from the “Price per ct” table (settings, from–to ct, also separate for natural/CVD/HPHT) as soon as carat and origin are entered; if the carat changes, the price adapts; your own entry (price per ct or total price) has priority and is not overwritten ~ Depo: tek taşlarda ct başı fiyat artık – üretimdeki gibi – karat ve menşe girilir girilmez „ct başı fiyat“ tablosundan (ayarlar, şu ct’den şu ct’ye, doğal/CVD/HPHT ayrı da) otomatik girilir; karat değişince fiyat uyum sağlar; kendi girişin (ct başı fiyat veya toplam fiyat) önceliklidir ve üzerine yazılmaz
+⚙️ Automatisch aus „Preis pro ct“ (Einstellungen) – eigene Eingabe hat Vorrang ~ ⚙️ Automatically from “Price per ct” (settings) – your own entry has priority ~ ⚙️ „ct başı fiyat“tan otomatik (ayarlar) – kendi girişin önceliklidir
+Automatisch aus „Preis pro ct“ (Einstellungen) – eigene Eingabe hat Vorrang ~ Automatically from “Price per ct” (settings) – your own entry has priority ~ „ct başı fiyat“tan otomatik (ayarlar) – kendi girişin önceliklidir
+Tipp: Unter Einstellungen → „💎 Preis pro ct (automatisch)“ Karat-Bereiche anlegen, dann wird der Preis hier automatisch eingetragen. ~ Tip: create carat ranges under Settings → “💎 Price per ct (automatic)”, then the price is filled in here automatically. ~ İpucu: Ayarlar → „💎 ct başı fiyat (otomatik)“ altında karat aralıkları oluştur, fiyat burada otomatik girilir.
 Lager: eine neue Lagerkarte übernimmt automatisch die Werte der zuletzt angelegten Karte (Gruppe, Einheit, Einzelstein, Feingehalt, Form z. B. Radiant, Farbe, Reinheit, Schliff, Herkunft, Währung, Lieferant) – oben steht „↺ Vom letzten Eintrag übernommen“ mit Knopf „Leeren“; Name und Karat bleiben leer; gilt auch für „+ Stein“ im Ankommenspaket ~ Stock: a new stock card automatically takes the values of the last created card (group, unit, single stone, fineness, shape e.g. radiant, colour, clarity, cut, origin, currency, supplier) – at the top it says “↺ Taken from last entry” with a “Clear” button; name and carat stay empty; also applies to “+ Stone” in an incoming package ~ Depo: yeni depo kartı son oluşturulan kartın değerlerini otomatik alır (grup, birim, tek taş, ayar, şekil ör. radiant, renk, berraklık, kesim, menşe, para birimi, tedarikçi) – üstte „↺ Son girişten alındı“ ve „Temizle“ düğmesi; isim ve karat boş kalır; gelen pakette „+ Taş“ için de geçerli
 ↺ Vom letzten Eintrag übernommen ~ ↺ Taken from last entry ~ ↺ Son girişten alındı
 Vom letzten Eintrag übernommen ~ Taken from last entry ~ Son girişten alındı
@@ -4148,11 +4153,18 @@ function DLSf(){const o=(v,l)=>`<option value="${v}"${l?` label="${esc(tx(l))}"`
  const cu=[["Ideal","Hearts & Arrows"],["Excellent",""],["Very Good",""],["Good",""],["Fair",""],["Poor",""]];
  const fo=["Rund (Brillant)","Radiant","Prinzess","Oval","Marquise","Birne","Herz","Smaragd","Kissen (Cushion)","Baguette","Ascher"];
  return `<datalist id="dlForm">${fo.map(x=>o(x)).join("")}</datalist><datalist id="dlCol">${col.map(([v,l])=>o(v,l)).join("")}</datalist><datalist id="dlClar">${cl.map(([v,l])=>o(v,l)).join("")}</datalist><datalist id="dlCut">${cu.map(([v,l])=>o(v,l)).join("")}</datalist><datalist id="dlCt">${CTD.map(([c,d])=>o(f2(c),"≈ Ø "+String(d).replace(".",",")+" mm")).join("")}</datalist>`}
-function uCt(){const e=$("ctd");if(e&&ui.se)e.textContent=diaTxt(parse(ui.se.ct));uPpc()}
+/* 1.88: Preis je ct automatisch aus der Tabelle „Preis pro ct“ (wie in der Fertigung) */
+function seAuto(){const s=ui.se;if(!s||s.group!=="Stein"||s.single===false)return false;if(String(s.ppc||"").trim()&&!s.ppa)return false;
+ const r=ctRule({qty:s.ct,pcs:1,nat:s.nat||""});
+ if(r){const v=String(r.price).replace(".",",");s.ppc=v;s.pcur=r.cur||s.pcur||BC();s.ppa=1;setV("ui.se.ppc",v);setV("ui.se.pcur",s.pcur)}
+ else if(s.ppa){s.ppc="";s.ppa=1;setV("ui.se.ppc","")}
+ const e=$("ppauto");if(e){e.style.display=s.ppa&&s.ppc?"":"none"}return !!r}
+function uPpcM(){if(ui.se)ui.se.ppa=0;const e=$("ppauto");if(e)e.style.display="none";uPpc()}
+function uCt(){const e=$("ctd");if(e&&ui.se)e.textContent=diaTxt(parse(ui.se.ct));seAuto();uPpc()}
 const ppTot=s=>{const c=parse(s.ct),p=parse(s.ppc);return c>0&&p>0?String(Math.round(c*p*100)/100).replace(".",","):""};
 const ppTxt=s=>{const c=parse(s.ct),p=parse(s.ppc),cu=SYM(s.pcur||BC());if(!(p>0))return"Noch kein Preis – dann gilt die Preistabelle aus den Einstellungen (Preis pro ct nach Karat).";return s.single!==false&&c>0?"= "+f2(c*p)+" "+cu+" für diesen Stein ("+String(c).replace(".",",")+" ct × "+f2(p)+" "+cu+")":"Preis je ct "+f2(p)+" "+cu+" für Steine aus diesem Posten"};
 function uPpc(){const s=ui.se;if(!s)return;const e=$("ppd");if(e)e.textContent=ppTxt(s);const t=document.querySelector('[data-f="ui.se.ptot"]');if(t&&document.activeElement!==t)t.value=ppTot(s)}
-function uPtot(){const s=ui.se;if(!s)return;const c=parse(s.ct),t=parse(s.ptot);if(c>0&&t>0){s.ppc=String(Math.round(t/c*100)/100).replace(".",",");setV("ui.se.ppc",s.ppc)}const e=$("ppd");if(e)e.textContent=ppTxt(s)}
+function uPtot(){const s=ui.se;if(!s)return;const c=parse(s.ct),t=parse(s.ptot);if(c>0&&t>0){s.ppa=0;{const e=$("ppauto");if(e)e.style.display="none"}s.ppc=String(Math.round(t/c*100)/100).replace(".",",");setV("ui.se.ppc",s.ppc)}const e=$("ppd");if(e)e.textContent=ppTxt(s)}
 const stPP=t=>{const s=t&&t.sid&&data.stock.find(x=>x.id===t.sid);return s&&parse(s.ppc)>0?{price:String(s.ppc),cur:s.pcur||BC()}:null};
 function pRecalc(p){const keep=ui.pd;ui.pd=p;try{calcP()}catch(_){}finally{ui.pd=keep}}
 const DX='autocorrect="off" autocomplete="off" spellcheck="false"';
@@ -4286,7 +4298,7 @@ document.addEventListener("change",async e=>{const el=e.target;if(!el||el.id!=="
   if(!n){toast("Im PDF keine IGI-Daten erkannt");return}rL();toast("IGI-PDF übernommen: "+[r.no,r.type,r.ct&&r.ct+" ct",r.color,r.clar,r.nat].filter(Boolean).join(" · "))}catch(_){toast("PDF konnte nicht gelesen werden")}});
 function syncInit(s){if(!isSingle(s))return;const c=parse(s.ct),m=data.smoves.find(x=>x.sid===s.id&&x.ref==="init");
  if(c>0){if(m)m.qty=c;else data.smoves.push({id:uid(),sid:s.id,qty:c,date:today(),note:"Einzelstein",ref:"init"})}else if(m)data.smoves=data.smoves.filter(x=>x!==m)}
-function rLE(){const s=ui.se,isNew=!data.stock.some(x=>x.id===s.id);
+function rLE(){const s=ui.se,isNew=!data.stock.some(x=>x.id===s.id);seAuto();
  let h=`<div class="nav"><b>${isNew?"Neue Lagerkarte":"Lagerkarte"}</b><button class="sec sm" data-a="sback">Zurück</button></div>
  ${isNew?"":stChkCard(data.stock.find(x=>x.id===s.id))}
  ${isNew&&s._pre?`<div class="card" style="border:2px solid var(--ac,#5a36c9)"><div class="it" style="border:0;padding:0"><div><b>↺ Vom letzten Eintrag übernommen</b><small>${esc(seLastTxt(s))}</small><small class="mu">Name und Karat neu eingeben – den Rest nur ändern, wenn nötig.</small></div><div class="r"><button class="sec sm" data-a="seclr">Leeren</button></div></div></div>`:""}
@@ -4300,15 +4312,17 @@ function rLE(){const s=ui.se,isNew=!data.stock.some(x=>x.id===s.id);
  <textarea id="igip" rows="3" placeholder="Text der IGI-Seite hier einfügen" style="width:100%;box-sizing:border-box"></textarea>
  <div class="row" style="margin-top:6px"><button class="sec" data-a="igipaste">✅ Übernehmen</button><label class="btn sec" style="text-align:center;cursor:pointer">📄 IGI-PDF wählen<input type="file" id="igif" accept=".pdf" style="display:none"></label></div></div>
  ${s.single!==false?F("📥 Ankommenspaket (optional)",S("ui.se.apk",s.apk||0,[[0,"– keins –"],...APK().map(g=>[g.id,g.no+(g.pid?" · "+pnm(g.pid):"")+" · "+dt(g.date)])],'data-n="1"')):""}
- ${F("Steinart / Herkunft",S("ui.se.nat",s.nat||"",SNAT))}
+ ${F("Steinart / Herkunft",S("ui.se.nat",s.nat||"",SNAT,'data-r="1"'))}
  <div class="g2">${F("Art / Form",SX("ui.se.type",s.type,L_FORM))}${F("Karat je Stein (ct)",I("ui.se.ct",s.ct||"","z. B. 1,07",'inputmode="decimal" data-u="uCt" autocomplete="off"'))}</div>
  <p class="mu" id="ctd" style="margin:-4px 0 8px">${diaTxt(parse(s.ct))}</p>
  <div class="g2">${F("Farbe",SX("ui.se.color",s.color,L_COL))}${F("Reinheit",SX("ui.se.clar",s.clar,L_CLAR))}</div>
  ${F("Schliff",SX("ui.se.cut",s.cut,L_CUT))}
  <div class="rowc" style="margin:4px 0 10px"><b>💰 Preis</b><p class="mu" style="margin:2px 0 8px">Wird in der Fertigung beim Auswählen des Steins automatisch übernommen (Preis je ct × Karat).</p>
- <div class="g2">${F("Preis je ct (Multiplikator)",I("ui.se.ppc",s.ppc||"","z. B. 107",'inputmode="decimal" autocomplete="off" data-u="uPpc"'))}${F("Währung",S("ui.se.pcur",s.pcur||BC(),[["EUR","EUR €"],["USD","USD $"]],'data-r="1"'))}</div>
+ <div class="g2">${F("Preis je ct (Multiplikator)",I("ui.se.ppc",s.ppc||"","z. B. 107",'inputmode="decimal" autocomplete="off" data-u="uPpcM"'))}${F("Währung",S("ui.se.pcur",s.pcur||BC(),[["EUR","EUR €"],["USD","USD $"]],'data-r="1"'))}</div>
  ${s.single!==false?F("oder Gesamtpreis des Steins",I("ui.se.ptot",ppTot(s),"wird in Preis je ct umgerechnet",'inputmode="decimal" autocomplete="off" data-u="uPtot"')):""}
- <p class="mu" id="ppd" style="margin:-2px 0 0">${esc(ppTxt(s))}</p></div>`:""}
+ <p class="mu" id="ppd" style="margin:-2px 0 0">${esc(ppTxt(s))}</p>
+ <p class="mu" id="ppauto" style="margin:4px 0 0;color:var(--in)${s.ppa&&s.ppc?"":";display:none"}">⚙️ Automatisch aus „Preis pro ct“ (Einstellungen) – eigene Eingabe hat Vorrang</p>
+ ${(data.ctp||[]).some(r=>parse(r.price)>0)?"":`<p class="mu" style="margin:4px 0 0">Tipp: Unter Einstellungen → „💎 Preis pro ct (automatisch)“ Karat-Bereiche anlegen, dann wird der Preis hier automatisch eingetragen.</p>`}</div>`:""}
  ${F("Notiz",I("ui.se.note",s.note))}
  <div class="row"><button data-a="ssave">Speichern</button>${isNew&&s.apk&&s.group==="Stein"?`<button class="sec" data-a="ssnext">Speichern &amp; nächster Stein</button>`:""}${isNew?"":`<button class="sec" data-a="sdel">${dl("sdel","Löschen")}</button>`}</div></div>`;
  if(!isNew){
