@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.89";
+const VER="1.90";
 const HIST=[
+ ["1.90","15.12.2026",["Lager: sortieren und filtern – neben der Suche ein Sortier-Menü (Standard, Neueste/Älteste zuerst, Name A–Z/Z–A, Karat, Bestand, Preis je ct jeweils auf-/absteigend; wird gemerkt) und ein Knopf „🔍 Filter“ mit Status (im Lager, verbaut, in Fertigung, aktiv/passiv), Form, Herkunft, Farbe, Reinheit, Schliff, Karat von–bis, Lieferant und Ankommenspaket; über der Liste steht, wie viele Karten angezeigt werden und wie viele Steine/ct bzw. g davon im Lager sind"]],
  ["1.89","14.12.2026",["Lager: doppelte Namen werden erkannt – steht derselbe Name (z. B. LG… , auch mit/ohne Leerzeichen) zweimal im Lager, erscheint „⚠️ Bitte prüfen: Name doppelt“ (Übersicht, Lager-Liste mit Filter „Nur diese zeigen“ und oben auf der Lagerkarte mit Knopf „Andere Karte öffnen“); schon beim Eintippen des Namens kommt ein Hinweis, und beim Speichern eine Warnung; es wird nichts automatisch gelöscht"]],
  ["1.88","14.12.2026",["Lager: der Preis je ct wird bei Einzelsteinen jetzt – wie in der Fertigung – automatisch aus der Tabelle „Preis pro ct“ (Einstellungen, von–bis ct, auch getrennt nach Echt/CVD/HPHT) eingetragen, sobald Karat und Herkunft eingegeben sind; ändert sich das Karat, passt sich der Preis an; eine eigene Eingabe (Preis je ct oder Gesamtpreis) hat Vorrang und wird nicht überschrieben"]],
  ["1.87","14.12.2026",["Lager: eine neue Lagerkarte übernimmt automatisch die Werte der zuletzt angelegten Karte (Gruppe, Einheit, Einzelstein, Feingehalt, Form z. B. Radiant, Farbe, Reinheit, Schliff, Herkunft, Währung, Lieferant) – oben steht „↺ Vom letzten Eintrag übernommen“ mit Knopf „Leeren“; Name und Karat bleiben leer; gilt auch für „+ Stein“ im Ankommenspaket"]],
@@ -935,6 +936,33 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Lager: sortieren und filtern – neben der Suche ein Sortier-Menü (Standard, Neueste/Älteste zuerst, Name A–Z/Z–A, Karat, Bestand, Preis je ct jeweils auf-/absteigend; wird gemerkt) und ein Knopf „🔍 Filter“ mit Status (im Lager, verbaut, in Fertigung, aktiv/passiv), Form, Herkunft, Farbe, Reinheit, Schliff, Karat von–bis, Lieferant und Ankommenspaket; über der Liste steht, wie viele Karten angezeigt werden und wie viele Steine/ct bzw. g davon im Lager sind ~ Stock: sort and filter – next to the search a sort menu (default, newest/oldest first, name A–Z/Z–A, carat, stock, price per ct each ascending/descending; remembered) and a “🔍 Filter” button with status (in stock, set, in production, active/passive), shape, origin, colour, clarity, cut, carat from–to, supplier and incoming package; above the list it shows how many cards are shown and how many stones/ct or g of them are in stock ~ Depo: sırala ve filtrele – aramanın yanında sıralama menüsü (standart, en yeni/en eski önce, isim A–Z/Z–A, karat, stok, ct başı fiyat artan/azalan; hatırlanır) ve „🔍 Filtre“ düğmesi: durum (depoda, takılmış, üretimde, aktif/pasif), şekil, menşe, renk, berraklık, kesim, karat aralığı, tedarikçi ve gelen paket; listenin üstünde kaç kart gösterildiği ve kaç taş/ct veya g depoda olduğu yazar
+↕ Sortieren: Standard (Gruppe) ~ ↕ Sort: default (group) ~ ↕ Sırala: standart (grup)
+↕ Neueste zuerst ~ ↕ Newest first ~ ↕ En yeni önce
+↕ Älteste zuerst ~ ↕ Oldest first ~ ↕ En eski önce
+↕ Name A–Z ~ ↕ Name A–Z ~ ↕ İsim A–Z
+↕ Name Z–A ~ ↕ Name Z–A ~ ↕ İsim Z–A
+↕ Karat aufsteigend ~ ↕ Carat ascending ~ ↕ Karat artan
+↕ Karat absteigend ~ ↕ Carat descending ~ ↕ Karat azalan
+↕ Bestand aufsteigend ~ ↕ Stock ascending ~ ↕ Stok artan
+↕ Bestand absteigend ~ ↕ Stock descending ~ ↕ Stok azalan
+↕ Preis je ct aufsteigend ~ ↕ Price per ct ascending ~ ↕ ct başı fiyat artan
+↕ Preis je ct absteigend ~ ↕ Price per ct descending ~ ↕ ct başı fiyat azalan
+🔍 Filter ~ 🔍 Filter ~ 🔍 Filtre
+🔍 Filter (#) ~ 🔍 Filter (#) ~ 🔍 Filtre (#)
+Zurücksetzen ~ Reset ~ Sıfırla
+– alle – ~ – all – ~ – hepsi –
+Im Lager (Bestand > 0) ~ In stock (stock > 0) ~ Depoda (stok > 0)
+Verbaut / nicht im Lager ~ Set / not in stock ~ Takılmış / depoda değil
+Reserviert in Fertigung ~ Reserved in production ~ Üretimde ayrılmış
+Aktiv ~ Active ~ Aktif
+Passiv ~ Passive ~ Pasif
+Karat von ~ Carat from ~ Karat (en az)
+Karat bis ~ Carat to ~ Karat (en çok)
+Ankommenspaket ~ Incoming package ~ Gelen paket
+# Lagerkarte ~ # stock card ~ # depo kartı
+# Stein im Lager ~ # stone in stock ~ # taş depoda
+# Steine im Lager ~ # stones in stock ~ # taş depoda
 Lager: doppelte Namen werden erkannt – steht derselbe Name (z. B. LG… , auch mit/ohne Leerzeichen) zweimal im Lager, erscheint „⚠️ Bitte prüfen: Name doppelt“ (Übersicht, Lager-Liste mit Filter „Nur diese zeigen“ und oben auf der Lagerkarte mit Knopf „Andere Karte öffnen“); schon beim Eintippen des Namens kommt ein Hinweis, und beim Speichern eine Warnung; es wird nichts automatisch gelöscht ~ Stock: duplicate names are detected – if the same name (e.g. LG…, also with/without spaces) is in stock twice, “⚠️ Please check: duplicate name” appears (Overview, stock list with filter “Show only these” and at the top of the stock card with button “Open other card”); a hint already appears while typing the name and a warning when saving; nothing is deleted automatically ~ Depo: çift isimler algılanır – aynı isim (ör. LG…, boşluklu/boşluksuz) depoda iki kez varsa „⚠️ Lütfen kontrol edin: isim çift“ görünür (Genel bakış, „Sadece bunları göster“ filtreli depo listesi ve depo kartının en üstünde „Diğer kartı aç“ düğmesiyle); ismi yazarken uyarı, kaydederken ikaz gelir; hiçbir şey otomatik silinmez
 Name doppelt ~ Duplicate name ~ İsim çift
 „#“ gibt es #× im Lager ~ “#” exists #× in stock ~ „#“ depoda #× var
@@ -4144,11 +4172,40 @@ function rL(){
  ${apBox()}
  <div class="row"><button data-a="snew">+ Neue Lagerkarte</button>${data.stock.length?"":'<button class="sec" data-a="sstd">Standard-Karten anlegen</button>'}</div>
  <div class="chips">${[["","Alle"],...SG.map(g=>[g,g])].map(([v,l])=>`<button class="${ui.lg===v?"":"sec"}" data-a="lg" data-v="${v}">${l}</button>`).join("")}</div>
- <div style="margin-bottom:10px"><input data-f="ui.lq" data-u="uL" value="${esc(ui.lq)}" placeholder="Suchen (Name oder Nummer)"></div>
+ <div style="margin-bottom:8px"><input data-f="ui.lq" data-u="uL" value="${esc(ui.lq)}" placeholder="Suchen (Name oder Nummer)"></div>
+ <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><div style="flex:1;min-width:0">${S("data.lsort",data.lsort||"std",LSORT,'data-r="1" aria-label="Sortieren"')}</div><button class="${lfN()?"":"sec"}" data-a="lfo" style="flex:0 0 auto;width:auto;white-space:nowrap">🔍 Filter${lfN()?" ("+lfN()+")":""}</button></div>
+ ${ui.lfo?lfBox():""}
+ <p class="mu" id="lsum" style="margin:0 0 8px"></p>
  <div class="card" id="lrows"></div>`;uL()}
+/* 1.90: Lager sortieren und filtern */
+const LSORT=[["std","↕ Sortieren: Standard (Gruppe)"],["new","↕ Neueste zuerst"],["old","↕ Älteste zuerst"],["na","↕ Name A–Z"],["nd","↕ Name Z–A"],["ca","↕ Karat aufsteigend"],["cd","↕ Karat absteigend"],["qa","↕ Bestand aufsteigend"],["qd","↕ Bestand absteigend"],["pa","↕ Preis je ct aufsteigend"],["pd","↕ Preis je ct absteigend"]];
+const LF0=()=>({st:"",type:"",color:"",clar:"",cut:"",nat:"",cmin:"",cmax:"",sup:"",apk:""});
+const LFK=()=>ui.lf||(ui.lf=LF0());
+const lfN=()=>{const f=LFK();return Object.keys(f).filter(k=>String(f[k]||"").trim()).length};
+const lfVals=k=>[...new Set(data.stock.map(s=>String(s[k]||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"de",{numeric:true}));
+function lfBox(){const f=LFK(),o=(k,l)=>{const V=lfVals(k);return V.length?F(l,S("ui.lf."+k,f[k]||"",[["","– alle –"],...V],'data-r="1"')):""};
+ const sups=[...new Set(data.stock.map(s=>s.sup).filter(Boolean))].map(id=>[id,pnm(id)]),apks=APK().filter(g=>data.stock.some(s=>s.apk===g.id)).map(g=>[g.id,g.no+(g.pid?" · "+pnm(g.pid):"")]);
+ return `<div class="card" style="border:2px solid var(--ac,#5a36c9)"><div class="it" style="border:0;padding-top:0"><b>🔍 Filter</b>${lfN()?`<button class="sec sm" data-a="lfclr" style="width:auto">Zurücksetzen</button>`:""}</div>
+ ${F("Status",S("ui.lf.st",f.st||"",[["","– alle –"],["in","Im Lager (Bestand > 0)"],["out","Verbaut / nicht im Lager"],["prod","Reserviert in Fertigung"],["act","Aktiv"],["pas","Passiv"]],'data-r="1"'))}
+ <div class="g2">${o("type","Form")}${o("nat","Herkunft")}</div>
+ <div class="g2">${o("color","Farbe")}${o("clar","Reinheit")}</div>
+ ${o("cut","Schliff")}
+ <div class="g2">${F("Karat von",I("ui.lf.cmin",f.cmin||"","z. B. 1,00",'inputmode="decimal" data-u="uL" autocomplete="off"'))}${F("Karat bis",I("ui.lf.cmax",f.cmax||"","z. B. 1,09",'inputmode="decimal" data-u="uL" autocomplete="off"'))}</div>
+ <div class="g2">${sups.length?F("Lieferant",S("ui.lf.sup",f.sup||"",[["","– alle –"],...sups],'data-r="1"')):""}${apks.length?F("Ankommenspaket",S("ui.lf.apk",f.apk||"",[["","– alle –"],...apks],'data-r="1"')):""}</div></div>`}
+function lfOk(s,q){const f=LFK(),eq=(a,b)=>String(a||"").trim().toLowerCase()===String(b||"").trim().toLowerCase();
+ if(f.st){const ip=stoneIn(s.id);if(f.st==="in"&&!(q>1e-9))return false;if(f.st==="out"&&!(isSingle(s)&&q<=1e-9&&!(ip&&ip.status==="prod")))return false;if(f.st==="prod"&&!(isSingle(s)&&ip&&ip.status==="prod"))return false;if(f.st==="act"&&s.active===false)return false;if(f.st==="pas"&&s.active!==false)return false}
+ for(const k of["type","nat","color","clar","cut"])if(f[k]&&!eq(s[k],f[k]))return false;
+ const a=parse(f.cmin),b=parse(f.cmax),c=parse(s.ct);if((a>0||b>0)&&!(c>0))return false;if(a>0&&c<a-1e-9)return false;if(b>0&&c>b+1e-9)return false;
+ if(f.sup&&String(s.sup||"")!==String(f.sup))return false;if(f.apk&&String(s.apk||"")!==String(f.apk))return false;return true}
+function lSortFn(){const k=data.lsort||"std",ct=s=>parse(s.ct)||0,pp=s=>parse(s.ppc)||0,Q={};const q=s=>Q[s.id]!==undefined?Q[s.id]:(Q[s.id]=qtyOf(s.id)),nm=(a,b)=>String(a.name).localeCompare(String(b.name),"de",{numeric:true});
+ return{new:(a,b)=>b.id-a.id,old:(a,b)=>a.id-b.id,na:nm,nd:(a,b)=>nm(b,a),ca:(a,b)=>ct(a)-ct(b)||nm(a,b),cd:(a,b)=>ct(b)-ct(a)||nm(a,b),qa:(a,b)=>q(a)-q(b)||nm(a,b),qd:(a,b)=>q(b)-q(a)||nm(a,b),pa:(a,b)=>pp(a)-pp(b)||nm(a,b),pd:(a,b)=>pp(b)-pp(a)||nm(a,b)}[k]||((a,b)=>SG.indexOf(a.group)-SG.indexOf(b.group)||(a.fine-b.fine)||a.name.localeCompare(b.name))}
+act.lfo=()=>{ui.lfo=!ui.lfo;render()};
+act.lfclr=()=>{ui.lf=LF0();render()};
 function uL(){const q=ui.lq.toLowerCase(),B=stBadAll();
- const rows=data.stock.filter(s=>(!ui.lchk||B[s.id])&&(!ui.lg||s.group===ui.lg)&&(!q||(s.name+" "+(s.code||"")+" "+((apkOf(s.apk)||{}).no||"")).toLowerCase().includes(q)))
-  .sort((a,b)=>SG.indexOf(a.group)-SG.indexOf(b.group)||(a.fine-b.fine)||a.name.localeCompare(b.name));
+ const rows=data.stock.filter(s=>(!ui.lchk||B[s.id])&&(!ui.lg||s.group===ui.lg)&&(!q||(s.name+" "+(s.code||"")+" "+((apkOf(s.apk)||{}).no||"")).toLowerCase().includes(q))&&lfOk(s,qtyOf(s.id)))
+  .sort(lSortFn());
+ {const e=$("lsum");if(e){let n=0,ct=0,gr=0;rows.forEach(s=>{const v=qtyOf(s.id);if(v<=1e-9)return;if(s.unit==="CT"){ct+=v;if(isSingle(s))n++}else if(s.unit==="GR")gr+=v});
+  e.textContent=rows.length+" "+(rows.length===1?"Lagerkarte":"Lagerkarten")+(n?" · "+n+" "+(n===1?"Stein":"Steine")+" im Lager":"")+(ct?" · "+f2(ct)+" ct":"")+(gr?" · "+f2(gr)+" g":"")}}
  $("lrows").innerHTML=rows.map(s=>{const q=qtyOf(s.id);
   return `<div class="it click" data-a="sedit" data-id="${s.id}"><div><b>${esc(s.name)}</b>${s.active===false?' <span class="pill">passiv</span>':""}<small>${s.group}${s.fine?" · "+s.fine+" ‰":""}${s.code?" · Nr. "+esc(s.code):""}${parse(s.ppc)>0?" · 💰 "+f2(parse(s.ppc))+" "+SYM(s.pcur||BC())+"/ct":""}${s.sup?" · 📦 "+esc(pnm(s.sup)):""}${apkOf(s.apk)?" · 📥 "+esc(apkOf(s.apk).no):""}${s.group==="Stein"?[s.nat,s.type,s.color,s.clar,s.cut,s.ct?s.ct+" ct":""].filter(Boolean).map(x=>" · "+esc(x)).join(""):""}</small>${B[s.id]?`<small style="color:#f0a020"><b>⚠️ Bitte prüfen: ${esc(B[s.id][0].t)}${B[s.id].length>1?" (+"+(B[s.id].length-1)+")":""}</b></small>`:""}${(g=>g?`<small style="color:${g.status==="ready"?"var(--in)":"#f0a020"}">${g.status==="ready"?"📦":"🔧"} ${esc(g.no)} · ${esc(pnm(g.pid))}${g.status==="ready"?" · abholbereit":g.sub?" · "+esc(g.sub):g.step?" · "+esc(g.step):""}</small>`:"")(pkgOf("stone",s.id)||pkgOf("mat",s.id))}</div><div class="r ${q<0?"out":""}">${isSingle(s)&&(u=>u&&u.status==="prod")(stoneIn(s.id))?(u=>'<span class="pill" style="color:#f0a020;border-color:#f0a020">'+esc(tx("in Fertigung"))+'</span><small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>')(stoneIn(s.id)):isSingle(s)&&q<=1e-9?(u=>'<span class="pill">'+esc(u?"verbaut":"nicht im Lager")+'</span>'+(u?'<small style="margin-top:4px"><b>'+esc(shortCode(u.code))+'</b></small>':""))(singleUse(s)):`<b>${f3(q)} ${UL[s.unit]}</b>`}</div></div>`}).join("")||'<p class="mu">Keine Lagerkarten.</p>'}
 /* 4C: Standard-Karat mit ungefährem Durchmesser (Rund, Brillantschliff) */

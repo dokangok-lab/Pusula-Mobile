@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.89 (Komplettpaket)
+Pusula Mobile – Update 1.90 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.89.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.90.
 
 Änderungen:
+
+1.90 (15.12.2026)
+  - Lager: sortieren und filtern – neben der Suche ein Sortier-Menü (Standard, Neueste/Älteste zuerst, Name A–Z/Z–A, Karat, Bestand, Preis je ct jeweils auf-/absteigend; wird gemerkt) und ein Knopf „🔍 Filter“ mit Status (im Lager, verbaut, in Fertigung, aktiv/passiv), Form, Herkunft, Farbe, Reinheit, Schliff, Karat von–bis, Lieferant und Ankommenspaket; über der Liste steht, wie viele Karten angezeigt werden und wie viele Steine/ct bzw. g davon im Lager sind
 
 1.89 (14.12.2026)
   - Lager: doppelte Namen werden erkannt – steht derselbe Name (z. B. LG… , auch mit/ohne Leerzeichen) zweimal im Lager, erscheint „⚠️ Bitte prüfen: Name doppelt“ (Übersicht, Lager-Liste mit Filter „Nur diese zeigen“ und oben auf der Lagerkarte mit Knopf „Andere Karte öffnen“); schon beim Eintippen des Namens kommt ein Hinweis, und beim Speichern eine Warnung; es wird nichts automatisch gelöscht
