@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.93 (Komplettpaket)
+Pusula Mobile – Update 1.94 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.93.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.94.
 
 Änderungen:
+
+1.94 (17.12.2026)
+  - Personen-Suche (Konten und Verkauf): passt nur eine einzige Person zur Eingabe (z. B. „Alf“ → nur Alfred), wird sie nach kurzer Pause automatisch gewählt – man kann direkt buchen, ohne sie noch im Menü auszuwählen; bei mehreren Treffern bleibt die Auswahl wie gewohnt
 
 1.93 (17.12.2026)
   - Gold-Eingang/-Ausgang: die Arbeit vom letzten Eintrag wird automatisch übernommen – z. B. Milyem 115 ‰ steht beim nächsten Eintrag schon drin (je Person und Buchungsart gemerkt, sonst die zuletzt verwendete Arbeit); änderst du die Arbeit, gilt die neue beim nächsten Mal; Hinweis „↺ Vom letzten Eintrag übernommen“
