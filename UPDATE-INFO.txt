@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.90 (Komplettpaket)
+Pusula Mobile – Update 1.91 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.90.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.91.
 
 Änderungen:
+
+1.91 (17.12.2026)
+  - Gold-Eingang/-Ausgang einzeln mit Arbeit: Gold und Arbeit werden jetzt zusammen gerechnet – im Formular steht „📊 Zusammen: 9,16 g Feingold + Arbeit 50,00 € (≈ … gesamt)“ bzw. bei Milyem „9,16 g + 0,30 g = 9,46 g Feingold“, und im Verlauf erscheinen Gold und Arbeit als EIN Eintrag (mit beiden Beträgen und der Summe; Löschen entfernt beides); ist bei Arbeit eine Berechnung gewählt, aber der Betrag/die Stückzahl fehlt, wird nicht mehr ohne Arbeit gebucht, sondern es kommt ein Hinweis; gilt genauso für Paket und Vorlage
 
 1.90 (15.12.2026)
   - Lager: sortieren und filtern – neben der Suche ein Sortier-Menü (Standard, Neueste/Älteste zuerst, Name A–Z/Z–A, Karat, Bestand, Preis je ct jeweils auf-/absteigend; wird gemerkt) und ein Knopf „🔍 Filter“ mit Status (im Lager, verbaut, in Fertigung, aktiv/passiv), Form, Herkunft, Farbe, Reinheit, Schliff, Karat von–bis, Lieferant und Ankommenspaket; über der Liste steht, wie viele Karten angezeigt werden und wie viele Steine/ct bzw. g davon im Lager sind
