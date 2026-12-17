@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.91";
+const VER="1.92";
 const HIST=[
+ ["1.92","17.12.2026",["Gold-Eingang und Altgold-Ausgang buchen jetzt auch ins Lager: das Gewicht kommt automatisch auf die passende Gold-Lagerkarte (nach Karat, z. B. 14K → Karte mit 585 ‰; Vorlagen wie Çeyrek → Karte mit gleichem Namen) – beim Eingang als Plus, beim Ausgang als Minus; im Formular unter „📦 Lager“ siehst du die Karte, jetzt- und danach-Bestand und kannst eine andere Karte oder „nicht ins Lager“ wählen; beim Paket wird jedes Teil auf seine Karat-Karte gebucht; Löschen der Buchung nimmt auch die Lagerbuchung zurück"]],
  ["1.91","17.12.2026",["Gold-Eingang/-Ausgang einzeln mit Arbeit: Gold und Arbeit werden jetzt zusammen gerechnet – im Formular steht „📊 Zusammen: 9,16 g Feingold + Arbeit 50,00 € (≈ … gesamt)“ bzw. bei Milyem „9,16 g + 0,30 g = 9,46 g Feingold“, und im Verlauf erscheinen Gold und Arbeit als EIN Eintrag (mit beiden Beträgen und der Summe; Löschen entfernt beides); ist bei Arbeit eine Berechnung gewählt, aber der Betrag/die Stückzahl fehlt, wird nicht mehr ohne Arbeit gebucht, sondern es kommt ein Hinweis; gilt genauso für Paket und Vorlage"]],
  ["1.90","15.12.2026",["Lager: sortieren und filtern – neben der Suche ein Sortier-Menü (Standard, Neueste/Älteste zuerst, Name A–Z/Z–A, Karat, Bestand, Preis je ct jeweils auf-/absteigend; wird gemerkt) und ein Knopf „🔍 Filter“ mit Status (im Lager, verbaut, in Fertigung, aktiv/passiv), Form, Herkunft, Farbe, Reinheit, Schliff, Karat von–bis, Lieferant und Ankommenspaket; über der Liste steht, wie viele Karten angezeigt werden und wie viele Steine/ct bzw. g davon im Lager sind"]],
  ["1.89","14.12.2026",["Lager: doppelte Namen werden erkannt – steht derselbe Name (z. B. LG… , auch mit/ohne Leerzeichen) zweimal im Lager, erscheint „⚠️ Bitte prüfen: Name doppelt“ (Übersicht, Lager-Liste mit Filter „Nur diese zeigen“ und oben auf der Lagerkarte mit Knopf „Andere Karte öffnen“); schon beim Eintippen des Namens kommt ein Hinweis, und beim Speichern eine Warnung; es wird nichts automatisch gelöscht"]],
@@ -937,6 +938,17 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Gold-Eingang und Altgold-Ausgang buchen jetzt auch ins Lager: das Gewicht kommt automatisch auf die passende Gold-Lagerkarte (nach Karat, z. B. 14K → Karte mit 585 ‰; Vorlagen wie Çeyrek → Karte mit gleichem Namen) – beim Eingang als Plus, beim Ausgang als Minus; im Formular unter „📦 Lager“ siehst du die Karte, jetzt- und danach-Bestand und kannst eine andere Karte oder „nicht ins Lager“ wählen; beim Paket wird jedes Teil auf seine Karat-Karte gebucht; Löschen der Buchung nimmt auch die Lagerbuchung zurück ~ Gold in and scrap gold out now also book into stock: the weight goes automatically onto the matching gold stock card (by karat, e.g. 14K → card with 585 ‰; templates like Çeyrek → card with the same name) – plus for incoming, minus for outgoing; in the form under “📦 Stock” you see the card, current and resulting stock and can choose another card or “not into stock”; with a package each part is booked onto its karat card; deleting the posting also reverses the stock booking ~ Altın girişi ve hurda altın çıkışı artık depoya da işlenir: ağırlık otomatik olarak uygun altın depo kartına gider (ayara göre, ör. 14K → 585 ‰ kart; Çeyrek gibi şablonlar → aynı isimli kart) – girişte artı, çıkışta eksi; formda „📦 Depo“ altında kartı, şimdiki ve sonraki stoku görürsün, başka kart veya „depoya değil“ seçebilirsin; pakette her parça kendi ayar kartına işlenir; kaydı silmek depo kaydını da geri alır
+📦 Lager ~ 📦 Stock ~ 📦 Depo
+nicht ins Lager buchen ~ do not book into stock ~ depoya işleme
+– nicht ins Lager – ~ – not into stock – ~ – depoya değil –
+Abbuchen von Lagerkarte ~ Take from stock card ~ Depo kartından düş
+Einbuchen auf Lagerkarte ~ Book onto stock card ~ Depo kartına işle
+Wird nicht ins Lager gebucht ~ Not booked into stock ~ Depoya işlenmez
+#: jetzt # → danach # ~ #: now # → after # ~ #: şimdi # → sonra #
+keine passende Lagerkarte – wird nicht eingelagert ~ no matching stock card – not stored ~ uygun depo kartı yok – depoya girmez
+Teile eintragen – dann siehst du hier, was ins Lager geht. ~ Enter parts – then you see here what goes into stock. ~ Parçaları gir – depoya ne gireceğini burada görürsün.
+Keine Gold-Lagerkarte vorhanden – im Lager eine Karte (z. B. 14K, Gruppe Gold, 585 ‰) anlegen. ~ No gold stock card – create one in stock (e.g. 14K, group gold, 585 ‰). ~ Altın depo kartı yok – depoda bir kart oluştur (ör. 14K, grup altın, 585 ‰).
 Gold-Eingang/-Ausgang einzeln mit Arbeit: Gold und Arbeit werden jetzt zusammen gerechnet – im Formular steht „📊 Zusammen: 9,16 g Feingold + Arbeit 50,00 € (≈ … gesamt)“ bzw. bei Milyem „9,16 g + 0,30 g = 9,46 g Feingold“, und im Verlauf erscheinen Gold und Arbeit als EIN Eintrag (mit beiden Beträgen und der Summe; Löschen entfernt beides); ist bei Arbeit eine Berechnung gewählt, aber der Betrag/die Stückzahl fehlt, wird nicht mehr ohne Arbeit gebucht, sondern es kommt ein Hinweis; gilt genauso für Paket und Vorlage ~ Gold in/out single with labour: gold and labour are now calculated together – the form shows “📊 Together: 9.16 g fine gold + labour 50.00 € (≈ … total)” or with milyem “9.16 g + 0.30 g = 9.46 g fine gold”, and in the history gold and labour appear as ONE entry (with both amounts and the total; deleting removes both); if a labour method is chosen but the amount/quantity is missing, it no longer books without labour but shows a hint; works the same for package and template ~ Tek tek altın girişi/çıkışı işçilikle: altın ve işçilik artık birlikte hesaplanır – formda „📊 Birlikte: 9,16 g has + işçilik 50,00 € (≈ … toplam)“ veya milyemde „9,16 g + 0,30 g = 9,46 g has“ yazar; geçmişte altın ve işçilik TEK kayıt olarak görünür (iki tutar ve toplamla; silmek ikisini de siler); işçilikte bir hesaplama seçilip tutar/adet eksikse artık işçiliksiz kaydedilmez, uyarı gelir; paket ve şablon için de aynı
 📊 Zusammen: # g Feingold + Arbeit # g = # g Feingold ~ 📊 Together: # g fine gold + labour # g = # g fine gold ~ 📊 Birlikte: # g has + işçilik # g = # g has
 📊 Zusammen: # g Feingold + Arbeit # ~ 📊 Together: # g fine gold + labour # ~ 📊 Birlikte: # g has + işçilik #
@@ -3961,16 +3973,16 @@ function ktSrc(kt,pid){const K=KTF();return parse((K.p[pid]||{})[kt])>0?"p":pars
 function ktFe(){const f=ui.kf;if(!f)return 999;const kt=Number(f.kt||data.lastKt||999);if(f.fe===undefined||f.feKt!==kt){f.fe=String(ktDef(kt,ui.pid));f.feKt=kt}const v=parse(f.fe);return v>0&&v<=1000?v:kt}
 function feHint(){const f=ui.kf;if(!f)return"";const kt=Number(f.kt||data.lastKt||999),fe=ktFe(),src=ktSrc(kt,ui.pid);return (fe!==kt?"Nennwert "+kt+" ‰ – gerechnet mit "+fe+" ‰":"Nennwert "+kt+" ‰")+(src==="p"?" · gespeichert für diese Person":src==="g"?" · gespeichert für alle":"")}
 function labBox(f){return`<div class="rowc" style="margin-bottom:10px"><b>🔨 Arbeit (Arbeitslohn) – optional</b><div class="g2" style="margin-top:6px">${F("Berechnung",S("ui.kf.lm",f.lm||"",LMO,'data-r="1"'))}${f.lm?F(f.lm==="MIL"?"Milyem (‰)":"Betrag",I("ui.kf.lv",f.lv||"","",'inputmode="decimal" data-u="uKt"')):""}</div>${f.lm?`<p class="mu" id="kar" style="margin:0">${labInfo()}</p><p id="ksum" style="margin:6px 0 0;font-weight:700">${esc(kSumTxt())}</p>`:""}</div>`}
-function goldForm(f){const tg=`<div class="tg" style="margin:0 0 10px">${TG("kpk",f.pk?"p":"e",[["e","Einzeln"],["p","📦 Paket (mehrere Teile)"]])}</div>`;if(f.pk)return tg+gpForm(f)+labBox(f);
+function goldForm(f){const tg=`<div class="tg" style="margin:0 0 10px">${TG("kpk",f.pk?"p":"e",[["e","Einzeln"],["p","📦 Paket (mehrere Teile)"]])}</div>`;if(f.pk)return tg+gpForm(f)+labBox(f)+gsBox(f);
  const go=gtOpts(),ts=go.length?F("🪙 Vorlage (Stückware)",S("ui.kf.tpl",f.tpl||0,[[0,"– keine (Gewicht eingeben) –"],...go],'data-n="1" data-r="1"')):"";
- if(f.tpl&&gtOf(f.tpl)){uTpl();return tg+ts+`${F("Anzahl (Stück)",I("ui.kf.pcs",f.pcs||"","z. B. 5",'inputmode="numeric" autocomplete="off" data-u="uTpl"'))}<p class="mu" id="ktp" style="margin:-4px 0 10px">${esc(tplInfo(f))}</p>${grmSel()}`+labBox(f)}
+ if(f.tpl&&gtOf(f.tpl)){uTpl();return tg+ts+`${F("Anzahl (Stück)",I("ui.kf.pcs",f.pcs||"","z. B. 5",'inputmode="numeric" autocomplete="off" data-u="uTpl"'))}<p class="mu" id="ktp" style="margin:-4px 0 10px">${esc(tplInfo(f))}</p>${grmSel()}`+labBox(f)+gsBox(f)}
  ktFe();if(f.grmP!==gMode()){if(f.grmP!==undefined)f.fm=0;f.grmP=gMode()}if(!f.fm)f.fine=ktFine();
  return tg+ts+`<div class="g2">${F("Karat",S("ui.kf.kt",f.kt||data.lastKt||"999",KTO,'data-r="1"'))}${F("Feinheit ‰ (gerechnet)",I("ui.kf.fe",f.fe||"","z. B. 910",'inputmode="decimal" autocomplete="off" data-u="uKt"'))}</div>
  <div class="g2" style="align-items:center;margin:-4px 0 4px"><span class="mu" id="kfe" style="font-size:13px">${esc(feHint())}</span>${F("💾 Feinheit merken für",S("ui.kf.feSv",f.feSv===undefined?"p":f.feSv,[["p","diese Person"],["g","alle"],["","nicht merken"]]))}</div>
  <div class="g2">${F("Anzahl (Stück)",I("ui.kf.pcs",f.pcs||"","z. B. 12",'inputmode="numeric" data-u="uKt"'))}${F("Feingold (g) – wird gebucht, änderbar",I("ui.kf.fine",f.fine||"","",'inputmode="decimal" data-u="uKf"'))}</div>
  <div class="g2" style="align-items:end;margin:-4px 0 6px">${grmSel()}<button class="sec sm" data-a="kround" data-v="0" style="margin-bottom:10px">↺ neu rechnen</button></div>
  <p class="mu" id="kkt" style="margin:-6px 0 10px">${ktInfo()}</p>
- <div class="rowc" style="margin-bottom:10px"><b>🔨 Arbeit (Arbeitslohn) – optional</b><div class="g2" style="margin-top:6px">${F("Berechnung",S("ui.kf.lm",f.lm||"",LMO,'data-r="1"'))}${f.lm?F(f.lm==="MIL"?"Milyem (‰)":"Betrag",I("ui.kf.lv",f.lv||"","",'inputmode="decimal" data-u="uKt"')):""}</div>${f.lm?`<p class="mu" id="kar" style="margin:0">${labInfo()}</p><p id="ksum" style="margin:6px 0 0;font-weight:700">${esc(kSumTxt())}</p>`:""}</div>`}
+ <div class="rowc" style="margin-bottom:10px"><b>🔨 Arbeit (Arbeitslohn) – optional</b><div class="g2" style="margin-top:6px">${F("Berechnung",S("ui.kf.lm",f.lm||"",LMO,'data-r="1"'))}${f.lm?F(f.lm==="MIL"?"Milyem (‰)":"Betrag",I("ui.kf.lv",f.lv||"","",'inputmode="decimal" data-u="uKt"')):""}</div>${f.lm?`<p class="mu" id="kar" style="margin:0">${labInfo()}</p><p id="ksum" style="margin:6px 0 0;font-weight:700">${esc(kSumTxt())}</p>`:""}</div>`+gsBox(f)}
 const LMO=[["","– keine Arbeit –"],["EUR_g","€ pro g"],["EUR_pc","€ pro Stück"],["EUR_t","€ gesamt"],["USD_g","$ pro g"],["USD_pc","$ pro Stück"],["USD_t","$ gesamt"],["MIL","Milyem ‰ (in Feingold)"]];
 const GRM=[["4","4 Stellen (voll)"],["t","2 Stellen – abschneiden"],["r","2 Stellen – runden"],["u","2 Stellen – aufrunden"]],GRL={"4":"voll","t":"abgeschnitten","r":"gerundet","u":"aufgerundet"};
 function gMode(){const f=ui.kf,K=data.grnd||{};const m=(f&&f.grm)||((K.p||{})[ui.pid])||K.g||"r";return GRL[m]?m:"r"}
@@ -3985,23 +3997,44 @@ function labCalc(){const f=ui.kf;if(!f||!f.lm)return null;const v=parse(f.lv),g=
  if(f.lm==="MIL")return g>0?{unit:"HAS",amount:r2(g*v/1000),txt:f3(g)+" g × "+fs(v)+" ‰"}:null;
  const [u,b]=f.lm.split("_"),q=b==="g"?g:b==="pc"?n:1;if(!(q>0))return null;return{unit:u,amount:Math.round(v*q*100)/100,txt:b==="t"?"gesamt":(b==="g"?f3(q)+" g":fs(q)+" Stück")+" × "+f2(v)+" "+UN[u]}}
 /* 1.91: Gold + Arbeit zusammen rechnen und als ein Eintrag zeigen */
+/* 1.92: Gold-Eingang/Altgold-Ausgang bucht auch ins Lager (Lagerkarte nach Karat) */
+const GS_OPS={AG:1,HC:1};
+const GCARDS=()=>data.stock.filter(s=>(s.group==="Gold"||s.group==="Altgold")&&s.active!==false);
+function gsAuto(kt,k,name){if(name){const n=String(name).trim().toLowerCase(),c=data.stock.find(s=>s.active!==false&&String(s.name).trim().toLowerCase()===n);if(c)return c.id}
+ const fe=Number(kt)||999,C=GCARDS().filter(s=>{const x=parse(s.fine);return fe>=999?x>=999:Math.abs(x-fe)<0.5}),pref=k==="HC"?["Altgold","Gold"]:["Gold","Altgold"];C.sort((a,b)=>pref.indexOf(a.group)-pref.indexOf(b.group));return C.length?C[0].id:0}
+function gsSid(f){if(f.gsid2!==undefined&&f.gsid2!==null&&f.gsid2!=="")return Number(f.gsid2)||0;const t=f.tpl&&gtOf(f.tpl);return t?gsAuto(0,f.k,t.name):gsAuto(f.kt||data.lastKt||999,f.k)}
+function gsQty(f,s){if(!s)return 0;const t=f.tpl&&gtOf(f.tpl);if(s.unit==="AD")return parse(f.pcs)||0;return t?parse(f.pcs)*parse(t.w):parse(f.amount)}
+function gsPk(f){if(f.gsno)return[];return gpSum(f).lines.map(l=>{const sid=gsAuto(l.kt,f.k,l.tpl),s=data.stock.find(x=>x.id===sid);return{l,s,q:s?(s.unit==="AD"?(l.n||l.pc||0):l.g):0}})}
+const gsU=s=>UL[s.unit]||"";
+function gsBox(f){if(!GS_OPS[f.k])return"";
+ if(f.pk)return `<div class="rowc" style="margin-bottom:10px"><b>📦 Lager</b>${CB("ui.kf.gsno",!!f.gsno,"nicht ins Lager buchen",'data-r="1"')}<div id="kgsp">${gsPkHTML(f)}</div></div>`;
+ const sid=gsSid(f),s=data.stock.find(x=>x.id===sid),cards=f.tpl&&gtOf(f.tpl)?data.stock.filter(x=>x.active!==false&&(x.group==="Gold"||x.group==="Altgold"||x.group==="Sonderware")):GCARDS();
+ return `<div class="rowc" style="margin-bottom:10px"><b>📦 Lager</b>${F(OP[f.k][1]==="out"?"Abbuchen von Lagerkarte":"Einbuchen auf Lagerkarte",S("ui.kf.gsid2",sid,[[0,"– nicht ins Lager –"],...cards.map(x=>[x.id,x.name+" · "+x.group+(x.fine?" · "+x.fine+" ‰":"")+" ("+f3(qtyOf(x.id))+" "+gsU(x)+")"])],'data-n="1" data-r="1"'))}
+  <p class="mu" id="kgs" style="margin:-4px 0 0">${esc(gsHint(f))}</p>${!s&&!cards.length?`<small style="color:#f0a020">Keine Gold-Lagerkarte vorhanden – im Lager eine Karte (z. B. 14K, Gruppe Gold, 585 ‰) anlegen.</small>`:""}</div>`}
+function gsPkHTML(f){if(f.gsno)return"";const sg=OP[f.k][1]==="out"?-1:1,L=gsPk(f);if(!L.length)return'<small class="mu">Teile eintragen – dann siehst du hier, was ins Lager geht.</small>';
+ return L.map(({l,s,q})=>`<small style="display:block;${s?"":"color:#f0a020"}">${s?esc((sg>0?"+ ":"− ")+f3(q)+" "+gsU(s)+" → "+s.name+": jetzt "+f3(qtyOf(s.id))+" → danach "+f3(qtyOf(s.id)+sg*q)+" "+gsU(s)):"⚠️ "+esc((l.tpl||KTN[l.kt]||"")+": keine passende Lagerkarte – wird nicht eingelagert")}</small>`).join("")}
+function gsHint(f){const sg=OP[f.k][1]==="out"?-1:1,s=data.stock.find(x=>x.id===gsSid(f));if(!s)return"Wird nicht ins Lager gebucht";const q=gsQty(f,s),c=qtyOf(s.id);return(q>0?(sg>0?"+ ":"− ")+f3(q)+" "+gsU(s)+" · ":"")+s.name+": jetzt "+f3(c)+" "+gsU(s)+(q>0?" → danach "+f3(c+sg*q)+" "+gsU(s):"")}
+function gsUpd(){const f=ui.kf;if(!f||!GS_OPS[f.k])return;const e=$("kgs");if(e)e.textContent=tx(gsHint(f));const p=$("kgsp");if(p&&f.pk)p.innerHTML=gsPkHTML(f)}
+function gsBook(f,mv,list){const sg=mv.dir==="out"?-1:1,by=pnm(mv.pid),lab=(mv.dir==="out"?OP[mv.type][0]+" an ":OP[mv.type][0]+" von ")+by;let n=0;
+ list.forEach(({s,q})=>{if(s&&q>0){data.smoves.push({id:uid(),sid:s.id,qty:sg*q,date:mv.date,note:lab,ref:"m"+mv.id});n++}});if(n)mv.ref="m"+mv.id;return n}
 function kGoldFine(){const f=ui.kf;if(!f)return 0;if(f.pk)return gpSum(f).fine;if(f.tpl&&gtOf(f.tpl)){const t=gtOf(f.tpl),n=parse(f.pcs);return n>0?gRound(n*tplFine(t)):0}const fi=parse(f.fine);if(fi>0)return fi;const a=parse(f.amount);return a>0?gRound(a*ktFe()/1000):0}
 function kSumTxt(){const f=ui.kf;if(!f||!f.lm)return"";const l=labCalc(),g=kGoldFine();if(!l||!(g>0))return"";
  if(l.unit==="HAS")return"📊 Zusammen: "+gShow(g)+" g Feingold + Arbeit "+gShow(l.amount)+" g = "+gShow(gRound(g+l.amount))+" g Feingold";
  const e=cvC(g,"HAS",l.unit);return"📊 Zusammen: "+gShow(g)+" g Feingold + Arbeit "+fu(l.amount,l.unit)+(e>0?" · ≈ "+f2(e+l.amount)+" "+SYM(l.unit)+" gesamt":"")}
-function kSumUpd(){const e=$("ksum");if(e)e.textContent=tx(kSumTxt())}
+function kSumUpd(){const e=$("ksum");if(e)e.textContent=tx(kSumTxt());gsUpd()}
 function labInfo(){const f=ui.kf;if(!f||!f.lm)return"";const l=labCalc();if(l)return"Arbeit = "+fu(l.amount,l.unit)+" ("+l.txt+") – wird zusätzlich gebucht";return f.lm==="MIL"?"Gewicht und Milyem eingeben":/_pc$/.test(f.lm)?"Anzahl (Stück) und Betrag eingeben":/_g$/.test(f.lm)?"Gewicht und Betrag eingeben":"Betrag eingeben"}
 function uKf(){ui.kf.fm=1;const e=$("kkt");if(e)e.textContent=tx(ktInfo())}
 act.kround=d=>{const f=ui.kf;if(!f)return;const s=parse(d.v);if(!s){f.fm=0;f.fine=ktFine()}else{const v=parse(f.fine||ktFine());if(v>0){f.fine=String(Math.round(Math.ceil(v/s-1e-9)*s*1000)/1000).replace(".",",");f.fm=1}}setV("ui.kf.fine",f.fine);uKt()};
 function ktInfo(){const f=ui.kf;if(!f||f.unit!=="HAS")return"";const kt=Number(f.kt||data.lastKt||999),fe=ktFe(),a=parse(f.amount),fi=parse(f.fine);
  const calc=fe<999&&a>0?f3(a)+" g × "+(fe/1000).toFixed(3).replace(".",",")+" = "+gShow(a*fe/1000,"4")+" g → "+GRL[gMode()]+" "+gShow(a*fe/1000)+" g":"";
  return (calc?calc:fe>=999?"24K: Gewicht = Feingold":"Gewicht × "+(fe/1000).toFixed(3).replace(".",","))+(f.fm&&fi>0?" · gebucht: "+String(f.fine).trim()+" g (geändert)":"")}
-function uKt(){const f=ui.kf;if(f&&f.unit==="HAS"&&!f.fm){f.fine=ktFine();setV("ui.kf.fine",f.fine)}{const h=$("kfe");if(h&&f)h.textContent=tx(feHint())}const e=$("kkt");if(e)e.textContent=tx(ktInfo());const l=$("kar");if(l)l.textContent=tx(labInfo());kSumUpd()}
+function uKt(){gsUpd();const f=ui.kf;if(f&&f.unit==="HAS"&&!f.fm){f.fine=ktFine();setV("ui.kf.fine",f.fine)}{const h=$("kfe");if(h&&f)h.textContent=tx(feHint())}const e=$("kkt");if(e)e.textContent=tx(ktInfo());const l=$("kar");if(l)l.textContent=tx(labInfo());kSumUpd()}
 act.kbook=()=>{const f=ui.kf;if(f&&f.unit==="HAS"&&f.lm){if(f.pk)uGp();if(f.tpl&&gtOf(f.tpl))uTpl();if(!labCalc()){toast("Arbeit unvollständig – "+labInfo()+" (oder „keine Arbeit“ wählen)");return}}if(f&&f.unit==="HAS"&&f.pk)return gpBook();if(f&&f.unit==="HAS"&&f.tpl&&gtOf(f.tpl))return tplBook();let a=parse(f.amount);const kt=f.unit==="HAS"?Number(f.kt||data.lastKt||999):999,fe=f.unit==="HAS"?ktFe():999,raw=a;if(f.unit==="HAS"&&a>0){data.lastKt=String(kt);const fi=parse(f.fine);a=fi>0?Math.round(fi*1e4)/1e4:fe<999?gRound(a*fe/1000):gRound(a);gModeSave()}if(f.wf){toast("Bitte die offene Lager-Angabe erst übernehmen oder abbrechen");return}const wiN=f.k==="MG"?(f.wi||[]).length:0;if((!(a>0)&&!wiN)||!ui.pid){toast("Bitte Betrag eingeben");return}if(!(a>0))a=0;
  if(f.k==="VB"&&!(f.prods||[]).length){toast("Bitte eine Ware wählen");return}
  const mv={id:uid(),pid:ui.pid,type:f.k,dir:OP[f.k][1],unit:f.unit,amount:a,note:f.note.trim(),date:f.date||today(),due:dueOf(f.date,f.dk,f.due)},date=mv.date;
  let lab=null;if(f.unit==="HAS"){const pc=parse(f.pcs);if(pc>0)mv.pcs=pc;if(kt<999||Math.abs(a-raw)>1e-9){mv.kt=kt;mv.gw=raw;if(fe!==kt)mv.fe=fe;mv.note=f3(raw)+" g "+(KTN[kt]||"")+(fe!==kt?" ("+fs(fe)+" ‰)":"")+" = "+(Math.abs(a*100-Math.round(a*100))>1e-6?gShow(a,"4"):f2(a))+" g Feingold"+(pc>0?" · "+fs(pc)+" Stück":"")+(mv.note?" · "+mv.note:"")}else if(pc>0)mv.note=fs(pc)+" Stück"+(mv.note?" · "+mv.note:"");
   lab=labCalc();if(lab){mv.wx=mv.wx||uid()}
+  if(GS_OPS[f.k]){const s=data.stock.find(x=>x.id===gsSid(f));gsBook(f,mv,[{s,q:gsQty(f,s)}])}
   {const sv=f.feSv===undefined?"p":f.feSv,K=KTF();if(sv==="g"){if(fe===kt)delete K.g[kt];else K.g[kt]=String(fe)}else if(sv==="p"){const P=K.p[ui.pid]=K.p[ui.pid]||{};if(fe===Number(kt)&&!(parse(K.g[kt])>0))delete P[kt];else P[kt]=String(fe)}}}
  if(NODEBT[f.k])mv.cat=f.cat||"Produktionskosten";
  if(f.k==="VB"){mv.prods=[];(f.prods||[]).forEach(id=>{const p=data.prods.find(x=>x.id===id);if(!p)return;p.status="sold";p.soldTo=ui.pid;p.soldDate=date;mv.prods.push(p.id);if(f.ord){const[oi,ii]=String(f.ord).split(":");oAssign(oi,Number(ii),p.id)}});if(mv.prods.length===1){mv.prod=mv.prods[0];delete mv.prods}}
@@ -4047,7 +4080,7 @@ function gpForm(f){f.pl=f.pl||[];f.pt=f.pt||[];const T=gpTxt(f);
 function uGpF(){const e=document.activeElement,m=((e&&e.dataset&&e.dataset.f)||"").match(/^ui\.kf\.pl\.(\d+)\.fine$/),f=ui.kf;if(m&&f&&f.pl[m[1]]){const x=f.pl[m[1]];x.fm=parse(x.fine)>0?1:0}uGp()}
 function uGp(){const f=ui.kf;if(!f||!f.pk)return;const S=gpSum(f),T=gpTxt(f);f.amount=S.w>0?String(r2(S.w)).replace(".",","):"";f.pcs=S.pcs?String(S.pcs):"";
  const set=(id,t)=>{const e=$(id);if(e)e.textContent=tx(t)};set("gpS",T.sum);set("gpE",T.eq?"Dafür kannst du nehmen: "+T.eq:"");set("gptS",T.rest);set("gptE",T.rest&&T.req?"Noch nehmen könntest du: "+T.req:"");
- const tw=document.querySelector('[data-pkw]');if(tw)tw.value=f2(S.w);
+ const tw=document.querySelector('[data-pkw]');if(tw)tw.value=f2(S.w);setTimeout(kSumUpd,0);
  (f.pl||[]).forEach((x,i)=>{if(!x.fm){const r=gpRaw(x);x.fine=r.raw>0?gStr(r.raw):"";setV(`ui.kf.pl.${i}.fine`,x.fine)}set("gpl_"+i,gpCalc(x))});
  (f.pt||[]).forEach((x,i)=>{if(String(x.t||"").startsWith("tpl:")){const tp=gtOf(String(x.t).slice(4)),n=parse(x.n);set("gpt_"+i,tp&&n>0?"= "+f3(n*parse(tp.w))+" g · "+gShow(n*tplFine(tp))+" g Feingold":"");return}if(x.t==="gold"){const fe=gpFeOf(x),g=parse(x.g);set("gpt_"+i,g>0?"= "+gShow(g*gpFac(fe))+" g Feingold":"")}else{const a=parse(x.a),gp=parse(x.gp)||cvC(1,"HAS",x.t);set("gpt_"+i,a>0&&gp>0?"= "+gShow(a/gp)+" g Feingold":gp>0?"":"Goldpreis fehlt")}});
  const l=$("kar");if(l)l.textContent=tx(labInfo());kSumUpd()}
@@ -4060,7 +4093,7 @@ function gpBook(){const f=ui.kf;uGp();const S=gpSum(f);if(!ui.pid)return;if(!(S.
  const date=f.date||today(),wx=uid(),dir=OP[f.k][1],opp=dir==="out"?"AG":"HC",fe1=(l)=>l.fe!==l.kt&&l.kt<999?" ("+fs(l.fe)+" ‰)":"";
  const gm=gMode();gModeSave();const mv={id:uid(),pid:ui.pid,type:f.k,dir,unit:"HAS",amount:S.fine,date,due:dueOf(f.date,f.dk,f.due),wx,gw:r2(S.w),pkg:S.lines.map(l=>({g:l.g,kt:l.kt,fe:l.fe,pc:l.pc||0,fine:l.fine,...(l.man?{man:1}:{}),...(l.tpl?{tpl:l.tpl}:{})})),
   note:"📦 Paket: "+S.lines.map(l=>(l.tpl?fs(l.n)+" × "+l.tpl:f3(l.g)+" g "+(KTN[l.kt]||"")+fe1(l))+" = "+gShow(l.fine,l.man||gm==="4"?"4":gm).replace(/(,\d\d)00$/,"$1")).join(" + ")+" = "+gShow(S.fine,gm==="4"||S.lines.some(l=>l.man)?"4":gm).replace(/(,\d\d)00$/,"$1")+" g Feingold"+(S.pcs?" · "+fs(S.pcs)+" Stück":"")+(f.note.trim()?" · "+f.note.trim():"")};
- if(S.pcs)mv.pcs=S.pcs;data.moves.push(mv);
+ if(S.pcs)mv.pcs=S.pcs;if(GS_OPS[f.k])gsBook(f,mv,gsPk(f));data.moves.push(mv);
  const lab=labCalc();if(lab)data.moves.push({id:uid(),pid:ui.pid,type:f.k,dir,unit:lab.unit,amount:lab.amount,note:"🔨 Arbeit: "+lab.txt+" (zu Paket "+f3(S.w)+" g)",date,wx,lab:1});
  if(S.tfine>0){const cm={id:uid(),pid:ui.pid,type:opp,dir:OP[opp][1],unit:"HAS",amount:S.tfine,date,wx,pkt:1,
    note:"🔁 Dafür genommen: "+S.taken.map(t=>t.t==="tpl"?fs(t.n)+" × "+t.tpl:t.t==="gold"?f3(t.g)+" g "+(KTN[t.kt]||"")+fe1(t):f2(t.a)+" "+SYM(t.t)+" (Goldpreis "+f2(t.gp)+" "+SYM(t.t)+"/g)").join(" + ")+" = "+gShow(S.tfine,gm)+" g Feingold"};data.moves.push(cm);
@@ -4090,10 +4123,10 @@ function tplBook(){const f=ui.kf,t=gtOf(f.tpl),n=parse(f.pcs);if(!t){toast("Vorl
  gModeSave();const w=n*parse(t.w),fe=parse(t.fe)||916,fine=gRound(n*tplFine(t)),date=f.date||today(),dir=OP[f.k][1];
  const mv={id:uid(),pid:ui.pid,type:f.k,dir,unit:"HAS",amount:fine,date,due:dueOf(f.date,f.dk,f.due),kt:ktOfFe(fe),fe,gw:r2(w),pcs:n,tpl:t.name,
   note:fs(n)+" × "+t.name+" (je "+fs(parse(t.w))+" g · "+fs(fe)+" ‰) = "+f3(w)+" g = "+gShow(fine)+" g Feingold"+(f.note.trim()?" · "+f.note.trim():"")};
- const lab=labCalc();if(lab)mv.wx=uid();data.moves.push(mv);
+ const lab=labCalc();if(lab)mv.wx=uid();if(GS_OPS[f.k]){const s=data.stock.find(x=>x.id===gsSid(f));gsBook(f,mv,[{s,q:gsQty(f,s)}])}data.moves.push(mv);
  if(lab)data.moves.push({id:uid(),pid:ui.pid,type:f.k,dir,unit:lab.unit,amount:lab.amount,note:"🔨 Arbeit: "+lab.txt+" (zu "+fs(n)+" × "+t.name+")",date,wx:mv.wx,lab:1});
  ui.kf=null;render();toast("Gebucht – "+fs(n)+" × "+t.name+" = "+gShow(fine)+" g Feingold")}
-act.kdel=d=>{const id=Number(d.id),m=data.moves.find(x=>x.id===id);data.entries=data.entries.filter(e=>e.mref!==id);if(m&&m.wx){const ids=data.moves.filter(x=>x.wx===m.wx).map(x=>x.id);data.entries=data.entries.filter(e=>!ids.includes(e.gref)&&!ids.includes(e.mref));data.moves=data.moves.filter(x=>x.wx!==m.wx);render();return}
+act.kdel=d=>{const id=Number(d.id),m=data.moves.find(x=>x.id===id);data.entries=data.entries.filter(e=>e.mref!==id);if(m&&m.wx){const G=data.moves.filter(x=>x.wx===m.wx),ids=G.map(x=>x.id),refs=G.map(x=>x.ref).filter(Boolean);data.entries=data.entries.filter(e=>!ids.includes(e.gref)&&!ids.includes(e.mref));if(refs.length)data.smoves=data.smoves.filter(x=>!refs.includes(x.ref));G.forEach(x=>{if(x.wi)wiUndo(x)});data.moves=data.moves.filter(x=>x.wx!==m.wx);render();return}
  if(m)[...(m.prods||[]),m.prod].filter(Boolean).forEach(pid=>{const p=data.prods.find(x=>x.id===pid);if(p&&p.status==="sold"&&!p.saleId){p.status="done";delete p.soldTo;delete p.soldDate}});
  if(m&&m.ref)data.smoves=data.smoves.filter(x=>x.ref!==m.ref);
  if(m&&m.wi)wiUndo(m);
