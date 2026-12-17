@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.92 (Komplettpaket)
+Pusula Mobile – Update 1.93 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.92.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.93.
 
 Änderungen:
+
+1.93 (17.12.2026)
+  - Gold-Eingang/-Ausgang: die Arbeit vom letzten Eintrag wird automatisch übernommen – z. B. Milyem 115 ‰ steht beim nächsten Eintrag schon drin (je Person und Buchungsart gemerkt, sonst die zuletzt verwendete Arbeit); änderst du die Arbeit, gilt die neue beim nächsten Mal; Hinweis „↺ Vom letzten Eintrag übernommen“
 
 1.92 (17.12.2026)
   - Gold-Eingang und Altgold-Ausgang buchen jetzt auch ins Lager: das Gewicht kommt automatisch auf die passende Gold-Lagerkarte (nach Karat, z. B. 14K → Karte mit 585 ‰; Vorlagen wie Çeyrek → Karte mit gleichem Namen) – beim Eingang als Plus, beim Ausgang als Minus; im Formular unter „📦 Lager“ siehst du die Karte, jetzt- und danach-Bestand und kannst eine andere Karte oder „nicht ins Lager“ wählen; beim Paket wird jedes Teil auf seine Karat-Karte gebucht; Löschen der Buchung nimmt auch die Lagerbuchung zurück
