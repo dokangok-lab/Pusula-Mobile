@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.95 (Komplettpaket)
+Pusula Mobile – Update 1.96 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.95.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.96.
 
 Änderungen:
+
+1.96 (18.12.2026)
+  - Kontobuch: eigene Kontobücher (z. B. Personalkosten, Fahrzeug) lassen sich jetzt „🔄 auf 0 stellen“ – der Gesamtstand dieses Kontobuchs beginnt wieder bei 0, alle bisherigen Einträge bleiben erhalten (auch im Hauptbuch) und sind mit „↺ vor Nullstellung“ markiert; es wird angezeigt, wann zuletzt auf 0 gestellt wurde und wie der Stand davor war; „↩ Rückgängig“ möglich
 
 1.95 (18.12.2026)
   - Werkstatt-Pakete: wird ein Paket auf „abholbereit“ (oder „zurück“) gesetzt, werden alle Waren darin, die noch „in Fertigung“ sind, automatisch auf „Fertig“ gesetzt (Lager wird wie beim Fertig-Knopf abgebucht, Eintrag im Paket-Verlauf)

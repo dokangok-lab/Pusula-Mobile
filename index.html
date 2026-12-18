@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.95";
+const VER="1.96";
 const HIST=[
+ ["1.96","18.12.2026",["Kontobuch: eigene Kontobücher (z. B. Personalkosten, Fahrzeug) lassen sich jetzt „🔄 auf 0 stellen“ – der Gesamtstand dieses Kontobuchs beginnt wieder bei 0, alle bisherigen Einträge bleiben erhalten (auch im Hauptbuch) und sind mit „↺ vor Nullstellung“ markiert; es wird angezeigt, wann zuletzt auf 0 gestellt wurde und wie der Stand davor war; „↩ Rückgängig“ möglich"]],
  ["1.95","18.12.2026",["Werkstatt-Pakete: wird ein Paket auf „abholbereit“ (oder „zurück“) gesetzt, werden alle Waren darin, die noch „in Fertigung“ sind, automatisch auf „Fertig“ gesetzt (Lager wird wie beim Fertig-Knopf abgebucht, Eintrag im Paket-Verlauf)"]],
  ["1.94","17.12.2026",["Personen-Suche (Konten und Verkauf): passt nur eine einzige Person zur Eingabe (z. B. „Alf“ → nur Alfred), wird sie nach kurzer Pause automatisch gewählt – man kann direkt buchen, ohne sie noch im Menü auszuwählen; bei mehreren Treffern bleibt die Auswahl wie gewohnt"]],
  ["1.93","17.12.2026",["Gold-Eingang/-Ausgang: die Arbeit vom letzten Eintrag wird automatisch übernommen – z. B. Milyem 115 ‰ steht beim nächsten Eintrag schon drin (je Person und Buchungsart gemerkt, sonst die zuletzt verwendete Arbeit); änderst du die Arbeit, gilt die neue beim nächsten Mal; Hinweis „↺ Vom letzten Eintrag übernommen“"]],
@@ -941,6 +942,21 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Kontobuch: eigene Kontobücher (z. B. Personalkosten, Fahrzeug) lassen sich jetzt „🔄 auf 0 stellen“ – der Gesamtstand dieses Kontobuchs beginnt wieder bei 0, alle bisherigen Einträge bleiben erhalten (auch im Hauptbuch) und sind mit „↺ vor Nullstellung“ markiert; es wird angezeigt, wann zuletzt auf 0 gestellt wurde und wie der Stand davor war; „↩ Rückgängig“ möglich ~ Account book: your own account books (e.g. staff costs, vehicle) can now be “🔄 reset to 0” – the total of this account book starts at 0 again, all previous entries are kept (also in the main book) and are marked “↺ before reset”; it shows when it was last reset and what the balance was before; “↩ Undo” possible ~ Hesap defteri: kendi hesap defterlerin (ör. personel giderleri, araç) artık „🔄 sıfırlanabilir“ – bu defterin toplamı yeniden 0’dan başlar, önceki tüm kayıtlar korunur (ana defterde de) ve „↺ sıfırlamadan önce“ olarak işaretlenir; en son ne zaman sıfırlandığı ve önceki bakiye gösterilir; „↩ Geri al“ mümkün
+🔄 Auf 0 stellen ~ 🔄 Reset to 0 ~ 🔄 Sıfırla
+Setzt den Gesamtstand dieses Kontobuchs auf 0. Alle bisherigen Einträge bleiben erhalten (auch im Hauptbuch) und sind mit „↺ vor Nullstellung“ markiert – sie zählen hier nur nicht mehr mit. ~ Sets the total of this account book to 0. All previous entries are kept (also in the main book) and marked “↺ before reset” – they just no longer count here. ~ Bu hesap defterinin toplamını 0 yapar. Önceki tüm kayıtlar korunur (ana defterde de) ve „↺ sıfırlamadan önce“ olarak işaretlenir – sadece burada artık sayılmaz.
+Zuletzt auf 0 gestellt: ~ Last reset to 0: ~ En son sıfırlama:
+Stand davor: ~ Balance before: ~ Önceki bakiye:
+#× insgesamt ~ #× in total ~ toplam #×
+Wirklich auf 0 stellen? ~ Really reset to 0? ~ Gerçekten sıfırlansın mı?
+🔄 Jetzt auf 0 stellen ~ 🔄 Reset to 0 now ~ 🔄 Şimdi sıfırla
+Jetzt auf 0 stellen ~ Reset to 0 now ~ Şimdi sıfırla
+Wirklich rückgängig? ~ Really undo? ~ Gerçekten geri alınsın mı?
+↩ Rückgängig ~ ↩ Undo ~ ↩ Geri al
+„#“ auf 0 gestellt ~ “#” reset to 0 ~ „#“ sıfırlandı
+Nullstellung rückgängig gemacht ~ Reset undone ~ Sıfırlama geri alındı
+seit Nullstellung # ~ since reset # ~ sıfırlamadan beri #
+↺ vor Nullstellung ~ ↺ before reset ~ ↺ sıfırlamadan önce
 Werkstatt-Pakete: wird ein Paket auf „abholbereit“ (oder „zurück“) gesetzt, werden alle Waren darin, die noch „in Fertigung“ sind, automatisch auf „Fertig“ gesetzt (Lager wird wie beim Fertig-Knopf abgebucht, Eintrag im Paket-Verlauf) ~ Workshop packages: when a package is set to “ready for pick-up” (or “back”), all items in it that are still “in production” are automatically set to “done” (stock is booked out as with the done button, entry in the package history) ~ Atölye paketleri: bir paket „teslime hazır“ (veya „geri geldi“) yapıldığında içindeki hâlâ „üretimde“ olan tüm ürünler otomatik olarak „hazır“ yapılır (depo, hazır düğmesindeki gibi düşülür, paket geçmişine kayıt)
 ✓ Fertig gesetzt ~ ✓ Set to done ~ ✓ Hazır yapıldı
 ✓ # Ware aus Paket # auf Fertig gesetzt ~ ✓ # item from package # set to done ~ ✓ # paketinden # ürün hazır yapıldı
@@ -2946,7 +2962,7 @@ $("bAdd").onclick=()=>{const a=parse($("amt").value);if(!(a>0)){$("amt").focus()
  if(data.entries[data.entries.length-1].rate===0)toast("Kurs fehlt – Betrag zählt erst mit Kurs in der Summe");
  $("amt").value="";$("note").value="";if($("kpers"))$("kpers").value="0";if($("estat"))$("estat").value="paid";if(op)toast("Als „noch offen“ eingetragen – zählt erst nach „✓ Bezahlt“");ui.view=new Date(($("date").value||today())+"T12:00:00");rKasse()};
 function entRow(e){const tog=(!e.mref||e.kp)&&!e.tr;
- return `<div class="it"${e.open?' style="background:color-mix(in srgb,#f0a020 12%,transparent);border-radius:8px;padding-left:8px;padding-right:6px"':""}><div>${e.mref?"🔗 ":""}${esc(e.cat)}${e.open?' <span class="pill" style="color:#b8730a;border-color:#f0a020;white-space:nowrap;display:inline-block">⏳ noch offen</span>':""}<small>${dt(e.date)}${e.note?" · "+esc(e.note):""}${!ui.kb&&e.book?" · 📒 "+esc(bkName(e.book)):""}${e.ppid&&!e.mref?" · 👤 "+esc(pnm(e.ppid)):""}${e.paidAt&&!e.open&&e.paidAt!==e.date?" · bezahlt am "+dt(e.paidAt):""}</small></div>
+ return `<div class="it"${e.open?' style="background:color-mix(in srgb,#f0a020 12%,transparent);border-radius:8px;padding-left:8px;padding-right:6px"':""}><div>${e.mref?"🔗 ":""}${esc(e.cat)}${e.open?' <span class="pill" style="color:#b8730a;border-color:#f0a020;white-space:nowrap;display:inline-block">⏳ noch offen</span>':""}<small>${dt(e.date)}${e.note?" · "+esc(e.note):""}${!ui.kb&&e.book?" · 📒 "+esc(bkName(e.book)):""}${eZeroed(e)?" · ↺ vor Nullstellung":""}${e.ppid&&!e.mref?" · 👤 "+esc(pnm(e.ppid)):""}${e.paidAt&&!e.open&&e.paidAt!==e.date?" · bezahlt am "+dt(e.paidAt):""}</small></div>
  <div class="r ${e.type==="in"?"in":"out"}">${e.type==="in"?"+":"−"}${f2(e.amount)} ${SYM(e.cur||BC())}${(e.cur||BC())!==BC()?`<small>≈ ${eur(eBase(e))}</small>`:""}<div style="display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px">${tog?(e.open?`<button class="sm" data-a="kpaid" data-id="${e.id}">✓ Bezahlt</button>`:`<button class="sec sm" data-a="kunpaid" data-id="${e.id}">⏳ Offen</button>`):""}<button class="sec sm" onclick="del(${e.id})">Löschen</button></div></div></div>`}
 act.kpaid=d=>{const e=data.entries.find(x=>x.id===Number(d.id));if(!e)return;delete e.open;e.paidAt=today();
  if(e.ppid&&!e.mref){const pp=data.people.find(x=>x.id===e.ppid);if(pp){const inc=e.type==="in",mv={id:uid(),pid:pp.id,type:inc?"NT":"NO",dir:inc?"in":"out",unit:e.cur==="USD"?"USD":"EUR",amount:e.amount,note:e.note||"Kontobuch",date:today()};data.moves.push(mv);e.mref=mv.id;e.kp=1}}
@@ -2962,6 +2978,15 @@ function kpOpts(){const e=$("kpers");if(!e)return;const v=e.value,io=$("type").v
  e.innerHTML=`<option value="0">${esc("– ohne Person (nur Kontobuch) –")}</option>`+(open.length?`<optgroup label="${esc(tx("Offene Konten"))}">${open.map(x=>`<option value="${x.p.id}">${esc(lab(x))}</option>`).join("")}</optgroup>`:"")+(rest.length?`<optgroup label="${esc(tx("Weitere Personen"))}">${rest.map(x=>`<option value="${x.p.id}">${esc(x.p.name+(x.p.company?" · "+x.p.company:(x.p.city?" · "+x.p.city:"")))}</option>`).join("")}</optgroup>`:"");
  if([...(e.options||[])].some(o=>o.value===v))e.value=v}
 const bkName=id=>{const b=(data.books||[]).find(x=>x.id===id);return b?b.name:""};
+/* 1.96: eigenes Kontobuch auf 0 stellen (alte Einträge bleiben erhalten, zählen aber nicht mehr zum Gesamtstand) */
+const bkZ=id=>{const b=(data.books||[]).find(x=>x.id===id),z=b&&b.zh&&b.zh[b.zh.length-1];return z?{...z,set:new Set(z.ids)}:null};
+const eZeroed=e=>{const z=e&&e.book?bkZ(e.book):null;return !!(z&&z.set.has(e.id))};
+function bkSaldo(id){const t={};data.entries.filter(e=>(e.book||0)===id&&!e.open).forEach(e=>{const z=bkZ(id);if(z&&z.set.has(e.id))return;const cu=e.cur||BC();t[cu]=(t[cu]||0)+(e.type==="in"?e.amount:-e.amount)});return t}
+act.kbzero=()=>{const b=(data.books||[]).find(x=>x.id===ui.kb);if(!b)return;if(!confirmTap("kbzero"))return;const prev=bkSaldo(b.id),z=bkZ(b.id),old=z?[...z.set]:[];
+ const ids=[...new Set([...old,...data.entries.filter(e=>(e.book||0)===b.id&&!e.open).map(e=>e.id)])];b.zh=b.zh||[];b.zh.push({at:new Date().toISOString(),ids,prev});rKasse();toast("„"+b.name+"“ auf 0 gestellt")};
+act.kbzundo=()=>{const b=(data.books||[]).find(x=>x.id===ui.kb);if(!b||!(b.zh||[]).length)return;if(!confirmTap("kbzundo"))return;b.zh.pop();rKasse();toast("Nullstellung rückgängig gemacht")};
+const zAt=s=>{const d=new Date(s),p=n=>String(n).padStart(2,"0");return dt(d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()))+", "+p(d.getHours())+":"+p(d.getMinutes())};
+const bkPrevTxt=p=>{const k=Object.keys(p||{}).filter(c=>Math.abs(p[c])>0.004);return k.length?k.map(c=>f2(p[c])+" "+SYM(c)).join(" · "):"0,00 "+SYM(BC())};
 function trHTML(){const bs=[[0,"Hauptbuch"],...(data.books||[]).map(b=>[b.id,b.name])];
  if(!ui.tro)return bs.length>1?'<button class="sec" data-a="trtog" style="margin-top:10px">⇄ Übertragung zwischen Kontobüchern</button>':"";
  const t=ui.tr||(ui.tr={from:ui.kb||0,to:(data.books[0]||{}).id||0,amt:"",cur:BC(),date:today(),note:""});
@@ -2979,7 +3004,7 @@ function kbRender(){
  if(ui.kb&&!bkName(ui.kb))ui.kb=0;
  const bs=data.books||[],i=bs.findIndex(b=>b.id===ui.kb);
  $("kbooks").innerHTML=`<div class="chips"><button class="${ui.kb?"sec":""}" data-a="kbsel" data-id="0">📒 Hauptbuch (alle)</button>${bs.map(b=>`<button class="${ui.kb===b.id?"":"sec"}" data-a="kbsel" data-id="${b.id}">${esc(b.name)}</button>`).join("")}</div>
- ${i>=0?`<p class="mu" style="margin:8px 0 4px">Eigenes Kontobuch – alles davon erscheint auch im Hauptbuch.</p>${F("Name",I("data.books."+i+".name",bs[i].name,"",'data-u="kbName" autocorrect="off" autocomplete="off"'))}<button class="sec" data-a="kbdel">${dl("kbdel","Kontobuch löschen")}</button>`:""}
+ ${i>=0?`<p class="mu" style="margin:8px 0 4px">Eigenes Kontobuch – alles davon erscheint auch im Hauptbuch.</p>${F("Name",I("data.books."+i+".name",bs[i].name,"",'data-u="kbName" autocorrect="off" autocomplete="off"'))}${(z=>`<div class="rowc" style="margin:8px 0"><b>🔄 Auf 0 stellen</b><p class="mu" style="margin:2px 0 8px">Setzt den Gesamtstand dieses Kontobuchs auf 0. Alle bisherigen Einträge bleiben erhalten (auch im Hauptbuch) und sind mit „↺ vor Nullstellung“ markiert – sie zählen hier nur nicht mehr mit.</p>${z?`<p style="margin:0 0 8px">Zuletzt auf 0 gestellt: <b>${zAt(z.at)}</b> · Stand davor: <b>${esc(bkPrevTxt(z.prev))}</b>${bs[i].zh.length>1?` · ${bs[i].zh.length}× insgesamt`:""}</p>`:""}<div class="row" style="margin:0"><button data-a="kbzero">${armed("kbzero")?"Wirklich auf 0 stellen?":"🔄 Jetzt auf 0 stellen"}</button>${z?`<button class="sec" data-a="kbzundo">${armed("kbzundo")?"Wirklich rückgängig?":"↩ Rückgängig"}</button>`:""}</div></div>`)(bkZ(bs[i].id))}<button class="sec" data-a="kbdel">${dl("kbdel","Kontobuch löschen")}</button>`:""}
  ${trHTML()}
  <div class="row" style="margin:10px 0 0"><input id="kbNew" placeholder="Neues Kontobuch (z. B. Personalkosten)" autocorrect="off"><button class="sec" data-a="kbnew" style="flex:0 0 30%">Anlegen</button></div>`;
  const s=$("kbk");if(s)s.innerHTML=[[0,"Hauptbuch"],...bs.map(b=>[b.id,b.name])].map(([a,b])=>`<option value="${a}"${a===ui.kb?" selected":""}>${esc(b)}</option>`).join("")}
@@ -2993,11 +3018,11 @@ function rKasse(){
  {const s=$("ecur");if(s&&!s.dataset.init){s.value=BC();s.dataset.init="1"}}
  $("mon").textContent=ui.view.toLocaleDateString(LOC[lang]||"de-DE",{month:"long",year:"numeric"});
  kbRender();kpOpts();
- {const all=data.entries.filter(e=>(!ui.kb||(e.book||0)===ui.kb)&&!(e.tr&&!ui.kb)),t={EUR:{i:0,o:0},USD:{i:0,o:0}};let ti=0,to=0,first="";
+ {const ZZ=ui.kb?bkZ(ui.kb):null,all=data.entries.filter(e=>(!ui.kb||(e.book||0)===ui.kb)&&!(e.tr&&!ui.kb)&&!(ZZ&&ZZ.set.has(e.id))),t={EUR:{i:0,o:0},USD:{i:0,o:0}};let ti=0,to=0,first="";
   const op={EUR:{i:0,o:0},USD:{i:0,o:0}},allO=all.filter(e=>e.open);
   all.forEach(e=>{const cu=(e.cur||BC())==="USD"?"USD":"EUR",a=eBase(e);if(e.date&&(!first||e.date<first))first=e.date;if(e.open){if(e.type==="in")op[cu].i+=e.amount;else op[cu].o+=e.amount;return}if(e.type==="in"){t[cu].i+=e.amount;ti+=a}else{t[cu].o+=e.amount;to+=a}});
   const cs=[BC(),FC()],L=(v,cu,cl)=>`<span style="display:block"${cl?` class="${cl}"`:""}>${f2(v)} ${SYM(cu)}</span>`,fxa=all.some(e=>(e.cur||BC())!==BC()),kt=$("kTot");
-  if(kt)kt.innerHTML=`<div class="nav" style="margin:0 0 8px"><b>📊 Gesamtstand${ui.kb&&bkName(ui.kb)?" – "+esc(bkName(ui.kb)):""}</b><span class="mu" style="font-size:13px">${all.length?all.length+(all.length===1?" Eintrag":" Einträge")+(first?" · seit "+dt(first):""):""}</span></div>
+  if(kt)kt.innerHTML=`<div class="nav" style="margin:0 0 8px"><b>📊 Gesamtstand${ui.kb&&bkName(ui.kb)?" – "+esc(bkName(ui.kb)):""}</b><span class="mu" style="font-size:13px">${ZZ?"seit Nullstellung "+zAt(ZZ.at).split(",")[0]+(all.length?" · "+all.length+(all.length===1?" Eintrag":" Einträge"):""):all.length?all.length+(all.length===1?" Eintrag":" Einträge")+(first?" · seit "+dt(first):""):""}</span></div>
   <div class="sum"><div><span class="mu">Einnahmen</span><b class="in">${cs.map(cu=>L(t[cu].i,cu)).join("")}</b></div><div><span class="mu">Ausgaben</span><b class="out">${cs.map(cu=>L(t[cu].o,cu)).join("")}</b></div><div><span class="mu">Saldo</span><b style="font-size:20px">${cs.map(cu=>{const b=t[cu].i-t[cu].o;return L(b,cu,b<0?"out":"in")}).join("")}</b></div></div>
   ${fxa?`<p class="mu" style="margin:6px 0 0;text-align:center;font-size:12px">Gesamt umgerechnet in ${BC()}: Saldo ≈ ${eur(ti-to)} (Kurs am Buchungstag)</p>`:""}
   ${allO.length?`<div class="it" style="margin-top:8px;border-top:1px solid var(--bd);padding-top:8px"><div><b>⏳ Noch offen (${allO.length})</b><small>${[...cs.filter(cu=>op[cu].i>0).map(cu=>"+"+f2(op[cu].i)+" "+SYM(cu)+" zu bekommen"),...cs.filter(cu=>op[cu].o>0).map(cu=>"−"+f2(op[cu].o)+" "+SYM(cu)+" zu zahlen")].join(" · ")}</small></div><div class="r"><button class="sec sm" data-a="kopen">${ui.kOpen?"Ausblenden":"Anzeigen"}</button></div></div>${ui.kOpen?allO.slice().sort((a,b)=>String(a.date).localeCompare(b.date)).map(entRow).join(""):""}`:""}`}
