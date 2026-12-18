@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.94 (Komplettpaket)
+Pusula Mobile – Update 1.95 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.94.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.95.
 
 Änderungen:
+
+1.95 (18.12.2026)
+  - Werkstatt-Pakete: wird ein Paket auf „abholbereit“ (oder „zurück“) gesetzt, werden alle Waren darin, die noch „in Fertigung“ sind, automatisch auf „Fertig“ gesetzt (Lager wird wie beim Fertig-Knopf abgebucht, Eintrag im Paket-Verlauf)
 
 1.94 (17.12.2026)
   - Personen-Suche (Konten und Verkauf): passt nur eine einzige Person zur Eingabe (z. B. „Alf“ → nur Alfred), wird sie nach kurzer Pause automatisch gewählt – man kann direkt buchen, ohne sie noch im Menü auszuwählen; bei mehreren Treffern bleibt die Auswahl wie gewohnt

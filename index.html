@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.94";
+const VER="1.95";
 const HIST=[
+ ["1.95","18.12.2026",["Werkstatt-Pakete: wird ein Paket auf „abholbereit“ (oder „zurück“) gesetzt, werden alle Waren darin, die noch „in Fertigung“ sind, automatisch auf „Fertig“ gesetzt (Lager wird wie beim Fertig-Knopf abgebucht, Eintrag im Paket-Verlauf)"]],
  ["1.94","17.12.2026",["Personen-Suche (Konten und Verkauf): passt nur eine einzige Person zur Eingabe (z. B. „Alf“ → nur Alfred), wird sie nach kurzer Pause automatisch gewählt – man kann direkt buchen, ohne sie noch im Menü auszuwählen; bei mehreren Treffern bleibt die Auswahl wie gewohnt"]],
  ["1.93","17.12.2026",["Gold-Eingang/-Ausgang: die Arbeit vom letzten Eintrag wird automatisch übernommen – z. B. Milyem 115 ‰ steht beim nächsten Eintrag schon drin (je Person und Buchungsart gemerkt, sonst die zuletzt verwendete Arbeit); änderst du die Arbeit, gilt die neue beim nächsten Mal; Hinweis „↺ Vom letzten Eintrag übernommen“"]],
  ["1.92","17.12.2026",["Gold-Eingang und Altgold-Ausgang buchen jetzt auch ins Lager: das Gewicht kommt automatisch auf die passende Gold-Lagerkarte (nach Karat, z. B. 14K → Karte mit 585 ‰; Vorlagen wie Çeyrek → Karte mit gleichem Namen) – beim Eingang als Plus, beim Ausgang als Minus; im Formular unter „📦 Lager“ siehst du die Karte, jetzt- und danach-Bestand und kannst eine andere Karte oder „nicht ins Lager“ wählen; beim Paket wird jedes Teil auf seine Karat-Karte gebucht; Löschen der Buchung nimmt auch die Lagerbuchung zurück"]],
@@ -940,6 +941,10 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Werkstatt-Pakete: wird ein Paket auf „abholbereit“ (oder „zurück“) gesetzt, werden alle Waren darin, die noch „in Fertigung“ sind, automatisch auf „Fertig“ gesetzt (Lager wird wie beim Fertig-Knopf abgebucht, Eintrag im Paket-Verlauf) ~ Workshop packages: when a package is set to “ready for pick-up” (or “back”), all items in it that are still “in production” are automatically set to “done” (stock is booked out as with the done button, entry in the package history) ~ Atölye paketleri: bir paket „teslime hazır“ (veya „geri geldi“) yapıldığında içindeki hâlâ „üretimde“ olan tüm ürünler otomatik olarak „hazır“ yapılır (depo, hazır düğmesindeki gibi düşülür, paket geçmişine kayıt)
+✓ Fertig gesetzt ~ ✓ Set to done ~ ✓ Hazır yapıldı
+✓ # Ware aus Paket # auf Fertig gesetzt ~ ✓ # item from package # set to done ~ ✓ # paketinden # ürün hazır yapıldı
+✓ # Waren aus Paket # auf Fertig gesetzt ~ ✓ # items from package # set to done ~ ✓ # paketinden # ürün hazır yapıldı
 Personen-Suche (Konten und Verkauf): passt nur eine einzige Person zur Eingabe (z. B. „Alf“ → nur Alfred), wird sie nach kurzer Pause automatisch gewählt – man kann direkt buchen, ohne sie noch im Menü auszuwählen; bei mehreren Treffern bleibt die Auswahl wie gewohnt ~ People search (accounts and sale): if only one person matches the input (e.g. “Alf” → only Alfred), they are selected automatically after a short pause – you can book right away without picking them in the menu; with several matches the selection works as before ~ Kişi arama (hesaplar ve satış): girişe sadece tek bir kişi uyuyorsa (ör. „Alf“ → sadece Alfred), kısa bir beklemeden sonra otomatik seçilir – menüden seçmeden doğrudan kayıt yapabilirsin; birden fazla eşleşmede seçim her zamanki gibi kalır
 Gold-Eingang/-Ausgang: die Arbeit vom letzten Eintrag wird automatisch übernommen – z. B. Milyem 115 ‰ steht beim nächsten Eintrag schon drin (je Person und Buchungsart gemerkt, sonst die zuletzt verwendete Arbeit); änderst du die Arbeit, gilt die neue beim nächsten Mal; Hinweis „↺ Vom letzten Eintrag übernommen“ ~ Gold in/out: the labour from the last entry is taken over automatically – e.g. milyem 115 ‰ is already filled in for the next entry (remembered per person and posting type, otherwise the last labour used); if you change the labour, the new one applies next time; hint “↺ Taken from last entry” ~ Altın girişi/çıkışı: son girişteki işçilik otomatik alınır – ör. milyem 115 ‰ bir sonraki girişte zaten yazılıdır (kişi ve kayıt türüne göre hatırlanır, yoksa en son kullanılan işçilik); işçiliği değiştirirsen yenisi bir dahaki sefere geçerli olur; „↺ Son girişten alındı“ notu
 ↺ Vom letzten Eintrag übernommen – ändern, wenn nötig ~ ↺ Taken from last entry – change if needed ~ ↺ Son girişten alındı – gerekirse değiştir
@@ -3867,6 +3872,9 @@ act.pkrm=()=>{if(!confirmTap("pkrm"))return;data.pkgs=data.pkgs.filter(x=>x.id!=
 act.pkst=d=>{const g=data.pkgs.find(x=>x.id===Number(d.id));if(!g)return;const v=d.v||(g.status==="back"?"out":"back");g.status=v;
  if(v==="back")g.backDate=today();else g.backDate="";if(v==="ready")g.readyDate=today();else if(v==="out")g.readyDate="";
  if(v!=="out"||g.sub)g.sub="";pkLog(g,PKB[v]);
+ if(v==="ready"||v==="back"){const fin=g.items.filter(x=>x.k==="prod").map(x=>data.prods.find(p=>p.id===x.ref)).filter(p=>p&&p.status==="prod");
+  fin.forEach(p=>{p.status="done";p.doneAt=Date.now();syncStock(p);if(ui.pd&&ui.pd.id===p.id)ui.pd.status="done"});
+  if(fin.length){pkLog(g,"✓ Fertig gesetzt",fin.map(p=>p.code).join(", "));setTimeout(()=>toast("✓ "+fin.length+(fin.length===1?" Ware":" Waren")+" aus Paket "+g.no+" auf Fertig gesetzt"),v==="back"?2600:300)}}
  if(v==="back"){const ps=g.items.filter(x=>x.k==="prod").map(x=>data.prods.find(p=>p.id===x.ref)).filter(p=>p&&p.status==="done"),to=g.fpid||g.pid;
   if(ps.length&&data.people.some(x=>x.id===to)){ui.pid=to;ui.pe=false;ui.pf=null;ui.kdir="out";act.kop({k:"VB"});ui.kf.prods=ps.map(p=>p.id);kSum();ui.kf.note=(ui.kf.note?ui.kf.note+" · ":"")+"Paket "+g.no;
    go("konten");toast("Verkauf mit Barcode für "+pnm(to)+" vorbereitet – Betrag prüfen und Buchen");setTimeout(()=>{const e=document.querySelector('[data-a="kbook"]');if(e&&e.scrollIntoView)e.scrollIntoView({block:"center"})},80);return}}
