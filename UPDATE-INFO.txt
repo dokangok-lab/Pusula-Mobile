@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.96 (Komplettpaket)
+Pusula Mobile – Update 1.97 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.96.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.97.
 
 Änderungen:
+
+1.97 (19.12.2026)
+  - Kontobuch „Auf 0 stellen“: jetzt mit Datum wählbar – „Ab welchem Datum soll es 0 sein?“; alles vor diesem Datum zählt nicht mehr zum Gesamtstand des Kontobuchs, Einträge ab diesem Datum (auch später nachgetragene) zählen weiter; angezeigt wird „Auf 0 gestellt ab …“ und der Stand davor
 
 1.96 (18.12.2026)
   - Kontobuch: eigene Kontobücher (z. B. Personalkosten, Fahrzeug) lassen sich jetzt „🔄 auf 0 stellen“ – der Gesamtstand dieses Kontobuchs beginnt wieder bei 0, alle bisherigen Einträge bleiben erhalten (auch im Hauptbuch) und sind mit „↺ vor Nullstellung“ markiert; es wird angezeigt, wann zuletzt auf 0 gestellt wurde und wie der Stand davor war; „↩ Rückgängig“ möglich
