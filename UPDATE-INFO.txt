@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.97 (Komplettpaket)
+Pusula Mobile – Update 1.98 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.97.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.98.
 
 Änderungen:
+
+1.98 (28.12.2026)
+  - Lager: bei Steinen wird kein Feingehalt (‰) mehr angezeigt oder gespeichert – das Feld gibt es nur noch bei Gold, Altgold usw.; ein versehentlich übernommener Feingehalt (z. B. 750 ‰) wird bei Steinen nicht mehr vom letzten Eintrag übernommen
 
 1.97 (19.12.2026)
   - Kontobuch „Auf 0 stellen“: jetzt mit Datum wählbar – „Ab welchem Datum soll es 0 sein?“; alles vor diesem Datum zählt nicht mehr zum Gesamtstand des Kontobuchs, Einträge ab diesem Datum (auch später nachgetragene) zählen weiter; angezeigt wird „Auf 0 gestellt ab …“ und der Stand davor
