@@ -1,10 +1,13 @@
-Pusula Mobile – Update 1.98 (Komplettpaket)
+Pusula Mobile – Update 1.99 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.98.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 1.99.
 
 Änderungen:
+
+1.99 (28.12.2026)
+  - Neu: Erinnerung, wenn nicht gespeichert – geht die App mit ungespeicherten Änderungen in den Hintergrund (anderes Programm, Bildschirm aus), schickt sie eine Mitteilung „Pusula: noch nicht gespeichert“ (am Laptop nach 10 Minuten noch einmal); beim Zurückkommen erscheint sofort der orange Hinweis „nicht gespeichert“ mit „Jetzt speichern“; am Laptop fragt der Browser beim Schließen des Fensters nach; einschalten unter Einstellungen → Speicher-Erinnerung → „🔔 Mitteilungen erlauben“ (iPhone: App vom Home-Bildschirm öffnen)
 
 1.98 (28.12.2026)
   - Lager: bei Steinen wird kein Feingehalt (‰) mehr angezeigt oder gespeichert – das Feld gibt es nur noch bei Gold, Altgold usw.; ein versehentlich übernommener Feingehalt (z. B. 750 ‰) wird bei Steinen nicht mehr vom letzten Eintrag übernommen

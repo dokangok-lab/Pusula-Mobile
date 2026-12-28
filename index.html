@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="1.98";
+const VER="1.99";
 const HIST=[
+ ["1.99","28.12.2026",["Neu: Erinnerung, wenn nicht gespeichert – geht die App mit ungespeicherten Änderungen in den Hintergrund (anderes Programm, Bildschirm aus), schickt sie eine Mitteilung „Pusula: noch nicht gespeichert“ (am Laptop nach 10 Minuten noch einmal); beim Zurückkommen erscheint sofort der orange Hinweis „nicht gespeichert“ mit „Jetzt speichern“; am Laptop fragt der Browser beim Schließen des Fensters nach; einschalten unter Einstellungen → Speicher-Erinnerung → „🔔 Mitteilungen erlauben“ (iPhone: App vom Home-Bildschirm öffnen)"]],
  ["1.98","28.12.2026",["Lager: bei Steinen wird kein Feingehalt (‰) mehr angezeigt oder gespeichert – das Feld gibt es nur noch bei Gold, Altgold usw.; ein versehentlich übernommener Feingehalt (z. B. 750 ‰) wird bei Steinen nicht mehr vom letzten Eintrag übernommen"]],
  ["1.97","19.12.2026",["Kontobuch „Auf 0 stellen“: jetzt mit Datum wählbar – „Ab welchem Datum soll es 0 sein?“; alles vor diesem Datum zählt nicht mehr zum Gesamtstand des Kontobuchs, Einträge ab diesem Datum (auch später nachgetragene) zählen weiter; angezeigt wird „Auf 0 gestellt ab …“ und der Stand davor"]],
  ["1.96","18.12.2026",["Kontobuch: eigene Kontobücher (z. B. Personalkosten, Fahrzeug) lassen sich jetzt „🔄 auf 0 stellen“ – der Gesamtstand dieses Kontobuchs beginnt wieder bei 0, alle bisherigen Einträge bleiben erhalten (auch im Hauptbuch) und sind mit „↺ vor Nullstellung“ markiert; es wird angezeigt, wann zuletzt auf 0 gestellt wurde und wie der Stand davor war; „↩ Rückgängig“ möglich"]],
@@ -488,7 +489,7 @@ async function dec(f,p){const c=await crypto.subtle.decrypt({name:"AES-GCM",iv:u
 /* ---------- Start / Laden / Speichern ---------- */
 $("verS").textContent="Version "+VER;
 function show(on){if(!on&&typeof bkHide==="function")bkHide();if(on&&typeof bkCheck==="function")setTimeout(bkCheck,2500);if(!on){document.body.classList.remove("docked");const dk=$("dock");if(dk)dk.classList.add("hide")}if(!on&&typeof setDesign==="function")setDesign("low");$("start").classList.toggle("hide",on);$("main").classList.toggle("hide",!on)}
-function open(d){ui.savedAt=Date.now();if(typeof txReset==="function")txReset();if(typeof setDesign==="function")setDesign(d&&d.design==="high"?"high":"low");
+function open(d){ui.savedAt=Date.now();ui.saveSig="";setTimeout(()=>{if(data)ui.saveSig=dSig()},1500);if(typeof txReset==="function")txReset();if(typeof setDesign==="function")setDesign(d&&d.design==="high"?"high":"low");
  data=Object.assign({people:[],moves:[],stock:[],smoves:[],prods:[],sales:[],rates:{},entries:[],books:[],orders:[],notes:[],cars:[],trips:[],pkgs:[],prefix:{},base:"EUR",ab:{on:true,cash:0,bank:0}},d);
  if(!data.ab)data.ab={on:true,cash:0,bank:0};
  if(!Array.isArray(data.pkSt))data.pkSt=["Wird gerade gemacht","Wartet auf Steine","Wartet auf Gold","Etikett muss gedruckt werden","Gravur fehlt","Qualitätskontrolle","Rückfrage an Werkstatt"];
@@ -557,13 +558,25 @@ async function writeOut(name,text){
    const w=await fileH.createWritable();await w.write(text);await w.close();return}
   catch(e){if(e&&e.name==="AbortError")throw e;fileH=null}}
  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
-async function saveFile(){await writeOut(data.user+".json",await enc(data,pw));ui.savedAt=Date.now();remHide()}
+async function saveFile(){const sg=dSig();await writeOut(data.user+".json",await enc(data,pw));ui.savedAt=Date.now();ui.saveSig=sg;remHide()}
 function remMin(){const v=(data||{}).remind;return v===undefined?60:Number(v)||0}
 function remHide(){const e=document.getElementById("rembar");if(e)e.remove()}
-function remCheck(){try{if(!data||!data.user||!ui.savedAt||$("main").classList.contains("hide"))return remHide();const m=remMin();if(!m)return remHide();const age=(Date.now()-ui.savedAt)/60000;if(age<m||document.getElementById("rembar"))return;
+function remCheck(force){try{if(!data||!data.user||!ui.savedAt||$("main").classList.contains("hide"))return remHide();const m=remMin();if(!m&&!force)return remHide();const age=(Date.now()-ui.savedAt)/60000;if((age<m&&!force)||document.getElementById("rembar"))return;if(force&&!isDirty())return;
  const d=document.createElement("div");d.id="rembar";d.style.cssText="position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:#b45309;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:620px;margin:0 auto";
  const t=Math.round(age),txt=t>=60?(Math.floor(t/60)+" Std"+(t%60?" "+(t%60)+" Min":"")):t+" Min";
- d.innerHTML=`<b style="flex:1;min-width:180px">⚠️ ${esc(tx("Seit"))} ${txt} ${esc(tx("nicht gespeichert"))}</b><button data-a="savekeep" style="width:auto;background:#fff;color:#b45309">💾 ${esc(tx("Jetzt speichern"))}</button><button class="sec" data-a="remlater" style="width:auto">${esc(tx("Später"))}</button>`;document.body.appendChild(d)}catch(_){}}
+ d.innerHTML=`<b style="flex:1;min-width:180px">⚠️ ${t<1?esc(tx("Noch nicht gespeichert")):esc(tx("Seit"))+" "+txt+" "+esc(tx("nicht gespeichert"))}</b><button data-a="savekeep" style="width:auto;background:#fff;color:#b45309">💾 ${esc(tx("Jetzt speichern"))}</button><button class="sec" data-a="remlater" style="width:auto">${esc(tx("Später"))}</button>${nfyCan()&&Notification.permission==="default"?`<button class="sec" data-a="nfyask" style="width:auto;color:#fff;border-color:#fff">🔔 ${esc(tx("Auch im Hintergrund erinnern"))}</button>`:""}`;document.body.appendChild(d)}catch(_){}}
+/* 1.99: Erinnerung, wenn die App mit ungespeicherten Änderungen in den Hintergrund geht */
+function dSig(){try{const s=JSON.stringify(data,(k,v)=>k==="rates"?undefined:v);let h=2166136261;for(let i=0;i<s.length;i+=3)h=Math.imul(h^s.charCodeAt(i),16777619);return s.length+":"+(h>>>0)}catch(_){return""}}
+const isDirty=()=>!!(data&&data.user&&ui.saveSig&&dSig()!==ui.saveSig);
+const nfyCan=()=>typeof window!=="undefined"&&"Notification" in window;
+const nfyOn=()=>!!data&&data.nfy!==false;
+async function nfyShow(){if(!nfyCan()||Notification.permission!=="granted"||!nfyOn())return;const t=tx("Pusula: noch nicht gespeichert"),o={body:tx("Du hast Änderungen, die noch nicht gespeichert sind. Öffne die App und tippe auf „Speichern“."),tag:"pusula-unsaved",renotify:true,icon:"icon-192.png",badge:"icon-192.png"};
+ try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r&&r.showNotification){await r.showNotification(t,o);return}}catch(_){}try{new Notification(t,o)}catch(_){}}
+let nfyT=0;
+document.addEventListener("visibilitychange",()=>{clearTimeout(nfyT);if(document.visibilityState==="hidden"){if(isDirty()){nfyShow();nfyT=setTimeout(()=>{if(document.visibilityState==="hidden"&&isDirty())nfyShow()},10*60000)}}else{if(isDirty())setTimeout(()=>remCheck(true),400)}});
+window.addEventListener("beforeunload",e=>{if(isDirty()){e.preventDefault();e.returnValue=""}});
+function nfySet(){const can=nfyCan(),p=can?Notification.permission:"";return `<div class="rowc" style="margin-top:10px"><b>🔔 Erinnerung im Hintergrund</b><p class="mu" style="margin:2px 0 8px">Wenn die App mit nicht gespeicherten Änderungen in den Hintergrund geht (anderes Programm, Bildschirm aus), kommt eine Mitteilung „noch nicht gespeichert“. Beim Zurückkommen erscheint oben zusätzlich der orange Hinweis.</p>
+ ${!can?`<p class="out" style="margin:0">Auf diesem Gerät/Browser nicht verfügbar. iPhone: die App über Safari → Teilen → „Zum Home-Bildschirm“ installieren und von dort öffnen (ab iOS 16.4).</p>`:p==="granted"?`${CB("data.nfy",data.nfy!==false,"Mitteilung senden, wenn nicht gespeichert",'data-r="1"')}<button class="sec sm" data-a="nfytest" style="margin-top:6px">Test-Mitteilung</button>`:p==="denied"?`<p class="out" style="margin:0">Mitteilungen sind für diese App blockiert – in den Geräte-/Browser-Einstellungen erlauben.</p>`:`<button data-a="nfyask">🔔 Mitteilungen erlauben</button>`}</div>`}
 setInterval(remCheck,30000);
 function bkIv(){const b=data&&data.bk||{};return b.iv===undefined?7:Number(b.iv)}
 function bkBase(){const b=data.bk=data.bk||{};if(!b.last&&!b.start)b.start=nowIso();return new Date(b.last||b.start)}
@@ -944,6 +957,23 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+Noch nicht gespeichert ~ Not saved yet ~ Henüz kaydedilmedi
+Neu: Erinnerung, wenn nicht gespeichert – geht die App mit ungespeicherten Änderungen in den Hintergrund (anderes Programm, Bildschirm aus), schickt sie eine Mitteilung „Pusula: noch nicht gespeichert“ (am Laptop nach 10 Minuten noch einmal); beim Zurückkommen erscheint sofort der orange Hinweis „nicht gespeichert“ mit „Jetzt speichern“; am Laptop fragt der Browser beim Schließen des Fensters nach; einschalten unter Einstellungen → Speicher-Erinnerung → „🔔 Mitteilungen erlauben“ (iPhone: App vom Home-Bildschirm öffnen) ~ New: reminder when not saved – if the app goes into the background with unsaved changes (other program, screen off), it sends a notification “Pusula: not saved yet” (on the laptop once more after 10 minutes); when you come back the orange “not saved” hint with “Save now” appears right away; on the laptop the browser asks before closing the window; turn on under Settings → Save reminder → “🔔 Allow notifications” (iPhone: open the app from the home screen) ~ Yeni: kaydedilmediyse hatırlatma – uygulama kaydedilmemiş değişikliklerle arka plana geçerse (başka program, ekran kapalı) „Pusula: henüz kaydedilmedi“ bildirimi gönderir (dizüstünde 10 dakika sonra bir kez daha); geri döndüğünde hemen „kaydedilmedi“ turuncu uyarısı „Şimdi kaydet“ ile çıkar; dizüstünde pencere kapatılırken tarayıcı sorar; açmak için Ayarlar → Kaydetme hatırlatması → „🔔 Bildirimlere izin ver“ (iPhone: uygulamayı ana ekrandan aç)
+Auch im Hintergrund erinnern ~ Also remind in the background ~ Arka planda da hatırlat
+Pusula: noch nicht gespeichert ~ Pusula: not saved yet ~ Pusula: henüz kaydedilmedi
+Du hast Änderungen, die noch nicht gespeichert sind. Öffne die App und tippe auf „Speichern“. ~ You have changes that are not saved yet. Open the app and tap “Save”. ~ Henüz kaydedilmemiş değişikliklerin var. Uygulamayı aç ve „Kaydet“e dokun.
+Benachrichtigungen gehen hier nicht – App über „Zum Home-Bildschirm“ öffnen ~ Notifications don’t work here – open the app via “Add to Home Screen” ~ Bildirimler burada çalışmaz – uygulamayı „Ana Ekrana Ekle“ ile aç
+🔔 Erinnerung im Hintergrund ist an ~ 🔔 Background reminder is on ~ 🔔 Arka plan hatırlatması açık
+Benachrichtigungen nicht erlaubt – in den Einstellungen des Geräts änderbar ~ Notifications not allowed – can be changed in the device settings ~ Bildirimlere izin verilmedi – cihaz ayarlarından değiştirilebilir
+Benachrichtigungen nicht möglich ~ Notifications not possible ~ Bildirimler mümkün değil
+Test gesendet ~ Test sent ~ Test gönderildi
+🔔 Erinnerung im Hintergrund ~ 🔔 Background reminder ~ 🔔 Arka plan hatırlatması
+Wenn die App mit nicht gespeicherten Änderungen in den Hintergrund geht (anderes Programm, Bildschirm aus), kommt eine Mitteilung „noch nicht gespeichert“. Beim Zurückkommen erscheint oben zusätzlich der orange Hinweis. ~ If the app goes into the background with unsaved changes (other program, screen off), you get a notification “not saved yet”. When you come back, the orange hint also appears at the top. ~ Uygulama kaydedilmemiş değişikliklerle arka plana geçerse (başka program, ekran kapalı) „henüz kaydedilmedi“ bildirimi gelir. Geri döndüğünde üstte ayrıca turuncu uyarı çıkar.
+Auf diesem Gerät/Browser nicht verfügbar. iPhone: die App über Safari → Teilen → „Zum Home-Bildschirm“ installieren und von dort öffnen (ab iOS 16.4). ~ Not available on this device/browser. iPhone: install the app via Safari → Share → “Add to Home Screen” and open it from there (iOS 16.4+). ~ Bu cihazda/tarayıcıda yok. iPhone: uygulamayı Safari → Paylaş → „Ana Ekrana Ekle“ ile kur ve oradan aç (iOS 16.4+).
+Mitteilung senden, wenn nicht gespeichert ~ Send notification when not saved ~ Kaydedilmediyse bildirim gönder
+Test-Mitteilung ~ Test notification ~ Test bildirimi
+Mitteilungen sind für diese App blockiert – in den Geräte-/Browser-Einstellungen erlauben. ~ Notifications are blocked for this app – allow them in the device/browser settings. ~ Bu uygulama için bildirimler engelli – cihaz/tarayıcı ayarlarından izin ver.
+🔔 Mitteilungen erlauben ~ 🔔 Allow notifications ~ 🔔 Bildirimlere izin ver
 Lager: bei Steinen wird kein Feingehalt (‰) mehr angezeigt oder gespeichert – das Feld gibt es nur noch bei Gold, Altgold usw.; ein versehentlich übernommener Feingehalt (z. B. 750 ‰) wird bei Steinen nicht mehr vom letzten Eintrag übernommen ~ Stock: stones no longer show or store a fineness (‰) – the field only exists for gold, scrap gold etc.; an accidentally carried-over fineness (e.g. 750 ‰) is no longer taken from the last entry for stones ~ Depo: taşlarda artık ayar (‰) gösterilmez veya kaydedilmez – alan sadece altın, hurda altın vb. için var; yanlışlıkla devralınan ayar (ör. 750 ‰) taşlarda artık son girişten alınmaz
 Kontobuch „Auf 0 stellen“: jetzt mit Datum wählbar – „Ab welchem Datum soll es 0 sein?“; alles vor diesem Datum zählt nicht mehr zum Gesamtstand des Kontobuchs, Einträge ab diesem Datum (auch später nachgetragene) zählen weiter; angezeigt wird „Auf 0 gestellt ab …“ und der Stand davor ~ Account book “Reset to 0”: now with a selectable date – “From which date should it be 0?”; everything before this date no longer counts towards the account book total, entries from this date on (also ones added later) keep counting; shows “Reset to 0 from …” and the balance before ~ Hesap defteri „Sıfırla“: artık tarih seçilebilir – „Hangi tarihten itibaren 0 olsun?“; bu tarihten önceki her şey defter toplamına artık sayılmaz, bu tarihten itibaren olan kayıtlar (sonradan girilenler de) sayılmaya devam eder; „… tarihinden itibaren sıfırlandı“ ve önceki bakiye gösterilir
 Auf 0 gestellt ab: ~ Reset to 0 from: ~ Şu tarihten itibaren sıfırlandı:
@@ -5539,6 +5569,8 @@ act.bklater=()=>{bkHide();toast("Erinnerung in 6 Stunden wieder")};
 act.backup=async()=>{const b=data.bk=data.bk||{},old=b.last,ow=b.warnAt;b.last=nowIso();b.warnAt="";const nm=data.user+"-BACKUP.json";
  try{const text=await enc(data,pw);await writeOut(nm,text);bkHide();toast("🗄️ Backup gespeichert: "+nm);render()}catch(e){b.last=old;b.warnAt=ow;toast("Backup nicht gespeichert")}};
 act.remlater=()=>{ui.savedAt=Date.now()-Math.max(0,remMin()-15)*60000;remHide()};
+act.nfyask=async()=>{if(!nfyCan()){toast("Benachrichtigungen gehen hier nicht – App über „Zum Home-Bildschirm“ öffnen");return}try{const r=await Notification.requestPermission();if(r==="granted"){data.nfy=true;toast("🔔 Erinnerung im Hintergrund ist an");remHide()}else toast("Benachrichtigungen nicht erlaubt – in den Einstellungen des Geräts änderbar")}catch(_){toast("Benachrichtigungen nicht möglich")}render()};
+act.nfytest=()=>{if(nfyCan()&&Notification.permission==="granted"){nfyShow();toast("Test gesendet")}else act.nfyask()};
 act.savekeep=async()=>{try{await saveFile();data.savedAt=nowIso();toast("Zwischengespeichert – du kannst weiterarbeiten");render()}catch(e){if(e&&e.name==="AbortError"){toast("Nicht gespeichert");return}toast("Nicht gespeichert")}};
 act.pwchg=()=>{const f=ui.pwf;
  const tri=data.sec===3,cur=tri?pwParts()[0]:pw;
@@ -5589,7 +5621,7 @@ function rSet0(){
  ${F("Backup-Rhythmus",S("data.bk.iv",String(bkIv()),[["3","alle 3 Tage"],["7","jede Woche"],["14","alle 2 Wochen"],["30","jeden Monat"],["0","Aus"]],'data-r="1"'))}
  <p style="margin:0 0 8px">${(data.bk||{}).last?"Letztes Backup: <b>"+dt((data.bk||{}).last.slice(0,10))+"</b>"+(bkOver()>0?` <span class="out">· seit ${bkOver()} Tag(en) überfällig</span>`:` <span class="in">· nächstes fällig am ${dt(bkDue().toISOString().slice(0,10))}</span>`):'<span class="out">Noch kein Backup gemacht</span>'}</p>
  <button data-a="backup">🗄️ Backup jetzt speichern</button></div>
- <div class="card"><b>⏰ Speicher-Erinnerung</b><p class="mu" style="margin:4px 0 8px">Warnt oben, wenn so lange nicht gespeichert wurde. „Später“ erinnert in 15 Minuten wieder.</p>${S("data.remind",String(remMin()),[["0","Aus"],["30","nach 30 Minuten"],["60","nach 1 Stunde"],["90","nach 1,5 Stunden"],["120","nach 2 Stunden"]])}</div>
+ <div class="card"><b>⏰ Speicher-Erinnerung</b><p class="mu" style="margin:4px 0 8px">Warnt oben, wenn so lange nicht gespeichert wurde. „Später“ erinnert in 15 Minuten wieder.</p>${S("data.remind",String(remMin()),[["0","Aus"],["30","nach 30 Minuten"],["60","nach 1 Stunde"],["90","nach 1,5 Stunden"],["120","nach 2 Stunden"]])}${nfySet()}</div>
  <div class="card"><b>Sprache</b><div class="row" style="margin:8px 0 0">${LANGS.map(([c,f,n])=>`<button class="${lang===c?"":"sec"}" data-a="lang" data-v="${c}">${f} ${n}</button>`).join("")}</div></div>
  ${udSet()}
  ${ctpSet()}
