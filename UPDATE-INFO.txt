@@ -1,10 +1,13 @@
-Pusula Mobile – Update 2.01 (Komplettpaket)
+Pusula Mobile – Update 2.02 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 2.01.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 2.02.
 
 Änderungen:
+
+2.02 (30.12.2026)
+  - 🎆 Feuerwerk jetzt auch dauerhaft im Hintergrund: vom 30.12. bis 2.1. steigen hinter den Karten ständig Raketen auf, die App bleibt dabei voll bedienbar; einzeln abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ → „Feuerwerk im Hintergrund“; Zeitraum der Begrüßungs-Show ebenfalls bis 2.1.
 
 2.01 (30.12.2026)
   - 🎆 Pusula 2.0 wird gefeiert: vom 30.12. bis 3.1. gibt es beim Öffnen der App ein kurzes Feuerwerk mit Neujahrsgruß; abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ (dort auch „Jetzt abspielen“)

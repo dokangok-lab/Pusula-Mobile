@@ -18,6 +18,7 @@
 *{box-sizing:border-box;touch-action:manipulation}html,body{margin:0;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,system-ui,"Helvetica Neue",Arial,sans-serif;padding:12px 12px 130px;max-width:520px;margin:0 auto}
 .card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+html.fxon .card{background:color-mix(in srgb,var(--card) 68%,transparent)!important;backdrop-filter:blur(1.5px)!important;-webkit-backdrop-filter:blur(1.5px)!important}
 h1{font-size:22px;margin:4px 0 12px}
 #who{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}#bSave{white-space:nowrap;padding-left:9px;padding-right:9px}
 @media (max-width:520px){#main>.nav button.sm{padding:6px 8px}#bSave{font-size:14px}#main>.nav>div{gap:4px!important;margin-left:auto}#main>.nav{flex-wrap:wrap}#who{flex:1 0 auto;max-width:100%}}
@@ -231,8 +232,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="2.01";
+const VER="2.02";
 const HIST=[
+ ["2.02","30.12.2026",["🎆 Feuerwerk jetzt auch dauerhaft im Hintergrund: vom 30.12. bis 2.1. steigen hinter den Karten ständig Raketen auf, die App bleibt dabei voll bedienbar; einzeln abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ → „Feuerwerk im Hintergrund“; Zeitraum der Begrüßungs-Show ebenfalls bis 2.1."]],
  ["2.01","30.12.2026",["🎆 Pusula 2.0 wird gefeiert: vom 30.12. bis 3.1. gibt es beim Öffnen der App ein kurzes Feuerwerk mit Neujahrsgruß; abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ (dort auch „Jetzt abspielen“)"]],
  ["2.00","30.12.2026",["Gold-Umrechnung mit Aufschlag: beim „💱 Saldo umrechnen“ (€/$ ⇄ Gold) gibt es jetzt „Aufschlag je g“ mit Schnellknöpfen ±0 / +1 / +2 / +3 (oder eigener Wert, auch minus) – gerechnet wird mit Goldpreis + Aufschlag, der Aufschlag wird je Person gemerkt; neu bei Bareinzug, Barzahlung, Überweisungen, Gutschrift und Belastung: „🪙 Im Konto direkt als Gold buchen“ – Kasse/Kontobuch bleiben in €, beim Kunden wird der Betrag sofort zum Goldpreis (+ Aufschlag) in Gramm Feingold umgerechnet; im Verlauf als ein Eintrag mit beiden Beträgen, Löschen nimmt alles zurück"]],
  ["1.99","28.12.2026",["Neu: Erinnerung, wenn nicht gespeichert – geht die App mit ungespeicherten Änderungen in den Hintergrund (anderes Programm, Bildschirm aus), schickt sie eine Mitteilung „Pusula: noch nicht gespeichert“ (am Laptop nach 10 Minuten noch einmal); beim Zurückkommen erscheint sofort der orange Hinweis „nicht gespeichert“ mit „Jetzt speichern“; am Laptop fragt der Browser beim Schließen des Fensters nach; einschalten unter Einstellungen → Speicher-Erinnerung → „🔔 Mitteilungen erlauben“ (iPhone: App vom Home-Bildschirm öffnen)"]],
@@ -610,7 +612,7 @@ function navReset(v){const R={konten:()=>{ui.pid=null;ui.kf=null;ui.pe=false;ui.
 act.go=d=>{const now=Date.now(),cur=NVM.includes(ui.s)?"more":ui.s,T=ui._tap;
  if(d.v===cur){if(T&&T.v===d.v&&now-T.t<1500){navReset(d.v);ui._tap=null;go(d.v);toast("Neu geladen");return}ui._tap={v:d.v,t:now}}else ui._tap=null;
  if(d.v==="prod"&&ui.s==="prod"&&ui.pd){act.pback();return}go(d.v)};
-function render(){snoSync();renderDock();({home:rHome,kasse:rKasse,konten:rKo,lager:rL,prod:rP,verkauf:rV,orders:rOrd,set:rSet,more:rMore,notes:rNotes,trips:rTrips,pkg:rPkg,stat:rStat,cert:rCert,imp:rImp,exp:rExp,help:rHelp})[ui.s]()}
+function render(){snoSync();renderDock();({home:rHome,kasse:rKasse,konten:rKo,lager:rL,prod:rP,verkauf:rV,orders:rOrd,set:rSet,more:rMore,notes:rNotes,trips:rTrips,pkg:rPkg,stat:rStat,cert:rCert,imp:rImp,exp:rExp,help:rHelp})[ui.s]();try{fxBgSync()}catch(_){}}
 function getPath(p){const a=p.split("."),o=a[0]==="ui"?ui:data;let t=o;for(let i=1;i<a.length&&t!=null;i++)t=t[a[i]];return t}
 function setPath(p,v){const a=p.split("."),o=a[0]==="ui"?ui:data;let t=o;for(let i=1;i<a.length-1;i++){t=t[a[i]];if(t==null)return}t[a[a.length-1]]=v}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const f=act[t.dataset.a];if(f)f(t.dataset,t)});
@@ -959,6 +961,9 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+🎆 Feuerwerk jetzt auch dauerhaft im Hintergrund: vom #.#. bis #.#. steigen hinter den Karten ständig Raketen auf, die App bleibt dabei voll bedienbar; einzeln abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ → „Feuerwerk im Hintergrund“; Zeitraum der Begrüßungs-Show ebenfalls bis #.#. ~ 🎆 Fireworks now also run permanently in the background: from #.#. to #.#. rockets keep rising behind the cards while the app stays fully usable; can be turned off separately under Settings → “🎆 New Year effect” → “Fireworks in the background”; the greeting show now also runs until #.#. ~ 🎆 Havai fişekler artık arka planda da sürekli: #.#.–#.#. arası kartların arkasında sürekli roketler yükseliyor, uygulama tamamen kullanılabilir kalıyor; Ayarlar → „🎆 Yılbaşı efekti“ → „Arka planda havai fişek“ ile ayrıca kapatılabilir; karşılama gösterisi de #.#. tarihine kadar
+Vom #.#. bis #.#. läuft im Hintergrund ein Feuerwerk, und beim Öffnen gibt es eine kurze Show mit Neujahrsgruß – zur Feier von Pusula 2.0 und zum neuen Jahr. ~ From #.#. to #.#. fireworks run in the background, and a short show with a New Year greeting plays when you open the app – to celebrate Pusula 2.0 and the new year. ~ #.#.–#.#. arası arka planda havai fişek gösterisi var, uygulamayı açınca da yeni yıl tebriğiyle kısa bir gösteri – Pusula 2.0 ve yeni yılın şerefine.
+Feuerwerk im Hintergrund ~ Fireworks in the background ~ Arka planda havai fişek
 🎆 Pusula 2.0 wird gefeiert: vom 30.12. bis 3.1. gibt es beim Öffnen der App ein kurzes Feuerwerk mit Neujahrsgruß; abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ (dort auch „Jetzt abspielen“) ~ 🎆 Celebrating Pusula 2.0: from 30.12. to 3.1. a short firework with a New Year greeting plays when the app opens; can be turned off under Settings → “🎆 New Year effect” (also “Play now” there) ~ 🎆 Pusula 2.0 kutlanıyor: 30.12.–3.1. arası uygulama açılınca yeni yıl tebriğiyle kısa bir havai fişek gösterisi; Ayarlar → „🎆 Yılbaşı efekti“nden kapatılabilir (orada „Şimdi oynat“ da var)
 Guten Rutsch ins #! ~ Happy New Year – welcome #! ~ #’e iyi geçişler!
 Frohes neues Jahr #! ~ Happy New Year #! ~ Mutlu yıllar #!
@@ -4458,8 +4463,8 @@ function mCnt(m){if(m.pcs)return Number(m.pcs);if(m.lab)return 0;if(Array.isArra
 function mNote(m){const n=String(m.note||"");if(n.length<=110||(ui.mx||{})[m.id])return esc(n)+(n.length>110?` <button class="sec sm" data-a="mx" data-id="${m.id}">weniger</button>`:"");
  return esc(n.slice(0,100).replace(/[ ,]+[^ ,]*$/,""))+` … <button class="sec sm" data-a="mx" data-id="${m.id}">alle anzeigen</button>`}
 act.mx=d=>{ui.mx=ui.mx||{};const id=Number(d.id);ui.mx[id]=!ui.mx[id];render()};
-/* 2.01: Silvester-Feuerwerk (30.12.–3.1.), in den Einstellungen abschaltbar */
-function fxWin(d){d=d||new Date();const m=d.getMonth(),t=d.getDate();return (m===11&&t>=30)||(m===0&&t<=3)}
+/* 2.01/2.02: Silvester-Feuerwerk (30.12.–2.1.), in den Einstellungen abschaltbar */
+function fxWin(d){d=d||new Date();const m=d.getMonth(),t=d.getDate();return (m===11&&t>=30)||(m===0&&t<=2)}
 function fxMsg(){const d=new Date(),y=d.getMonth()===11?d.getFullYear()+1:d.getFullYear();return d.getMonth()===11?["Guten Rutsch ins "+y+"!","Pusula 2.0 ist da 🎉"]:["Frohes neues Jahr "+y+"!","Pusula 2.0 🎉"]}
 function fxAuto(){if(!data||ui.fxDone||data.fx===false||!fxWin())return;try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(_){}ui.fxDone=1;fxPlay(9000)}
 function fxPlay(ms){["fxc","fxb","fxd"].forEach(id=>{const o=document.getElementById(id);if(o)o.remove()});
@@ -4478,7 +4483,27 @@ function fxPlay(ms){["fxc","fxb","fxd"].forEach(id=>{const o=document.getElement
   if(el>ms-1200){b.style.opacity="0";bg.style.opacity="0"}
   if(el>ms&&!P.length&&!R.length){stop=true;removeEventListener("resize",size);c.remove();b.remove();bg.remove();return}requestAnimationFrame(step)};
  requestAnimationFrame(step)}
-function fxSet(){return `<div class="card"><b>🎆 Silvester-Effekt</b><p class="mu" style="margin:4px 0 8px">Vom 30.12. bis 3.1. gibt es beim Öffnen der App ein kurzes Feuerwerk – zur Feier von Pusula 2.0 und zum neuen Jahr.</p>${CB("data.fx",data.fx!==false,"Feuerwerk beim Öffnen zeigen",'data-r="1"')}<button class="sec sm" data-a="fxnow" style="margin-top:6px">🎆 Jetzt abspielen</button></div>`}
+/* 2.02: dauerhaftes Hintergrund-Feuerwerk 30.12.–2.1. */
+const FXB={on:false,c:null,raf:0,chk:0};
+function fxBgWant(){if(!data||data.fx===false||data.fxBg===false||!fxWin())return false;try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return false}catch(_){}return true}
+function fxBgSync(){const w=fxBgWant();if(w&&!FXB.on)fxBgStart();else if(!w&&FXB.on)fxBgStop()}
+function fxBgStop(){FXB.on=false;document.documentElement.classList.remove("fxon");cancelAnimationFrame(FXB.raf);if(FXB.c){removeEventListener("resize",FXB.c._sz);FXB.c.remove()}FXB.c=null}
+function fxBgStart(){fxBgStop();FXB.on=true;
+ const c=document.createElement("canvas");c.id="fxbg";c.style.cssText="position:fixed;left:0;top:0;width:100vw;height:100lvh;pointer-events:none;z-index:-1";document.body.appendChild(c);FXB.c=c;document.documentElement.classList.add("fxon");
+ const x=c.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);let W=0,H=0;c._sz=()=>{W=innerWidth;H=Math.max(innerHeight,screen&&screen.height||0);c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};c._sz();addEventListener("resize",c._sz);
+ const dark=()=>{try{const t=document.documentElement.getAttribute("data-theme");return t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)}catch(_){return false}};
+ const CL=["#e6a800","#e53935","#00acc1","#7e57c2","#2e9e5b","#d81b8c","#fb8c00","#3949ab"],CD=["#ffd54a","#ff6b6b","#7cf5ff","#b388ff","#69f0ae","#ff9ef5","#ffffff","#ffb74d"];
+ const P=[],R=[];let last=performance.now(),nextL=last+400,fr=0;
+ const launch=()=>{const C=dark()?CD:CL;R.push({x:W*(0.08+Math.random()*0.84),y:H+5,vx:(Math.random()-.5)*.8,vy:-(H*0.009+Math.random()*H*0.004),ty:H*(0.1+Math.random()*0.45),c:C[Math.random()*C.length|0],C})};
+ const burst=r=>{const n=55+(Math.random()*35|0),c2=r.C[Math.random()*r.C.length|0],sp=(2.4+Math.random()*2)*Math.min(1.4,Math.max(.8,W/500));for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.1,v=sp*(0.5+Math.random()*0.6);P.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:0.009+Math.random()*0.01,c:i%3?r.c:c2})}};
+ const step=now=>{if(!FXB.on)return;FXB.raf=requestAnimationFrame(step);const dt=Math.min(3,(now-last)/16.7);last=now;
+  if(++fr%600===0&&!fxBgWant()){fxBgStop();return}
+  x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.2)";x.fillRect(0,0,W,H);x.globalCompositeOperation="source-over";
+  if(now>nextL&&R.length<3){launch();nextL=now+700+Math.random()*1200}
+  for(let i=R.length-1;i>=0;i--){const r=R[i];r.x+=r.vx*dt;r.y+=r.vy*dt;r.vy+=0.05*dt;x.globalAlpha=.85;x.fillStyle=r.c;x.beginPath();x.arc(r.x,r.y,2,0,6.283);x.fill();if(r.y<=r.ty||r.vy>=0){burst(r);R.splice(i,1)}}
+  for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=0.03*dt;p.vx*=0.985;p.vy*=0.985;p.l-=p.d*dt;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=Math.max(0,p.l)*.85;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.9,0,6.283);x.fill()}x.globalAlpha=1};
+ FXB.raf=requestAnimationFrame(step)}
+function fxSet(){return `<div class="card"><b>🎆 Silvester-Effekt</b><p class="mu" style="margin:4px 0 8px">Vom 30.12. bis 2.1. läuft im Hintergrund ein Feuerwerk, und beim Öffnen gibt es eine kurze Show mit Neujahrsgruß – zur Feier von Pusula 2.0 und zum neuen Jahr.</p>${CB("data.fx",data.fx!==false,"Feuerwerk beim Öffnen zeigen",'data-r="1"')}${CB("data.fxBg",data.fxBg!==false,"Feuerwerk im Hintergrund",'data-r="1"')}<button class="sec sm" data-a="fxnow" style="margin-top:6px">🎆 Jetzt abspielen</button></div>`}
 /* 2.00: Goldpreis-Aufschlag (+1/+2 …) und Geld direkt in Gold */
 const GADD=[["0","±0"],["1","+1"],["2","+2"],["3","+3"]];
 const gAddN=v=>parse(String(v===undefined||v===null?"0":v).replace("+",""))||0;
