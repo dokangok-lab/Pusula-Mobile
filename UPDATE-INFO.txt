@@ -1,10 +1,13 @@
-Pusula Mobile – Update 2.00 (Komplettpaket)
+Pusula Mobile – Update 2.01 (Komplettpaket)
 
 Alle Dateien bei GitHub (Pusula-Mobile) hochladen und vorhandene ersetzen:
 index.html, sw.js, manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png
-Danach die App 2x neu laden – unter Einstellungen steht dann Version 2.00.
+Danach die App 2x neu laden – unter Einstellungen steht dann Version 2.01.
 
 Änderungen:
+
+2.01 (30.12.2026)
+  - 🎆 Pusula 2.0 wird gefeiert: vom 30.12. bis 3.1. gibt es beim Öffnen der App ein kurzes Feuerwerk mit Neujahrsgruß; abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ (dort auch „Jetzt abspielen“)
 
 2.00 (30.12.2026)
   - Gold-Umrechnung mit Aufschlag: beim „💱 Saldo umrechnen“ (€/$ ⇄ Gold) gibt es jetzt „Aufschlag je g“ mit Schnellknöpfen ±0 / +1 / +2 / +3 (oder eigener Wert, auch minus) – gerechnet wird mit Goldpreis + Aufschlag, der Aufschlag wird je Person gemerkt; neu bei Bareinzug, Barzahlung, Überweisungen, Gutschrift und Belastung: „🪙 Im Konto direkt als Gold buchen“ – Kasse/Kontobuch bleiben in €, beim Kunden wird der Betrag sofort zum Goldpreis (+ Aufschlag) in Gramm Feingold umgerechnet; im Verlauf als ein Eintrag mit beiden Beträgen, Löschen nimmt alles zurück

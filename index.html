@@ -231,8 +231,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="2.00";
+const VER="2.01";
 const HIST=[
+ ["2.01","30.12.2026",["🎆 Pusula 2.0 wird gefeiert: vom 30.12. bis 3.1. gibt es beim Öffnen der App ein kurzes Feuerwerk mit Neujahrsgruß; abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ (dort auch „Jetzt abspielen“)"]],
  ["2.00","30.12.2026",["Gold-Umrechnung mit Aufschlag: beim „💱 Saldo umrechnen“ (€/$ ⇄ Gold) gibt es jetzt „Aufschlag je g“ mit Schnellknöpfen ±0 / +1 / +2 / +3 (oder eigener Wert, auch minus) – gerechnet wird mit Goldpreis + Aufschlag, der Aufschlag wird je Person gemerkt; neu bei Bareinzug, Barzahlung, Überweisungen, Gutschrift und Belastung: „🪙 Im Konto direkt als Gold buchen“ – Kasse/Kontobuch bleiben in €, beim Kunden wird der Betrag sofort zum Goldpreis (+ Aufschlag) in Gramm Feingold umgerechnet; im Verlauf als ein Eintrag mit beiden Beträgen, Löschen nimmt alles zurück"]],
  ["1.99","28.12.2026",["Neu: Erinnerung, wenn nicht gespeichert – geht die App mit ungespeicherten Änderungen in den Hintergrund (anderes Programm, Bildschirm aus), schickt sie eine Mitteilung „Pusula: noch nicht gespeichert“ (am Laptop nach 10 Minuten noch einmal); beim Zurückkommen erscheint sofort der orange Hinweis „nicht gespeichert“ mit „Jetzt speichern“; am Laptop fragt der Browser beim Schließen des Fensters nach; einschalten unter Einstellungen → Speicher-Erinnerung → „🔔 Mitteilungen erlauben“ (iPhone: App vom Home-Bildschirm öffnen)"]],
  ["1.98","28.12.2026",["Lager: bei Steinen wird kein Feingehalt (‰) mehr angezeigt oder gespeichert – das Feld gibt es nur noch bei Gold, Altgold usw.; ein versehentlich übernommener Feingehalt (z. B. 750 ‰) wird bei Steinen nicht mehr vom letzten Eintrag übernommen"]],
@@ -490,7 +491,7 @@ async function dec(f,p){const c=await crypto.subtle.decrypt({name:"AES-GCM",iv:u
 /* ---------- Start / Laden / Speichern ---------- */
 $("verS").textContent="Version "+VER;
 function show(on){if(!on&&typeof bkHide==="function")bkHide();if(on&&typeof bkCheck==="function")setTimeout(bkCheck,2500);if(!on){document.body.classList.remove("docked");const dk=$("dock");if(dk)dk.classList.add("hide")}if(!on&&typeof setDesign==="function")setDesign("low");$("start").classList.toggle("hide",on);$("main").classList.toggle("hide",!on)}
-function open(d){ui.savedAt=Date.now();ui.saveSig="";setTimeout(()=>{if(data)ui.saveSig=dSig()},1500);if(typeof txReset==="function")txReset();if(typeof setDesign==="function")setDesign(d&&d.design==="high"?"high":"low");
+function open(d){ui.savedAt=Date.now();setTimeout(()=>{try{fxAuto()}catch(_){}},1300);ui.saveSig="";setTimeout(()=>{if(data)ui.saveSig=dSig()},1500);if(typeof txReset==="function")txReset();if(typeof setDesign==="function")setDesign(d&&d.design==="high"?"high":"low");
  data=Object.assign({people:[],moves:[],stock:[],smoves:[],prods:[],sales:[],rates:{},entries:[],books:[],orders:[],notes:[],cars:[],trips:[],pkgs:[],prefix:{},base:"EUR",ab:{on:true,cash:0,bank:0}},d);
  if(!data.ab)data.ab={on:true,cash:0,bank:0};
  if(!Array.isArray(data.pkSt))data.pkSt=["Wird gerade gemacht","Wartet auf Steine","Wartet auf Gold","Etikett muss gedruckt werden","Gravur fehlt","Qualitätskontrolle","Rückfrage an Werkstatt"];
@@ -958,6 +959,14 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
+🎆 Pusula 2.0 wird gefeiert: vom 30.12. bis 3.1. gibt es beim Öffnen der App ein kurzes Feuerwerk mit Neujahrsgruß; abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ (dort auch „Jetzt abspielen“) ~ 🎆 Celebrating Pusula 2.0: from 30.12. to 3.1. a short firework with a New Year greeting plays when the app opens; can be turned off under Settings → “🎆 New Year effect” (also “Play now” there) ~ 🎆 Pusula 2.0 kutlanıyor: 30.12.–3.1. arası uygulama açılınca yeni yıl tebriğiyle kısa bir havai fişek gösterisi; Ayarlar → „🎆 Yılbaşı efekti“nden kapatılabilir (orada „Şimdi oynat“ da var)
+Guten Rutsch ins #! ~ Happy New Year – welcome #! ~ #’e iyi geçişler!
+Frohes neues Jahr #! ~ Happy New Year #! ~ Mutlu yıllar #!
+Pusula 2.0 ist da 🎉 ~ Pusula 2.0 is here 🎉 ~ Pusula 2.0 burada 🎉
+🎆 Silvester-Effekt ~ 🎆 New Year effect ~ 🎆 Yılbaşı efekti
+Vom 30.12. bis 3.1. gibt es beim Öffnen der App ein kurzes Feuerwerk – zur Feier von Pusula 2.0 und zum neuen Jahr. ~ From 30.12. to 3.1. a short firework plays when you open the app – to celebrate Pusula 2.0 and the new year. ~ 30.12.–3.1. arası uygulamayı açınca kısa bir havai fişek gösterisi – Pusula 2.0 ve yeni yılın şerefine.
+Feuerwerk beim Öffnen zeigen ~ Show firework when opening ~ Açılışta havai fişek göster
+🎆 Jetzt abspielen ~ 🎆 Play now ~ 🎆 Şimdi oynat
 Gold-Umrechnung mit Aufschlag: beim „💱 Saldo umrechnen“ (€/$ ⇄ Gold) gibt es jetzt „Aufschlag je g“ mit Schnellknöpfen ±0 / +1 / +2 / +3 (oder eigener Wert, auch minus) – gerechnet wird mit Goldpreis + Aufschlag, der Aufschlag wird je Person gemerkt; neu bei Bareinzug, Barzahlung, Überweisungen, Gutschrift und Belastung: „🪙 Im Konto direkt als Gold buchen“ – Kasse/Kontobuch bleiben in €, beim Kunden wird der Betrag sofort zum Goldpreis (+ Aufschlag) in Gramm Feingold umgerechnet; im Verlauf als ein Eintrag mit beiden Beträgen, Löschen nimmt alles zurück ~ Gold conversion with surcharge: “💱 Convert balance” (€/$ ⇄ gold) now has “Surcharge per g” with quick buttons ±0 / +1 / +2 / +3 (or your own value, also minus) – it calculates with gold price + surcharge, the surcharge is remembered per person; new for cash in, cash payment, transfers, credit and debit: “🪙 Book directly as gold in the account” – cash/account book stay in €, for the customer the amount is converted right away into grams of fine gold at the gold price (+ surcharge); shown as one entry with both amounts in the history, deleting reverses everything ~ Altın çevirmede ekleme: „💱 Bakiyeyi çevir“ (€/$ ⇄ altın) artık „gram başı ekleme“ içerir, hızlı düğmeler ±0 / +1 / +2 / +3 (veya kendi değerin, eksi de olur) – altın fiyatı + ekleme ile hesaplanır, ekleme kişi başına hatırlanır; nakit tahsilat, nakit ödeme, havaleler, alacak ve borç kaydında yeni: „🪙 Hesaba doğrudan altın olarak işle“ – kasa/hesap defteri € kalır, müşteride tutar hemen altın fiyatı (+ ekleme) ile gram has altına çevrilir; geçmişte iki tutarla tek kayıt, silmek hepsini geri alır
 Aufschlag je g (auf den Goldpreis) ~ Surcharge per g (on the gold price) ~ Gram başı ekleme (altın fiyatına)
 Aufschlag je g ~ Surcharge per g ~ Gram başı ekleme
@@ -4449,6 +4458,27 @@ function mCnt(m){if(m.pcs)return Number(m.pcs);if(m.lab)return 0;if(Array.isArra
 function mNote(m){const n=String(m.note||"");if(n.length<=110||(ui.mx||{})[m.id])return esc(n)+(n.length>110?` <button class="sec sm" data-a="mx" data-id="${m.id}">weniger</button>`:"");
  return esc(n.slice(0,100).replace(/[ ,]+[^ ,]*$/,""))+` … <button class="sec sm" data-a="mx" data-id="${m.id}">alle anzeigen</button>`}
 act.mx=d=>{ui.mx=ui.mx||{};const id=Number(d.id);ui.mx[id]=!ui.mx[id];render()};
+/* 2.01: Silvester-Feuerwerk (30.12.–3.1.), in den Einstellungen abschaltbar */
+function fxWin(d){d=d||new Date();const m=d.getMonth(),t=d.getDate();return (m===11&&t>=30)||(m===0&&t<=3)}
+function fxMsg(){const d=new Date(),y=d.getMonth()===11?d.getFullYear()+1:d.getFullYear();return d.getMonth()===11?["Guten Rutsch ins "+y+"!","Pusula 2.0 ist da 🎉"]:["Frohes neues Jahr "+y+"!","Pusula 2.0 🎉"]}
+function fxAuto(){if(!data||ui.fxDone||data.fx===false||!fxWin())return;try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(_){}ui.fxDone=1;fxPlay(9000)}
+function fxPlay(ms){["fxc","fxb","fxd"].forEach(id=>{const o=document.getElementById(id);if(o)o.remove()});
+ const bg=document.createElement("div");bg.id="fxd";bg.style.cssText="position:fixed;inset:0;z-index:9997;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(30,14,90,.9),rgba(4,2,16,.96));opacity:0;transition:opacity .7s";document.body.appendChild(bg);requestAnimationFrame(()=>bg.style.opacity="1");
+ const c=document.createElement("canvas");c.id="fxc";c.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998";document.body.appendChild(c);
+ const b=document.createElement("div");b.id="fxb";{const M=fxMsg();b.innerHTML=`<div style="font-size:clamp(26px,7.5vw,46px);font-weight:800;letter-spacing:.3px;text-shadow:0 2px 18px rgba(255,200,80,.55)">🎆 ${esc(tx(M[0]))}</div><div style="margin-top:6px;font-size:clamp(15px,4.2vw,22px);font-weight:600;opacity:.9">${esc(tx(M[1]))}</div>`}b.style.cssText="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14%);transform:translateX(-50%);z-index:9999;pointer-events:none;color:#fff;text-align:center;width:max-content;max-width:92vw;transition:opacity .8s";document.body.appendChild(b);
+ const x=c.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);let W=0,H=0;const size=()=>{W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener("resize",size);
+ const COL=["#ffd54a","#ff6b6b","#7cf5ff","#b388ff","#69f0ae","#ff9ef5","#ffffff","#ffb74d"],P=[],R=[];let t0=performance.now(),last=t0,nextL=0,stop=false;
+ const launch=()=>{R.push({x:W*(0.15+Math.random()*0.7),y:H+5,vx:(Math.random()-.5)*1.2,vy:-(H*0.011+Math.random()*H*0.004),ty:H*(0.15+Math.random()*0.35),c:COL[Math.random()*COL.length|0]})};
+ const burst=(r)=>{const n=90+(Math.random()*50|0),c2=Math.random()<.35?COL[Math.random()*COL.length|0]:r.c,sp=(3.2+Math.random()*2.6)*Math.min(1.5,Math.max(.8,W/500));for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.1,v=sp*(0.55+Math.random()*0.6);P.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:0.010+Math.random()*0.012,c:i%3?r.c:c2})}};
+ const step=now=>{if(stop)return;const dt=Math.min(3,(now-last)/16.7);last=now;const el=now-t0;
+  x.globalCompositeOperation="destination-out";x.fillStyle="rgba(0,0,0,.22)";x.fillRect(0,0,W,H);x.globalCompositeOperation="source-over";
+  if(el<ms-1800&&now>nextL){launch();if(Math.random()<.35)launch();nextL=now+300+Math.random()*450}
+  for(let i=R.length-1;i>=0;i--){const r=R[i];r.x+=r.vx*dt;r.y+=r.vy*dt;r.vy+=0.06*dt;x.fillStyle=r.c;x.beginPath();x.arc(r.x,r.y,2.2,0,6.283);x.fill();if(r.y<=r.ty||r.vy>=0){burst(r);R.splice(i,1)}}
+  for(let i=P.length-1;i>=0;i--){const p=P[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=0.035*dt;p.vx*=0.985;p.vy*=0.985;p.l-=p.d*dt;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2,0,6.283);x.fill()}x.globalAlpha=1;
+  if(el>ms-1200){b.style.opacity="0";bg.style.opacity="0"}
+  if(el>ms&&!P.length&&!R.length){stop=true;removeEventListener("resize",size);c.remove();b.remove();bg.remove();return}requestAnimationFrame(step)};
+ requestAnimationFrame(step)}
+function fxSet(){return `<div class="card"><b>🎆 Silvester-Effekt</b><p class="mu" style="margin:4px 0 8px">Vom 30.12. bis 3.1. gibt es beim Öffnen der App ein kurzes Feuerwerk – zur Feier von Pusula 2.0 und zum neuen Jahr.</p>${CB("data.fx",data.fx!==false,"Feuerwerk beim Öffnen zeigen",'data-r="1"')}<button class="sec sm" data-a="fxnow" style="margin-top:6px">🎆 Jetzt abspielen</button></div>`}
 /* 2.00: Goldpreis-Aufschlag (+1/+2 …) und Geld direkt in Gold */
 const GADD=[["0","±0"],["1","+1"],["2","+2"],["3","+3"]];
 const gAddN=v=>parse(String(v===undefined||v===null?"0":v).replace("+",""))||0;
@@ -4486,6 +4516,7 @@ function wxInfo(){const w=ui.wx;if(!w)return"";const b=balOf(w.pid),s=(v,u)=>v>0
 function uWx(){wxCalc();setV("ui.wx.b",ui.wx.b);const e=$("wxi");if(e)e.textContent=tx(wxInfo())}
 act.wxo=()=>{const b=balOf(ui.pid),from=Math.abs(b.EUR||0)>1e-9?"EUR":"USD";ui.wx=wxDef(ui.pid,from);wxCalc();render()};
 act.wxx=()=>{ui.wx=null;render()};
+act.fxnow=()=>fxPlay(8000);
 act.wxadd=d=>{const w=ui.wx;if(!w)return;w.add=d.v;w.bm=0;wxCalc();render()};
 act.gxadd=d=>{const f=ui.kf;if(!f)return;f.gadd=d.v;render()};
 act.wxround=d=>{const w=ui.wx;if(!w)return;const s=parse(d.v);if(!s){w.bm=0;wxCalc()}else{const v=parse(w.b);if(v>0){w.b=String(Math.round(Math.ceil(v/s-1e-9)*s*1000)/1000).replace(".",",");w.bm=1}}setV("ui.wx.b",w.b)};
@@ -5655,6 +5686,7 @@ function rSet0(){
  <p style="margin:0 0 8px">${(data.bk||{}).last?"Letztes Backup: <b>"+dt((data.bk||{}).last.slice(0,10))+"</b>"+(bkOver()>0?` <span class="out">· seit ${bkOver()} Tag(en) überfällig</span>`:` <span class="in">· nächstes fällig am ${dt(bkDue().toISOString().slice(0,10))}</span>`):'<span class="out">Noch kein Backup gemacht</span>'}</p>
  <button data-a="backup">🗄️ Backup jetzt speichern</button></div>
  <div class="card"><b>⏰ Speicher-Erinnerung</b><p class="mu" style="margin:4px 0 8px">Warnt oben, wenn so lange nicht gespeichert wurde. „Später“ erinnert in 15 Minuten wieder.</p>${S("data.remind",String(remMin()),[["0","Aus"],["30","nach 30 Minuten"],["60","nach 1 Stunde"],["90","nach 1,5 Stunden"],["120","nach 2 Stunden"]])}${nfySet()}</div>
+ ${fxSet()}
  <div class="card"><b>Sprache</b><div class="row" style="margin:8px 0 0">${LANGS.map(([c,f,n])=>`<button class="${lang===c?"":"sec"}" data-a="lang" data-v="${c}">${f} ${n}</button>`).join("")}</div></div>
  ${udSet()}
  ${ctpSet()}
