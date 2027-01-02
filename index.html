@@ -232,8 +232,9 @@ if(SHELL){document.documentElement.classList.add("shell");let maxH=window.innerH
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(fix,120)})}
 </script>
 <script>
-const VER="2.02";
+const VER="2.03";
 const HIST=[
+ ["2.03","02.01.2027",["Übersetzung überarbeitet (Englisch und Türkisch): rund 200 fehlende oder nur halb übersetzte Texte ergänzt – u. a. Import & Abgleich, Werkstatt-Pakete, Gold-Buchungen mit Arbeit, Etiketten/Zebra, Fahrtenbuch, Bestellungen, Backup, Statistik und Hinweise; Texte mit Namen (z. B. „Zahlung an Alfred“, Kontobuch-Namen) werden jetzt ebenfalls übersetzt; „Seit 2 Std 5 Min nicht gespeichert“ jetzt vollständig übersetzt"]],
  ["2.02","30.12.2026",["🎆 Feuerwerk jetzt auch dauerhaft im Hintergrund: vom 30.12. bis 2.1. steigen hinter den Karten ständig Raketen auf, die App bleibt dabei voll bedienbar; einzeln abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ → „Feuerwerk im Hintergrund“; Zeitraum der Begrüßungs-Show ebenfalls bis 2.1."]],
  ["2.01","30.12.2026",["🎆 Pusula 2.0 wird gefeiert: vom 30.12. bis 3.1. gibt es beim Öffnen der App ein kurzes Feuerwerk mit Neujahrsgruß; abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ (dort auch „Jetzt abspielen“)"]],
  ["2.00","30.12.2026",["Gold-Umrechnung mit Aufschlag: beim „💱 Saldo umrechnen“ (€/$ ⇄ Gold) gibt es jetzt „Aufschlag je g“ mit Schnellknöpfen ±0 / +1 / +2 / +3 (oder eigener Wert, auch minus) – gerechnet wird mit Goldpreis + Aufschlag, der Aufschlag wird je Person gemerkt; neu bei Bareinzug, Barzahlung, Überweisungen, Gutschrift und Belastung: „🪙 Im Konto direkt als Gold buchen“ – Kasse/Kontobuch bleiben in €, beim Kunden wird der Betrag sofort zum Goldpreis (+ Aufschlag) in Gramm Feingold umgerechnet; im Verlauf als ein Eintrag mit beiden Beträgen, Löschen nimmt alles zurück"]],
@@ -568,7 +569,7 @@ function remHide(){const e=document.getElementById("rembar");if(e)e.remove()}
 function remCheck(force){try{if(!data||!data.user||!ui.savedAt||$("main").classList.contains("hide"))return remHide();const m=remMin();if(!m&&!force)return remHide();const age=(Date.now()-ui.savedAt)/60000;if((age<m&&!force)||document.getElementById("rembar"))return;if(force&&!isDirty())return;
  const d=document.createElement("div");d.id="rembar";d.style.cssText="position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 8px);z-index:60;background:#b45309;color:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:620px;margin:0 auto";
  const t=Math.round(age),txt=t>=60?(Math.floor(t/60)+" Std"+(t%60?" "+(t%60)+" Min":"")):t+" Min";
- d.innerHTML=`<b style="flex:1;min-width:180px">⚠️ ${t<1?esc(tx("Noch nicht gespeichert")):esc(tx("Seit"))+" "+txt+" "+esc(tx("nicht gespeichert"))}</b><button data-a="savekeep" style="width:auto;background:#fff;color:#b45309">💾 ${esc(tx("Jetzt speichern"))}</button><button class="sec" data-a="remlater" style="width:auto">${esc(tx("Später"))}</button>${nfyCan()&&Notification.permission==="default"?`<button class="sec" data-a="nfyask" style="width:auto;color:#fff;border-color:#fff">🔔 ${esc(tx("Auch im Hintergrund erinnern"))}</button>`:""}`;document.body.appendChild(d)}catch(_){}}
+ d.innerHTML=`<b style="flex:1;min-width:180px">⚠️ ${t<1?esc(tx("Noch nicht gespeichert")):esc(tx("Seit"))+" "+esc(tx(txt))+" "+esc(tx("nicht gespeichert"))}</b><button data-a="savekeep" style="width:auto;background:#fff;color:#b45309">💾 ${esc(tx("Jetzt speichern"))}</button><button class="sec" data-a="remlater" style="width:auto">${esc(tx("Später"))}</button>${nfyCan()&&Notification.permission==="default"?`<button class="sec" data-a="nfyask" style="width:auto;color:#fff;border-color:#fff">🔔 ${esc(tx("Auch im Hintergrund erinnern"))}</button>`:""}`;document.body.appendChild(d)}catch(_){}}
 /* 1.99: Erinnerung, wenn die App mit ungespeicherten Änderungen in den Hintergrund geht */
 function dSig(){try{const s=JSON.stringify(data,(k,v)=>k==="rates"?undefined:v);let h=2166136261;for(let i=0;i<s.length;i+=3)h=Math.imul(h^s.charCodeAt(i),16777619);return s.length+":"+(h>>>0)}catch(_){return""}}
 const isDirty=()=>!!(data&&data.user&&ui.saveSig&&dSig()!==ui.saveSig);
@@ -961,8 +962,254 @@ Erste Version: Einnahmen und Ausgaben, Kategorien, Monatsübersicht ~ First vers
 Speichern und Laden als Datei pro Benutzer ~ Save and load as one file per user ~ Kullanıcı başına bir dosya olarak kaydet ve yükle`;
 const DYT=`Zuletzt eingegeben: ~ Last entered: ~ Son giriş:
 Letzte Buchung: ~ Last posting: ~ Son kayıt:
-🎆 Feuerwerk jetzt auch dauerhaft im Hintergrund: vom #.#. bis #.#. steigen hinter den Karten ständig Raketen auf, die App bleibt dabei voll bedienbar; einzeln abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ → „Feuerwerk im Hintergrund“; Zeitraum der Begrüßungs-Show ebenfalls bis #.#. ~ 🎆 Fireworks now also run permanently in the background: from #.#. to #.#. rockets keep rising behind the cards while the app stays fully usable; can be turned off separately under Settings → “🎆 New Year effect” → “Fireworks in the background”; the greeting show now also runs until #.#. ~ 🎆 Havai fişekler artık arka planda da sürekli: #.#.–#.#. arası kartların arkasında sürekli roketler yükseliyor, uygulama tamamen kullanılabilir kalıyor; Ayarlar → „🎆 Yılbaşı efekti“ → „Arka planda havai fişek“ ile ayrıca kapatılabilir; karşılama gösterisi de #.#. tarihine kadar
-Vom #.#. bis #.#. läuft im Hintergrund ein Feuerwerk, und beim Öffnen gibt es eine kurze Show mit Neujahrsgruß – zur Feier von Pusula 2.0 und zum neuen Jahr. ~ From #.#. to #.#. fireworks run in the background, and a short show with a New Year greeting plays when you open the app – to celebrate Pusula 2.0 and the new year. ~ #.#.–#.#. arası arka planda havai fişek gösterisi var, uygulamayı açınca da yeni yıl tebriğiyle kısa bir gösteri – Pusula 2.0 ve yeni yılın şerefine.
+Übersetzung überarbeitet (Englisch und Türkisch): rund 200 fehlende oder nur halb übersetzte Texte ergänzt – u. a. Import & Abgleich, Werkstatt-Pakete, Gold-Buchungen mit Arbeit, Etiketten/Zebra, Fahrtenbuch, Bestellungen, Backup, Statistik und Hinweise; Texte mit Namen (z. B. „Zahlung an Alfred“, Kontobuch-Namen) werden jetzt ebenfalls übersetzt; „Seit 2 Std 5 Min nicht gespeichert“ jetzt vollständig übersetzt ~ Translation reworked (English and Turkish): about 200 missing or only half-translated texts added – incl. import & compare, workshop packages, gold postings with work, labels/Zebra, logbook, orders, backup, statistics and hints; texts containing names (e.g. “Payment to Alfred”, ledger names) are now translated too; “Not saved for 2 h 5 min” now fully translated ~ Çeviri yenilendi (İngilizce ve Türkçe): yaklaşık 200 eksik veya yarım çevrilmiş metin tamamlandı – içe aktarma ve karşılaştırma, atölye paketleri, işlemli altın kayıtları, etiketler/Zebra, yol defteri, siparişler, yedekleme, istatistik ve ipuçları dahil; isim içeren metinler de (örn. „Ödenen: Alfred“, defter adları) artık çevriliyor; „2 sa 5 dk’dır kaydedilmedi“ artık tamamen çevrili
+🎆 Feuerwerk jetzt auch dauerhaft im Hintergrund: vom 30.12. bis 2.1. steigen hinter den Karten ständig Raketen auf, die App bleibt dabei voll bedienbar; einzeln abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ → „Feuerwerk im Hintergrund“; Zeitraum der Begrüßungs-Show ebenfalls bis 2.1. ~ 🎆 Fireworks now also run permanently in the background: from 30.12. to 2.1. rockets keep rising behind the cards while the app stays fully usable; can be turned off separately under Settings → “🎆 New Year effect” → “Fireworks in the background”; the greeting show now also runs until 2.1. ~ 🎆 Havai fişekler artık arka planda da sürekli: 30.12.–2.1. arası kartların arkasında sürekli roketler yükseliyor, uygulama tamamen kullanılabilir kalıyor; Ayarlar → „🎆 Yılbaşı efekti“ → „Arka planda havai fişek“ ile ayrıca kapatılabilir; karşılama gösterisi de 2.1. tarihine kadar
+Vom 30.12. bis 2.1. läuft im Hintergrund ein Feuerwerk, und beim Öffnen gibt es eine kurze Show mit Neujahrsgruß – zur Feier von Pusula 2.0 und zum neuen Jahr. ~ From 30.12. to 2.1. fireworks run in the background, and a short show with a New Year greeting plays when you open the app – to celebrate Pusula 2.0 and the new year. ~ 30.12.–2.1. arası arka planda havai fişek gösterisi var, uygulamayı açınca da yeni yıl tebriğiyle kısa bir gösteri – Pusula 2.0 ve yeni yılın şerefine.
+# Std # Min ~ # h # min ~ # sa # dk
+# Std ~ # h ~ # sa
+# Min ~ # min ~ # dk
+letzter Kurs vom # ~ last rate from # ~ son kur: #
+zuletzt eingegeben # ~ last entered # ~ son giriş: #
+Gold Kauf €/g ~ Gold buy €/g ~ Altın alış €/g
+Gold Kauf $/g ~ Gold buy $/g ~ Altın alış $/g
+Gold Verkauf €/g ~ Gold sell €/g ~ Altın satış €/g
+Gold Verkauf $/g ~ Gold sell $/g ~ Altın satış $/g
+Kosten rechnen mit dem Verkaufskurs. Der Abruf füllt Kauf und Verkauf mit demselben Referenzkurs (Spot, nicht Kitco); danach kannst du Auf- und Abschläge von Hand eintragen. Nicht für verbindliche Abrechnung. „Abgleich“ wird bei jedem Abruf zum Goldkurs addiert, z. B. +0,40, wenn dein Vergleichskurs höher liegt. ~ Costs are calculated with the selling rate. Fetching fills buy and sell with the same reference rate (spot, not Kitco); afterwards you can enter surcharges and discounts by hand. Not for binding settlements. “Adjustment” is added to the gold rate on every fetch, e.g. +0,40 if your comparison rate is higher. ~ Maliyetler satış kuruyla hesaplanır. Sorgulama alış ve satışı aynı referans kurla doldurur (spot, Kitco değil); sonra artı/eksi farkları elle girebilirsin. Bağlayıcı hesaplaşma için değildir. „Ayar“ her sorgulamada altın kuruna eklenir, örn. +0,40, karşılaştırma kurun daha yüksekse.
+Zahlung an # ~ Payment to # ~ Ödenen: #
+Zahlung von # ~ Payment from # ~ Alınan ödeme: #
+Wirklich ab # auf 0 stellen? ~ Really reset to 0 from #? ~ # tarihinden itibaren gerçekten sıfırlansın mı?
++# # zu bekommen ~ +# # to receive ~ +# # alınacak
+−# # zu zahlen ~ −# # to pay ~ −# # ödenecek
+Gesamt umgerechnet in #: Saldo ≈ # (Kurs am Buchungstag) ~ Total converted to #: balance ≈ # (rate on the posting date) ~ Toplam (# cinsinden): bakiye ≈ # (kayıt günündeki kur)
+# · heute ~ # · today ~ # · bugün
+#× Gelb + #× Weiß ~ #× yellow + #× white ~ #× sarı + #× beyaz
+Gelb: # · Weiß: # ~ Yellow: # · White: # ~ Sarı: # · Beyaz: #
+Gelb # · Weiß # ~ Yellow # · White # ~ Sarı # · Beyaz #
+Gelb ~ Yellow ~ Sarı
+Zugeordnet ~ Assigned ~ Atandı
+zugeordnet ~ assigned ~ atandı
+# – noch # Stück offen ~ # – # pcs still open ~ # – # adet hâlâ açık
+noch # offen ~ # still open ~ # hâlâ açık
+noch offen ~ still open ~ hâlâ açık
+geliefert ~ delivered ~ teslim edildi
+Geliefert ~ Delivered ~ Teslim edildi
+Geliefert # von # ~ Delivered # of # ~ Teslim: # / #
+vollständig ~ complete ~ tamamlandı
+📎 # Anhang ~ 📎 # attachment ~ 📎 # ek
+📎 # Anhänge ~ 📎 # attachments ~ 📎 # ek
+Anhang ~ Attachment ~ Ek
+Anhänge ~ Attachments ~ Ekler
+verkauft ~ sold ~ satıldı
+Erledigt am # ~ Done on # ~ Tamamlandı: #
+# abgegeben ✓ ~ # handed over ✓ ~ # teslim edildi ✓
+bis # ct ~ up to # ct ~ # ct'e kadar
+Kauf ~ Purchase ~ Alış
+# erledigt ~ # done ~ # tamamlandı
+erledigt ~ done ~ tamamlandı
+KARTE·# ~ CARD·# ~ KART·#
+verkauft in # an # ~ sold in # to # ~ satıldı: # → #
+verkauft in # ~ sold in # ~ satıldı: #
+verkauft an # am # ~ sold to # on # ~ satıldı → # · #
+verkauft an # ~ sold to # ~ satıldı → #
+verkauft am # ~ sold on # ~ satıldı: #
+im Lager (fertig) ~ in stock (finished) ~ stokta (hazır)
+Zertifikatsnummer ~ Certificate number ~ Sertifika numarası
+Warennummer ~ Item number ~ Ürün numarası
+Karat: Datei # / App # ~ Carat: file # / app # ~ Karat: dosya # / uygulama #
+Karat: Datei # / App – ~ Carat: file # / app – ~ Karat: dosya # / uygulama –
+#: Datei # / App # ~ #: file # / app # ~ #: dosya # / uygulama #
+Gold: Datei # / App # ~ Gold: file # / app # ~ Altın: dosya # / uygulama #
+VK: Datei # / App # ~ SP: file # / app # ~ SF: dosya # / uygulama #
+Ware existiert ~ Item exists ~ Ürün var
+aber nicht in # ~ but not in # ~ ama şurada değil: #
+Ware existiert, aber nicht in # ~ Item exists, but not in # ~ Ürün var ama şurada değil: #
+nicht im System ~ not in the system ~ sistemde yok
+in der App schon verkauft ~ already sold in the app ~ uygulamada zaten satılmış
+in der App schon verkauft an # ~ already sold in the app to # ~ uygulamada zaten satılmış → #
+WhatsApp an # ~ WhatsApp to # ~ WhatsApp → #
+Spalte # ~ Column # ~ Sütun #
+# Zeilen gefunden. Ordne die Spalten zu – die App merkt sich die Zuordnung für das nächste Mal. ~ # rows found. Assign the columns – the app remembers the mapping for next time. ~ # satır bulundu. Sütunları eşleştir – uygulama eşleştirmeyi bir dahaki sefere hatırlar.
+⚠️ Bitte die Spalte ~ ⚠️ Please assign the column ~ ⚠️ Lütfen
+✅ Gleich ~ ✅ Same ~ ✅ Aynı
+≠ Abweichend ~ ≠ Different ~ ≠ Farklı
+🆕 Nur in Datei ~ 🆕 Only in file ~ 🆕 Sadece dosyada
+❓ Nur in App ~ ❓ Only in app ~ ❓ Sadece uygulamada
+Diese stehen in der Datei, aber nicht in der App. Anhaken und hinzufügen: ~ These are in the file but not in the app. Tick and add: ~ Bunlar dosyada var ama uygulamada yok. İşaretle ve ekle:
+➕ # hinzufügen ~ ➕ Add # ~ ➕ # ekle
+Neue Waren werden als „Fertig (Lager)“ mit den Werten aus der Datei angelegt; Gold, Steine und Kosten kannst du danach in der Ware ergänzen. ~ New items are created as “Finished (stock)” with the values from the file; you can add gold, stones and costs in the item afterwards. ~ Yeni ürünler dosyadaki değerlerle „Hazır (stok)“ olarak oluşturulur; altın, taş ve maliyetleri sonra üründe tamamlayabilirsin.
+# Zeilen gelesen ~ # rows read ~ # satır okundu
+Zuordnung von letztem Mal übernommen ~ mapping from last time applied ~ geçen seferki eşleştirme uygulandı
+Import ~ Import ~ İçe aktarma
+schuldet mir # ~ owes me # ~ bana borçlu: #
+ich schulde # ~ I owe # ~ borcum: #
+er schuldet # ~ he owes # ~ borçlu: #
+er schuldet mir ~ he owes me ~ bana borçlu
+ich schulde ~ I owe ~ borçluyum
+# Verkäufe ~ # sales ~ # satış
+zuletzt # ~ last # ~ son: #
+# offene Bestellungen ~ # open orders ~ # açık sipariş
+fertig im Lager ~ finished, in stock ~ hazır, stokta
+# Treffer ~ # results ~ # sonuç
+Bearbeiten ~ Edit ~ Düzenle
+Datei ~ File ~ Dosya
+Zuletzt geändert: # # ~ Last changed: # # ~ Son değişiklik: # #
+Anhang hinzugefügt ~ Attachment added ~ Ek eklendi
+mit „Speichern“ übernehmen ~ apply with “Save” ~ „Kaydet“ ile uygula
+Größe # ~ Size # ~ Ölçü #
+Gravur: # ~ Engraving: # ~ Gravür: #
+Kunde laut Dokument: # ~ Customer per document: # ~ Belgeye göre müşteri: #
+# Positionen eingetragen ~ # positions entered ~ # kalem girildi
+# Position eingetragen ~ # position entered ~ # kalem girildi
+Wird im Kontobuch „#“ als Ausgabe gebucht. ~ Booked as an expense in the ledger “#”. ~ „#“ defterine gider olarak kaydedilir.
+Preis pro Liter ~ Price per litre ~ Litre fiyatı
+Preis pro kWh ~ Price per kWh ~ kWh fiyatı
+Liter ~ Litres ~ Litre
+Liter/kWh ~ Litres/kWh ~ Litre/kWh
+Route ~ Route ~ Rota
+Zweck ~ Purpose ~ Amaç
+Apple Karten ~ Apple Maps ~ Apple Haritalar
+Stand: # ~ Status: # ~ Durum: #
++ # Waren hinzufügen ~ + Add # items ~ + # ürün ekle
++ Bereich hinzufügen ~ + Add range ~ + Aralık ekle
+zurück # ~ back # ~ geri: #
+abholbereit seit # ~ ready for pickup since # ~ teslime hazır: #
+Paket # ist für ~ Package # is for ~ Paket # şunun için:
+Aus Paket # entfernt ~ Removed from package # ~ Paket #'den çıkarıldı
+Paket # gespeichert ~ Package # saved ~ Paket # kaydedildi
+✓ # erledigt ~ ✓ # done ~ ✓ # tamamlandı
+Verkauf mit Barcode für # vorbereitet ~ Barcode sale for # prepared ~ Barkodlu satış hazırlandı: #
+Betrag prüfen und Buchen ~ check the amount and post ~ tutarı kontrol et ve kaydet
+Paket ~ Package ~ Paket
+Teil ~ Part ~ Parça
+Notiz Teil ~ Part note ~ Parça notu
+Zwischenschritt ~ Intermediate step ~ Ara adım
+Abholbereit seit ~ Ready for pickup since ~ Teslime hazır (tarih)
+Zurück am ~ Back on ~ Geri geliş tarihi
+Einheit auf # stellen = umrechnen, danach Betrag frei anpassen ~ set unit to # = convert, then adjust the amount freely ~ birimi # yap = çevir, sonra tutarı serbestçe ayarla
+gespeichert für diese Person ~ saved for this person ~ bu kişi için kaydedildi
+gespeichert für alle ~ saved for everyone ~ herkes için kaydedildi
+jetzt # ~ now # ~ şimdi #
+jetzt # # ~ now # # ~ şimdi # #
+danach # ~ then # ~ sonra #
+danach # # ~ then # # ~ sonra # #
+keine passende Lagerkarte ~ no matching stock card ~ uygun depo kartı yok
+wird nicht eingelagert ~ not put into stock ~ stoka alınmaz
+Zusammen: # g Feingold + Arbeit # # ~ Together: # g fine gold + work # # ~ Toplam: # g saf altın + işlem # #
+Zusammen: # g Feingold + Arbeit # ~ Together: # g fine gold + work # ~ Toplam: # g saf altın + işlem #
+Zusammen: # g + # g = # g Feingold ~ Together: # g + # g = # g fine gold ~ Toplam: # g + # g = # g saf altın
+≈ # # gesamt ~ ≈ # # total ~ ≈ # # toplam
+Arbeit: # (zu # g #) ~ Work: # (for # g #) ~ İşlem: # (# g # için)
+Arbeit: # (zu # g Gold) ~ Work: # (for # g gold) ~ İşlem: # (# g altın için)
+Arbeit: # (zu Paket # g) ~ Work: # (for package # g) ~ İşlem: # (paket # g için)
+Arbeit: # (zu # × #) ~ Work: # (for # × #) ~ İşlem: # (# × # için)
+# = # g → von Hand # g ~ # = # g → by hand # g ~ # = # g → elle # g
+bleibt als Guthaben ~ stays as credit ~ alacak olarak kalır
+bleibt offen ~ stays open ~ açık kalır
+mehr genommen ~ took more ~ fazla alındı
+Paket: # = # g Feingold ~ Package: # = # g fine gold ~ Paket: # = # g saf altın
+Dafür genommen: # = # g Feingold ~ Taken in return: # = # g fine gold ~ Karşılığında alınan: # = # g saf altın
+Gold-Paket ~ Gold package ~ Altın paketi
+Paket gebucht: # g Feingold ~ Package booked: # g fine gold ~ Paket kaydedildi: # g saf altın
+genommen # g ~ taken # g ~ alınan # g
+Feinheit ‰ ~ Fineness ‰ ~ Milyem ‰
+je # g ~ each # g ~ tanesi # g
+# g Feingold ~ # g fine gold ~ # g saf altın
+# Stück = # g ~ # pcs = # g ~ # adet = # g
+= # g = # g Feingold ~ = # g = # g fine gold ~ = # g = # g saf altın
+# Lagersteine ~ # stock stones ~ # stok taşı
+# Lagerstein ~ # stock stone ~ # stok taşı
+Herkunft ~ Origin ~ Köken
+= # # für diesen Stein (# ct × # #) ~ = # # for this stone (# ct × # #) ~ = # # bu taş için (# ct × # #)
+Preis je ct # # für Steine aus diesem Posten ~ Price per ct # # for stones from this lot ~ Bu partideki taşlar için ct fiyatı # #
+Gesamtgewicht # g ~ Total weight # g ~ Toplam ağırlık # g
+Kurs (# # = … #) ~ Rate (# # = … #) ~ Kur (# # = … #)
+Goldpreis # # = # #/g ~ Gold price # # = # #/g ~ Altın fiyatı # # = # #/g
+Jetzt: # ~ Now: # ~ Şimdi: #
+# → # (Kurs #) ~ # → # (rate #) ~ # → # (kur #)
+Kurs # ~ rate # ~ kur #
+Umgerechnet: # ~ Converted: # ~ Çevrildi: #
+Verbaut in # ~ Set in # ~ Takıldığı ürün: #
+IGI-Link: ~ IGI link: ~ IGI bağlantısı:
+Name „#“ gibt es #× im Lager ~ Name “#” exists #× in stock ~ „#“ adı stokta #× var
+# Stein mit Ø-Preis # #/ct ~ # stone at avg. price # #/ct ~ # taş, Ø fiyat # #/ct
+# Steine mit Ø-Preis # #/ct ~ # stones at avg. price # #/ct ~ # taş, Ø fiyat # #/ct
+# Ware aktualisiert ~ # item updated ~ # ürün güncellendi
+# Waren aktualisiert ~ # items updated ~ # ürün güncellendi
+🖨️ # Etiketten drucken ~ 🖨️ Print # labels ~ 🖨️ # etiket yazdır
+Alle # drucken ~ Print all # ~ Tümünü yazdır (#)
+🖨️ Bereich drucken ~ 🖨️ Print range ~ 🖨️ Aralığı yazdır
+Etikett drucken ~ Print label ~ Etiket yazdır
+Kopie # ~ Copy # ~ Kopya #
+Nummer prüfen ~ check the number ~ numarayı kontrol et
+Hauptstein neu wählen ~ choose the main stone again ~ ana taşı yeniden seç
+dann Speichern ~ then save ~ sonra kaydet
+jetzt: # g ~ now: # g ~ şimdi: # g
+Hauptstein # ct ~ Main stone # ct ~ Ana taş # ct
+Automatisch hinzugefügt: # ~ Added automatically: # ~ Otomatik eklendi: #
+Nicht vergessen ~ Don't forget ~ Unutma
+automatisch hinzugefügt: # ~ added automatically: # ~ otomatik eklendi: #
+Stein # steckt schon in # ~ Stone # is already in # ~ Taş # zaten şurada: #
+Arbeitsschritt ~ Work step ~ İşlem adımı
+Fein # ‰ ~ Fine # ‰ ~ Milyem # ‰
+Feingold # g × # # ~ Fine gold # g × # # ~ Saf altın # g × # #
+Feingold # g ~ Fine gold # g ~ Saf altın # g
+je g # # ~ per g # # ~ g başına # #
+Festpreis Feingold ~ fixed price fine gold ~ saf altın sabit fiyat
+ohne Goldkurs ~ without gold rate ~ altın kuru olmadan
+Summe # # ~ Total # # ~ Toplam # #
+# je Stein ~ # per stone ~ taş başına #
+je Stein ~ per stone ~ taş başına
+Gewicht nach # ~ Weight after # ~ # sonrası ağırlık
+Verlust # g abgezogen ~ loss # g deducted ~ # g fire düşüldü
+aus Ausgang/Eingang der Arbeitsschritte ~ from output/input of the work steps ~ işlem adımlarının çıkış/girişinden
+Gold # g ~ Gold # g ~ Altın # g
+Steine # g ~ Stones # g ~ Taşlar # g
+Gesamt # g ~ Total # g ~ Toplam # g
+Verlust # g ~ Loss # g ~ Fire # g
+Endgewicht # g ~ Final weight # g ~ Son ağırlık # g
+Alle Beträge in #, umgerechnet zum aktuellen Kurs. Einnahmen = Verkäufe (mit/ohne Barcode). Ausgaben = Wareneinsatz der verkauften Waren + Kosten (Kontobuch-Ausgaben, KB/KU). Schuldenzahlungen zählen nicht. ~ All amounts in #, converted at the current rate. Income = sales (with/without barcode). Expenses = cost of goods of the sold items + costs (ledger expenses, KB/KU). Debt payments do not count. ~ Tüm tutarlar # cinsinden, güncel kurla çevrilmiş. Gelir = satışlar (barkodlu/barkodsuz). Gider = satılan ürünlerin mal bedeli + masraflar (defter giderleri, KB/KU). Borç ödemeleri sayılmaz.
+Verkaufsbuch ~ Sales book ~ Satış defteri
+Karat je Stein ~ Carat per stone ~ Taş başına karat
+Buchungen ~ Postings ~ Kayıtlar
+Ich gebe ~ I give ~ Veriyorum
+Ich erhalte ~ I receive ~ Alıyorum
+Kategorie ~ Category ~ Kategori
+Türkei ~ Turkey ~ Türkiye
+z. B. Yılmaz Kuyumculuk ~ e.g. Yılmaz Kuyumculuk ~ örn. Yılmaz Kuyumculuk
+Leer lassen = gespeicherter Name („#“). Hier kannst du einen anderen Namen und eine Anschrift nur für dieses Dokument eintragen – gespeichert wird nichts. ~ Leave empty = saved name (“#”). Here you can enter a different name and address just for this document – nothing is saved. ~ Boş bırak = kayıtlı ad („#“). Burada sadece bu belge için başka bir ad ve adres girebilirsin – hiçbir şey kaydedilmez.
+Vorschau = Hilfe: gedruckt werden nur Texte und Foto. Druckt direkt ohne Fenster (Zebra-Druck muss laufen). Verschiebung und D1-Seitensteine: ⚙️ Einstellungen → Zertifikatskarte. ~ Preview = guide: only texts and photo are printed. Prints directly without a window (Zebra printing must be running). Offset and D1 side stones: ⚙️ Settings → Certificate card. ~ Önizleme = yardım: sadece yazılar ve fotoğraf basılır. Pencere olmadan doğrudan basar (Zebra yazdırma çalışıyor olmalı). Kaydırma ve D1 yan taşlar: ⚙️ Ayarlar → Sertifika kartı.
+# Etiketten als Zebra-Datei gespeichert ~ # labels saved as Zebra file ~ # etiket Zebra dosyası olarak kaydedildi
+# Etikett als Zebra-Datei gespeichert ~ # label saved as Zebra file ~ # etiket Zebra dosyası olarak kaydedildi
+# Etiketten → Zebra ~ # labels → Zebra ~ # etiket → Zebra
+# Etikett → Zebra ~ # label → Zebra ~ # etiket → Zebra
+# Etiketten gedruckt auf # ~ # labels printed on # ~ # etiket yazdırıldı: #
+# Etikett gedruckt auf # ~ # label printed on # ~ # etiket yazdırıldı: #
+Verbunden: # ~ Connected: # ~ Bağlandı: #
+Drucker ~ Printer ~ Yazıcı
+Ohne Druckfenster: Update-ZIP entpacken und einmal ~ Without print dialog: unzip the update ZIP and once ~ Yazdırma penceresi olmadan: güncelleme ZIP'ini aç ve bir kez
+doppelklicken – es findet den Zebra selbst, startet ab dann mit Windows und druckt jedes Etikett aus der App sofort. Anleitung: ZEBRA-EINRICHTUNG.txt im Update-Paket. ~ double-click it – it finds the Zebra by itself, from then on starts with Windows and prints every label from the app immediately. Guide: ZEBRA-EINRICHTUNG.txt in the update package. ~ çift tıkla – Zebra'yı kendisi bulur, bundan sonra Windows ile başlar ve uygulamadaki her etiketi hemen yazdırır. Kılavuz: güncelleme paketindeki ZEBRA-EINRICHTUNG.txt.
+🗄️ Backup gespeichert: # ~ 🗄️ Backup saved: # ~ 🗄️ Yedek kaydedildi: #
+# – weg? ~ # – remove? ~ # – kaldırılsın mı?
+Speichert eine zusätzliche Sicherheitskopie als eigene Datei „#-BACKUP.json“ (gleich verschlüsselt). Die App erinnert, wenn das letzte Backup zu lange her ist – danach alle # Stunden erneut. ~ Saves an additional backup copy as a separate file “#-BACKUP.json” (encrypted the same way). The app reminds you when the last backup is too long ago – then again every # hours. ~ Ek bir yedek kopyayı ayrı bir dosya olarak kaydeder: „#-BACKUP.json“ (aynı şekilde şifreli). Son yedek çok eskiyse uygulama hatırlatır – sonra her # saatte bir tekrar.
+seit # Tag(en) überfällig ~ overdue for # day(s) ~ # gündür gecikmiş
+nächstes fällig am # ~ next due on # ~ sonraki: #
+zuordnen. ~ . ~ sütununu eşleştir.
+Einheit auf # stellen = umrechnen ~ set unit to # = convert ~ birimi # yap = çevir
+danach Betrag frei anpassen ~ then adjust the amount freely ~ sonra tutarı serbestçe ayarla
+gerechnet mit # ‰ ~ calculated with # ‰ ~ # ‰ ile hesaplandı
+# g Feingold + Arbeit # ~ # g fine gold + work # ~ # g saf altın + işlem #
+# g Feingold + Arbeit # # ~ # g fine gold + work # # ~ # g saf altın + işlem # #
+Zusammen ~ Together ~ Toplam
+Jetzt ~ Now ~ Şimdi
+Frist bis ~ Due by ~ Son tarih
+aktiv ~ active ~ aktif
+Ø # pro Stück ~ Ø # per piece ~ adet başına Ø #
+pro Stück ~ per piece ~ adet başına
+fertig ~ finished ~ hazır
+Datei wählen ~ Choose file ~ Dosya seç
+offen ~ open ~ açık
+Dafür genommen ~ Taken in return ~ Karşılığında alınan
+# = # g Feingold ~ # = # g fine gold ~ # = # g saf altın
 Feuerwerk im Hintergrund ~ Fireworks in the background ~ Arka planda havai fişek
 🎆 Pusula 2.0 wird gefeiert: vom 30.12. bis 3.1. gibt es beim Öffnen der App ein kurzes Feuerwerk mit Neujahrsgruß; abschaltbar unter Einstellungen → „🎆 Silvester-Effekt“ (dort auch „Jetzt abspielen“) ~ 🎆 Celebrating Pusula 2.0: from 30.12. to 3.1. a short firework with a New Year greeting plays when the app opens; can be turned off under Settings → “🎆 New Year effect” (also “Play now” there) ~ 🎆 Pusula 2.0 kutlanıyor: 30.12.–3.1. arası uygulama açılınca yeni yıl tebriğiyle kısa bir havai fişek gösterisi; Ayarlar → „🎆 Yılbaşı efekti“nden kapatılabilir (orada „Şimdi oynat“ da var)
 Guten Rutsch ins #! ~ Happy New Year – welcome #! ~ #’e iyi geçişler!
@@ -2925,12 +3172,19 @@ function buildDRE(){DMAP={};const ws=[],add=(k,o)=>{if(!k||k.length<2||/^[\d\W_]
  Object.keys(DICT).forEach(k=>{if(k.split(/\s+/).length<=3&&k.length<=30)add(k,DICT[k])});
  ws.sort((a,b)=>b.length-a.length);DRE=ws.length?new RegExp("(^|[^\\p{L}\\p{N}])("+ws.map(reEsc).join("|")+")(?=$|[^\\p{L}\\p{N}])","gu"):null}
 function txReset(){DRE=null;TXC.clear()}
+/* 2.03: Vorlagen auch mit Namen/Text an Stelle von # (z. B. „Zahlung an #“) */
+let TMW=null;
+const GERW=new RegExp(GERRE.source.replace("[äöüÄÖÜß]|",""));
+function txWok(v){if(v.length>60)return false;if(txL(v.trim())!=null)return true;if(/\s·\s|:\s|\s[–—→]\s|[()\n]/.test(v)||GERW.test(v))return false;if(/^[\d\s.,:\/+\-−%€$]*$/.test(v))return true;if(!DRE)buildDRE();if(!DRE)return true;DRE.lastIndex=0;const r=!DRE.test(v);DRE.lastIndex=0;return r}
+function txW(c){if(!TMW){TMW=Object.keys(TM).filter(k=>k.replace(/#/g,"").replace(/[^\p{L}]/gu,"").length>=4).map(k=>{const p=k.split("#");return[new RegExp("^"+p.map(reEsc).join("([\\s\\S]+?)")+"$","u"),k,k.length-p.length+1,p.slice(0,-1).map(x=>/[„“"']$/.test(x))]}).sort((a,b)=>b[2]-a[2])}
+ for(const [re,k,L,Q] of TMW){if(L<c.length*0.3)continue;const m=c.match(re);if(!m)continue;const o=TM[k][lang];if(!o)continue;const cap=m.slice(1);if(!cap.every((v,j)=>Q[j]||txWok(v)))continue;let i=0;return o.replace(/#/g,()=>{const v=cap[i++]??"";const t=txL(v);return t!=null?t:v})}return null}
 function txL(c){const u=udi()[c];if(u&&u[lang])return u[lang];const d=DICT[c];return d&&d[lang]?d[lang]:null}
 function txT(c){const n=[];const k=c.replace(NUMRE,x=>{n.push(x);return"#"});if(!n.length)return null;const o=TM[k];if(!o||!o[lang])return null;let i=0;return o[lang].replace(/#/g,()=>n[i++]??"")}
 const SEPRE=/(\s+·\s+|\s+[–—]\s+|:\s+|\s*\(\s*|\s*\)\s*|\s+\|\s+|\s*\n\s*|\s+→\s+|\s*›\s*|\s*,\s+)/;
 function txCore(c,dep){let r=txL(c);if(r!=null)return r;r=txT(c);if(r!=null)return r;
  const em=c.match(/^([^\p{L}\p{N}„"“#]+)(\S[\s\S]*)$/u);if(em&&dep<4){const x=txCore(em[2],dep+1);if(x!==em[2])return em[1]+x}
  const tp=c.match(/^([\s\S]+?)([.:!?…]+|\s+…)$/u);if(tp&&dep<4){const y=txL(tp[1])??txT(tp[1]);if(y!=null)return y+tp[2]}
+ r=txW(c);if(r!=null)return r;
  if(dep<3){const parts=c.split(SEPRE);if(parts.length>1){let ch=false;const o=parts.map((q,i)=>{if(i%2||!q.trim())return q;const t=txCore(q,dep+1);if(t!==q)ch=true;return t});if(ch)return o.join("")}}
  if(!DRE)buildDRE();const w=DRE?c.replace(DRE,(x,a,k)=>a+((DMAP[k]&&DMAP[k][lang])||k)):c;
  if(w===c&&GERRE.test(c)&&c.length<400&&UNT.size<500)UNT.add(c);return w}
